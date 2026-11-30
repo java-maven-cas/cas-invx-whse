@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ROQ.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-invx-whse</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.invx.whse</a> &gt; <span class="el_source">ROQ.java</span></div><h1>ROQ.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.invx.whse;
+
+import javax.sql.rowset.RowSetProvider;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Types;
+import javax.sql.RowSetMetaData;
+import javax.sql.rowset.CachedRowSet;
+import javax.sql.rowset.RowSetMetaDataImpl;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.json.simple.JSONObject;
+
+public class ROQ {
+    private GRiderCAS poGRider;
+    
+    private String psBranchCd;
+    private String psCategrCd;
+    
+    private CachedRowSet poROQ;
+    private JSONObject poJSON;
+    
+    /**
+     * Recommended Quantity Order Object
+     * 
+     * @param foValue Application Driver
+     * @param fsBranchCd Branch Code
+     * @param fsCategrCd  Inventory Category 1
+     */
+<span class="nc" id="L31">    public ROQ(GRiderCAS foValue, String fsBranchCd, String fsCategrCd){</span>
+<span class="nc" id="L32">        poGRider = foValue;</span>
+        
+<span class="nc bnc" id="L34" title="All 4 branches missed.">        if (psBranchCd == null || psBranchCd.isEmpty()) psBranchCd = poGRider.getBranchCode();</span>
+        
+<span class="nc" id="L36">        psCategrCd = fsCategrCd;</span>
+<span class="nc" id="L37">    }</span>
+    
+    public CachedRowSet getRecommendations(){
+<span class="nc" id="L40">        return poROQ;</span>
+    }
+    
+    public JSONObject LoadRecommendedOrder() throws SQLException{
+<span class="nc" id="L44">        poJSON = new JSONObject();</span>
+        
+<span class="nc" id="L46">        initROQRowset();</span>
+        
+<span class="nc" id="L48">        String lsSQL = &quot;SELECT&quot; +</span>
+                            &quot;  a.sStockIDx&quot; +
+                            &quot;, c.sDescript sBrandNme&quot; +
+                            &quot;, d.sModelCde sModelCde&quot; +
+                            &quot;, d.sDescript sModelNme&quot; +
+                            &quot;, f.sDescript sColorNme&quot; +
+                            &quot;, e.sDescript sVariantx&quot; +
+                            &quot;, a.nMinLevel&quot; +
+                            &quot;, a.nMaxLevel&quot; +
+                            &quot;, a.nAvgMonSl&quot; +
+                            &quot;, a.cClassify&quot; +
+                            &quot;, 0.00 nOnTranst&quot; +
+                            &quot;, 0.00 nQtyOnHnd&quot; +
+                            &quot;, a.nResvOrdr&quot; +
+                            &quot;, a.nBackOrdr&quot; +
+                            &quot;, 0.00 nSelPrice&quot; +
+                            &quot;, b.sBrandIDx&quot; +
+                            &quot;, b.sModelIDx&quot; +
+                            &quot;, b.sColorIDx&quot; +
+                        &quot; FROM Inv_Master a&quot; +
+                            &quot;, Inventory b&quot; +
+                                &quot; LEFT JOIN Brand c ON b.sBrandIDx = c.sBrandIDx&quot; +
+                                &quot; LEFT JOIN Model d ON b.sModelIDx = d.sModelIDx&quot; +
+                                &quot; LEFT JOIN Model_Variant e ON b.sVrntIDxx = e.sVrntIDxx&quot; +
+                                &quot; LEFT JOIN Color f ON b.sColorIDx = f.sColorIDx&quot; +
+                        &quot; WHERE a.sStockIDx = b.sStockIDx&quot; +
+<span class="nc" id="L74">                            &quot; AND b.sCategCd1 = &quot; + SQLUtil.toSQL(psCategrCd) +</span>
+<span class="nc" id="L75">                            &quot; AND a.sBranchCd = &quot; + SQLUtil.toSQL(psBranchCd) +</span>
+                            &quot; AND a.cRecdStat = '1'&quot; +
+                        &quot; ORDER BY a.cClassify, d.sDescript&quot;;
+        
+<span class="nc" id="L79">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
+<span class="nc bnc" id="L80" title="All 2 branches missed.">        if (MiscUtil.RecordCount(loRS) &gt; 0) initRecOrder(loRS);</span>
+        
+<span class="nc" id="L82">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L83">        return poJSON;</span>
+    }
+            
+    private void initRecOrder(ResultSet foRS) throws SQLException{
+        double lnROQ;
+        
+<span class="nc bnc" id="L89" title="All 2 branches missed.">        while (foRS.next()){</span>
+<span class="nc" id="L90">            lnROQ = computeROQ(foRS);</span>
+            
+<span class="nc bnc" id="L92" title="All 2 branches missed.">            if (lnROQ &gt; 0) {</span>
+<span class="nc" id="L93">                poROQ.last();</span>
+<span class="nc" id="L94">                poROQ.updateObject(&quot;sStockIDx&quot;, foRS.getObject(&quot;sStockIDx&quot;));</span>
+<span class="nc" id="L95">                poROQ.updateObject(&quot;sModelCde&quot;, foRS.getObject(&quot;sModelCde&quot;));</span>
+<span class="nc" id="L96">                poROQ.updateObject(&quot;sModelNme&quot;, foRS.getObject(&quot;sModelNme&quot;));</span>
+<span class="nc" id="L97">                poROQ.updateObject(&quot;sColorNme&quot;, foRS.getObject(&quot;sColorNme&quot;));</span>
+<span class="nc" id="L98">                poROQ.updateObject(&quot;sBrandNme&quot;, foRS.getObject(&quot;sBrandNme&quot;));</span>
+<span class="nc" id="L99">                poROQ.updateObject(&quot;sVariantx&quot;, foRS.getObject(&quot;sVariantx&quot;));</span>
+<span class="nc" id="L100">                poROQ.updateObject(&quot;nAvgMonSl&quot;, foRS.getObject(&quot;nAvgMonSl&quot;));</span>
+<span class="nc" id="L101">                poROQ.updateObject(&quot;nMinLevel&quot;, foRS.getObject(&quot;nMinLevel&quot;));</span>
+<span class="nc" id="L102">                poROQ.updateObject(&quot;nMaxLevel&quot;, foRS.getObject(&quot;nMaxLevel&quot;));</span>
+<span class="nc" id="L103">                poROQ.updateObject(&quot;cClassify&quot;, foRS.getObject(&quot;cClassify&quot;));</span>
+<span class="nc" id="L104">                poROQ.updateObject(&quot;nQuantity&quot;, 0.00);</span>
+<span class="nc" id="L105">                poROQ.updateObject(&quot;nOnTranst&quot;, foRS.getObject(&quot;nOnTranst&quot;));</span>
+<span class="nc" id="L106">                poROQ.updateObject(&quot;nQtyOnHnd&quot;, foRS.getObject(&quot;nQtyOnHnd&quot;));</span>
+<span class="nc" id="L107">                poROQ.updateObject(&quot;nResvOrdr&quot;, foRS.getObject(&quot;nResvOrdr&quot;));</span>
+<span class="nc" id="L108">                poROQ.updateObject(&quot;nBackOrdr&quot;, foRS.getObject(&quot;nBackOrdr&quot;));</span>
+<span class="nc" id="L109">                poROQ.updateObject(&quot;nRecOrder&quot;, lnROQ);</span>
+<span class="nc" id="L110">                poROQ.updateRow();</span>
+                
+<span class="nc bnc" id="L112" title="All 2 branches missed.">                if (!foRS.isLast()) addROQ();</span>
+            }
+        }
+<span class="nc" id="L115">    }</span>
+    
+    private double computeROQ(ResultSet foRS) throws SQLException{
+<span class="nc" id="L118">        return foRS.getRow();</span>
+    }
+    
+    private void initROQRowset() throws SQLException{
+<span class="nc" id="L122">        RowSetMetaData meta = new RowSetMetaDataImpl();</span>
+<span class="nc" id="L123">        meta.setColumnCount(21);</span>
+        
+<span class="nc" id="L125">        meta.setColumnName(1, &quot;sStockIDx&quot;);</span>
+<span class="nc" id="L126">        meta.setColumnLabel(1, &quot;sStockIDx&quot;);</span>
+<span class="nc" id="L127">        meta.setColumnType(1, Types.VARCHAR);</span>
+<span class="nc" id="L128">        meta.setColumnDisplaySize(1, 12);</span>
+        
+<span class="nc" id="L130">        meta.setColumnName(2, &quot;sModelCde&quot;);</span>
+<span class="nc" id="L131">        meta.setColumnLabel(2, &quot;sModelCde&quot;);</span>
+<span class="nc" id="L132">        meta.setColumnType(2, Types.VARCHAR);</span>
+<span class="nc" id="L133">        meta.setColumnDisplaySize(2, 30);</span>
+        
+<span class="nc" id="L135">        meta.setColumnName(3, &quot;sModelNme&quot;);</span>
+<span class="nc" id="L136">        meta.setColumnLabel(3, &quot;sModelNme&quot;);</span>
+<span class="nc" id="L137">        meta.setColumnType(3, Types.VARCHAR);</span>
+<span class="nc" id="L138">        meta.setColumnDisplaySize(3, 30);</span>
+        
+<span class="nc" id="L140">        meta.setColumnName(2, &quot;sModelCde&quot;);</span>
+<span class="nc" id="L141">        meta.setColumnLabel(2, &quot;sModelCde&quot;);</span>
+<span class="nc" id="L142">        meta.setColumnType(2, Types.VARCHAR);</span>
+<span class="nc" id="L143">        meta.setColumnDisplaySize(2, 30);</span>
+        
+<span class="nc" id="L145">        meta.setColumnName(4, &quot;sColorNme&quot;);</span>
+<span class="nc" id="L146">        meta.setColumnLabel(4, &quot;sColorNme&quot;);</span>
+<span class="nc" id="L147">        meta.setColumnType(4, Types.VARCHAR);</span>
+<span class="nc" id="L148">        meta.setColumnDisplaySize(4, 30);</span>
+        
+<span class="nc" id="L150">        meta.setColumnName(5, &quot;sBrandNme&quot;);</span>
+<span class="nc" id="L151">        meta.setColumnLabel(5, &quot;sBrandNme&quot;);</span>
+<span class="nc" id="L152">        meta.setColumnType(5, Types.VARCHAR);</span>
+<span class="nc" id="L153">        meta.setColumnDisplaySize(5, 30);</span>
+        
+<span class="nc" id="L155">        meta.setColumnName(6, &quot;nQuantity&quot;);</span>
+<span class="nc" id="L156">        meta.setColumnLabel(6, &quot;nQuantity&quot;);</span>
+<span class="nc" id="L157">        meta.setColumnType(6, Types.DOUBLE);</span>
+        
+<span class="nc" id="L159">        meta.setColumnName(7, &quot;cClassify&quot;);</span>
+<span class="nc" id="L160">        meta.setColumnLabel(7, &quot;cClassify&quot;);</span>
+<span class="nc" id="L161">        meta.setColumnType(7, Types.CHAR);</span>
+<span class="nc" id="L162">        meta.setColumnDisplaySize(7, 1);</span>
+        
+<span class="nc" id="L164">        meta.setColumnName(8, &quot;nRecOrder&quot;);</span>
+<span class="nc" id="L165">        meta.setColumnLabel(8, &quot;nRecOrder&quot;);</span>
+<span class="nc" id="L166">        meta.setColumnType(8, Types.DOUBLE);</span>
+        
+<span class="nc" id="L168">        meta.setColumnName(9, &quot;nQtyOnHnd&quot;);</span>
+<span class="nc" id="L169">        meta.setColumnLabel(9, &quot;nQtyOnHnd&quot;);</span>
+<span class="nc" id="L170">        meta.setColumnType(9, Types.DOUBLE);</span>
+        
+<span class="nc" id="L172">        meta.setColumnName(10, &quot;nResvOrdr&quot;);</span>
+<span class="nc" id="L173">        meta.setColumnLabel(10, &quot;nResvOrdr&quot;);</span>
+<span class="nc" id="L174">        meta.setColumnType(10, Types.DOUBLE);</span>
+        
+<span class="nc" id="L176">        meta.setColumnName(11, &quot;nOnTranst&quot;);</span>
+<span class="nc" id="L177">        meta.setColumnLabel(11, &quot;nOnTranst&quot;);</span>
+<span class="nc" id="L178">        meta.setColumnType(11, Types.DOUBLE);</span>
+        
+<span class="nc" id="L180">        meta.setColumnName(12, &quot;nBackOrdr&quot;);</span>
+<span class="nc" id="L181">        meta.setColumnLabel(12, &quot;nBackOrdr&quot;);</span>
+<span class="nc" id="L182">        meta.setColumnType(12, Types.DOUBLE);</span>
+        
+<span class="nc" id="L184">        meta.setColumnName(13, &quot;nAvgMonSl&quot;);</span>
+<span class="nc" id="L185">        meta.setColumnLabel(13, &quot;nAvgMonSl&quot;);</span>
+<span class="nc" id="L186">        meta.setColumnType(13, Types.DOUBLE);</span>
+        
+<span class="nc" id="L188">        meta.setColumnName(14, &quot;nMinLevel&quot;);</span>
+<span class="nc" id="L189">        meta.setColumnLabel(14, &quot;nMinLevel&quot;);</span>
+<span class="nc" id="L190">        meta.setColumnType(14, Types.DOUBLE);</span>
+        
+<span class="nc" id="L192">        meta.setColumnName(15, &quot;nMaxLevel&quot;);</span>
+<span class="nc" id="L193">        meta.setColumnLabel(15, &quot;nMaxLevel&quot;);</span>
+<span class="nc" id="L194">        meta.setColumnType(15, Types.DOUBLE);</span>
+        
+<span class="nc" id="L196">        meta.setColumnName(16, &quot;nApproved&quot;);</span>
+<span class="nc" id="L197">        meta.setColumnLabel(16, &quot;nApproved&quot;);</span>
+<span class="nc" id="L198">        meta.setColumnType(16, Types.DOUBLE);</span>
+        
+<span class="nc" id="L200">        meta.setColumnName(17, &quot;nIssueQty&quot;);</span>
+<span class="nc" id="L201">        meta.setColumnLabel(17, &quot;nIssueQty&quot;);</span>
+<span class="nc" id="L202">        meta.setColumnType(17, Types.DOUBLE);</span>
+        
+<span class="nc" id="L204">        meta.setColumnName(18, &quot;nOrderQty&quot;);</span>
+<span class="nc" id="L205">        meta.setColumnLabel(18, &quot;nOrderQty&quot;);</span>
+<span class="nc" id="L206">        meta.setColumnType(18, Types.DOUBLE);</span>
+        
+<span class="nc" id="L208">        meta.setColumnName(19, &quot;nAllocQty&quot;);</span>
+<span class="nc" id="L209">        meta.setColumnLabel(19, &quot;nAllocQty&quot;);</span>
+<span class="nc" id="L210">        meta.setColumnType(19, Types.DOUBLE);</span>
+        
+<span class="nc" id="L212">        meta.setColumnName(20, &quot;nReceived&quot;);</span>
+<span class="nc" id="L213">        meta.setColumnLabel(20, &quot;nReceived&quot;);</span>
+<span class="nc" id="L214">        meta.setColumnType(20, Types.DOUBLE);</span>
+        
+<span class="nc" id="L216">        meta.setColumnName(21, &quot;sVariantx&quot;);</span>
+<span class="nc" id="L217">        meta.setColumnLabel(21, &quot;sVariantx&quot;);</span>
+<span class="nc" id="L218">        meta.setColumnType(21, Types.VARCHAR);</span>
+<span class="nc" id="L219">        meta.setColumnDisplaySize(21, 30);</span>
+        
+        //same JDK class as before (com.sun.rowset.CachedRowSetImpl), through the public factory
+<span class="nc" id="L222">        poROQ = RowSetProvider.newFactory().createCachedRowSet();</span>
+<span class="nc" id="L223">        poROQ.setMetaData(meta);     </span>
+        
+<span class="nc" id="L225">        addROQ();</span>
+<span class="nc" id="L226">    }</span>
+    
+    private void addROQ() throws SQLException{
+<span class="nc" id="L229">        poROQ.last();</span>
+<span class="nc" id="L230">        poROQ.moveToInsertRow();</span>
+
+<span class="nc" id="L232">        MiscUtil.initRowSet(poROQ);</span>
+        
+<span class="nc" id="L234">        poROQ.updateObject(&quot;cClassify&quot;, &quot;F&quot;);</span>
+        
+<span class="nc" id="L236">        poROQ.insertRow();</span>
+<span class="nc" id="L237">        poROQ.moveToCurrentRow();</span>
+<span class="nc" id="L238">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

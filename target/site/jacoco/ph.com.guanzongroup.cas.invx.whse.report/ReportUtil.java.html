@@ -1,0 +1,534 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReportUtil.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-invx-whse</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.invx.whse.report</a> &gt; <span class="el_source">ReportUtil.java</span></div><h1>ReportUtil.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.invx.whse.report;
+
+import ph.com.guanzongroup.cas.invx.whse.report.controller.ReportUtilViewController;
+import java.awt.GraphicsDevice;
+import java.awt.GraphicsEnvironment;
+import java.awt.Insets;
+import java.awt.Rectangle;
+import java.awt.Toolkit;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.net.URL;
+import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
+import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.Map;
+import javafx.fxml.FXMLLoader;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.paint.Color;
+import javafx.stage.FileChooser;
+import javafx.stage.Modality;
+import javafx.stage.Screen;
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
+import net.sf.jasperreports.engine.JRDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRResultSetDataSource;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.view.JasperViewer;
+import org.apache.poi.ss.usermodel.BorderStyle;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.DataFormat;
+import org.apache.poi.ss.usermodel.FillPatternType;
+import org.apache.poi.ss.usermodel.Font;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
+import org.apache.poi.ss.usermodel.IndexedColors;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.VerticalAlignment;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.json.simple.JSONObject;
+
+/**
+ *
+ *
+ * @author Maynard
+ */
+public class ReportUtil {
+
+    protected GRiderCAS poGRider;
+<span class="nc" id="L59">    protected Map&lt;String, Object&gt; poParamater = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L60">    private JSONObject poJSON = new JSONObject();</span>
+
+<span class="nc" id="L62">    protected String psReportName = &quot;sheet&quot;;</span>
+    protected String psWatermarkPath;
+<span class="nc" id="L64">    protected String psJasperPath = &quot;&quot;;</span>
+<span class="nc" id="L65">    protected String psSQLRecord = &quot;&quot;;</span>
+<span class="nc" id="L66">    protected String psMessage = &quot;&quot;;</span>
+
+<span class="nc" id="L68">    protected boolean pbisAlwaysTop = false;</span>
+<span class="nc" id="L69">    protected boolean pbisWithExport = false;</span>
+<span class="nc" id="L70">    protected boolean pbisWithExportPDF = false;</span>
+<span class="nc" id="L71">    protected boolean pbWillExport = false;</span>
+<span class="nc" id="L72">    protected boolean pbWithUI = false;</span>
+<span class="nc" id="L73">    protected boolean pbUseDirectRS = false;</span>
+
+<span class="nc" id="L75">    private double xOffset = 0;</span>
+<span class="nc" id="L76">    private double yOffset = 0;</span>
+
+    private ReportUtilListener plReportListener;
+    private ResultSet loRSRecord;
+<span class="nc" id="L80">    private JasperPrint reportPrint = null;</span>
+<span class="nc" id="L81">    private JRResultSetDataSource JasperResultResultSetData = null;</span>
+
+    // Widened from JRBeanCollectionDataSource -&gt; JRDataSource so this utility can
+    // accept ANY datasource type (bean collections, map collections, custom
+    // JRDataSource implementations) across all reports, not just bean-backed ones.
+<span class="nc" id="L86">    private JRDataSource JasperCollectionData = null;</span>
+
+<span class="nc" id="L88">    Stage reportStage = null;</span>
+
+<span class="nc" id="L90">    public ReportUtil(GRiderCAS applicationDriver) {</span>
+<span class="nc" id="L91">        this.poGRider = applicationDriver;</span>
+<span class="nc" id="L92">    }</span>
+
+    public void setApplicationDriver(Object applicationDriver) {
+<span class="nc" id="L95">        poGRider = (GRiderCAS) applicationDriver;</span>
+<span class="nc" id="L96">    }</span>
+
+    public void setJasperPath(String jasperPath) {
+<span class="nc" id="L99">        psJasperPath = jasperPath;</span>
+<span class="nc" id="L100">    }</span>
+
+    public void willExport(boolean willExport) {
+<span class="nc" id="L103">        pbWillExport = willExport;</span>
+<span class="nc" id="L104">    }</span>
+
+    public void isWithExport(boolean iswithExport) {
+<span class="nc" id="L107">        pbisWithExport = iswithExport;</span>
+<span class="nc" id="L108">    }</span>
+
+    public void isWithExportPDF(boolean iswithExport) {
+<span class="nc" id="L111">        pbisWithExportPDF = iswithExport;</span>
+<span class="nc" id="L112">    }</span>
+
+    public void isWithUI(boolean iswithUI) {
+<span class="nc" id="L115">        pbWithUI = iswithUI;</span>
+<span class="nc" id="L116">    }</span>
+
+    public void setSQLReport(String SQLRecord) {
+<span class="nc" id="L119">        psSQLRecord = SQLRecord;</span>
+<span class="nc" id="L120">    }</span>
+
+    /**
+     * Accepts any JRDataSource implementation: JRBeanCollectionDataSource,
+     * JRMapCollectionDataSource, or a custom JRDataSource. Existing callers
+     * passing JRBeanCollectionDataSource continue to work unchanged, since
+     * JRBeanCollectionDataSource implements JRDataSource.
+     */
+    public void setJRBeanCollectionDataSource(JRDataSource dataSource) {
+<span class="nc" id="L129">        JasperCollectionData = dataSource;</span>
+<span class="nc" id="L130">    }</span>
+
+    public void setJasperPrint(JasperPrint jasperPrintData) {
+<span class="nc" id="L133">        reportPrint = jasperPrintData;</span>
+<span class="nc" id="L134">    }</span>
+
+    public void setReportName(String reportName) {
+<span class="nc" id="L137">        psReportName = reportName;</span>
+<span class="nc" id="L138">    }</span>
+
+    public void setResultSet(ResultSet rs) {
+<span class="nc" id="L141">        this.loRSRecord = rs;</span>
+<span class="nc" id="L142">        pbUseDirectRS = true; // Direct RS mode</span>
+<span class="nc" id="L143">    }</span>
+
+    public void addParameter(String keyParameter, Object value) {
+<span class="nc" id="L146">        poParamater.put(keyParameter, value);</span>
+<span class="nc" id="L147">    }</span>
+
+    public void isAlwaysTop(boolean value) {
+<span class="nc" id="L150">        pbisAlwaysTop = value;</span>
+<span class="nc" id="L151">    }</span>
+
+    public void setReportListener(ReportUtilListener listener) {
+<span class="nc" id="L154">        this.plReportListener = listener;</span>
+<span class="nc" id="L155">    }</span>
+
+    public String getMessage() {
+<span class="nc" id="L158">        return this.psMessage;</span>
+    }
+
+    public void CloseReportUtil() {
+<span class="nc bnc" id="L162" title="All 2 branches missed.">        if (reportStage != null) {</span>
+<span class="nc" id="L163">            reportStage.close();</span>
+        }
+<span class="nc" id="L165">    }</span>
+
+    public JSONObject generateReport() throws SQLException, JRException {
+<span class="nc" id="L168">        poJSON = processReport();</span>
+<span class="nc bnc" id="L169" title="All 4 branches missed.">        if (!&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;)) &amp;&amp; reportPrint != null) {</span>
+
+<span class="nc bnc" id="L171" title="All 2 branches missed.">            if (pbWillExport) {</span>
+<span class="nc" id="L172">                poJSON = exportReportAuto();</span>
+            }
+<span class="nc bnc" id="L174" title="All 2 branches missed.">            if (pbWithUI) {</span>
+<span class="nc" id="L175">                poJSON = new JSONObject();</span>
+<span class="nc" id="L176">                poJSON = showUI();</span>
+
+            } else {
+                //use standard of jasper
+<span class="nc" id="L180">                JasperViewer jv = new JasperViewer(reportPrint, false);</span>
+<span class="nc" id="L181">                GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();</span>
+<span class="nc" id="L182">                GraphicsDevice defaultScreen = ge.getDefaultScreenDevice();</span>
+<span class="nc" id="L183">                Rectangle screenBounds = defaultScreen.getDefaultConfiguration().getBounds();</span>
+<span class="nc" id="L184">                Insets screenInsets = Toolkit.getDefaultToolkit().getScreenInsets(defaultScreen.getDefaultConfiguration());</span>
+<span class="nc" id="L185">                int adjustedHeight = screenBounds.height - screenInsets.bottom;</span>
+<span class="nc" id="L186">                Rectangle adjustedBounds = new Rectangle(screenBounds.x, screenBounds.y, screenBounds.width, adjustedHeight);</span>
+<span class="nc" id="L187">                jv.setBounds(adjustedBounds);</span>
+<span class="nc" id="L188">                jv.setVisible(true);</span>
+<span class="nc" id="L189">                jv.setAlwaysOnTop(pbisAlwaysTop);</span>
+            }
+        }
+<span class="nc" id="L192">        return poJSON;</span>
+    }
+
+    public JSONObject processReport() throws SQLException, JRException {
+<span class="nc" id="L196">        poJSON = new JSONObject();</span>
+
+
+<span class="nc bnc" id="L199" title="All 2 branches missed.">        if (reportPrint != null) {</span>
+<span class="nc" id="L200">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L201">            poJSON.put(&quot;message&quot;, &quot;Report generated.&quot;);</span>
+<span class="nc" id="L202">            return poJSON;</span>
+
+        }
+        //collection (bean OR map OR any custom JRDataSource)
+<span class="nc bnc" id="L206" title="All 2 branches missed.">        if (JasperCollectionData != null) {</span>
+<span class="nc" id="L207">            reportPrint = JasperFillManager.fillReport(poGRider.getReportPath() + psJasperPath + &quot;.jasper&quot;,</span>
+                    poParamater,
+                    JasperCollectionData);
+
+<span class="nc bnc" id="L211" title="All 2 branches missed.">            if (reportPrint != null) {</span>
+<span class="nc" id="L212">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L213">                poJSON.put(&quot;message&quot;, &quot;Report generated.&quot;);</span>
+<span class="nc" id="L214">                return poJSON;</span>
+            }
+
+<span class="nc" id="L217">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L218">            poJSON.put(&quot;message&quot;, &quot;Invalid Data Detected&quot;);</span>
+<span class="nc" id="L219">            return poJSON;</span>
+        }
+
+        //ResultSetData
+<span class="nc bnc" id="L223" title="All 2 branches missed.">        if (!pbUseDirectRS) {</span>
+
+<span class="nc bnc" id="L225" title="All 2 branches missed.">            if (!psSQLRecord.isEmpty()) {</span>
+<span class="nc" id="L226">                loRSRecord = poGRider.executeQuery(psSQLRecord);</span>
+
+            }
+
+<span class="nc bnc" id="L230" title="All 2 branches missed.">            if (MiscUtil.RecordCount(loRSRecord) &lt;= 0) {</span>
+<span class="nc" id="L231">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L232">                poJSON.put(&quot;message&quot;, &quot;No record to print.&quot;);</span>
+<span class="nc" id="L233">                return poJSON;</span>
+            }
+
+            //initial to avoid skipping record's
+<span class="nc" id="L237">            loRSRecord.beforeFirst();</span>
+<span class="nc" id="L238">            JasperResultResultSetData = new JRResultSetDataSource(loRSRecord);</span>
+
+<span class="nc" id="L240">            reportPrint = JasperFillManager.fillReport(poGRider.getReportPath() + psJasperPath + &quot;.jasper&quot;,</span>
+                    poParamater,
+                    JasperResultResultSetData);
+
+<span class="nc bnc" id="L244" title="All 2 branches missed.">            if (reportPrint != null) {</span>
+<span class="nc" id="L245">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L246">                poJSON.put(&quot;message&quot;, &quot;Report generated.&quot;);</span>
+<span class="nc" id="L247">                return poJSON;</span>
+            }
+
+<span class="nc" id="L250">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L251">            poJSON.put(&quot;message&quot;, &quot;Invalid Data Detected&quot;);</span>
+<span class="nc" id="L252">            return poJSON;</span>
+        }
+
+<span class="nc" id="L255">        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L256">        poJSON.put(&quot;message&quot;, &quot;Invalid Data Detected. Data is not found&quot;);</span>
+<span class="nc" id="L257">        return poJSON;</span>
+    }
+
+    private JSONObject exportReportAuto() {
+<span class="nc" id="L261">        poJSON = new JSONObject();</span>
+
+<span class="nc" id="L263">        try (Workbook workbook = new XSSFWorkbook()) {</span>
+<span class="nc" id="L264">            Sheet sheet = workbook.createSheet(psReportName);</span>
+
+            // Get metadata from ResultSet
+<span class="nc" id="L267">            ResultSetMetaData metaData = loRSRecord.getMetaData();</span>
+<span class="nc" id="L268">            int columnCount = metaData.getColumnCount();</span>
+
+            // Create header row
+<span class="nc" id="L271">            Row headerRow = sheet.createRow(0);</span>
+<span class="nc bnc" id="L272" title="All 2 branches missed.">            for (int i = 0; i &lt; columnCount; i++) {</span>
+<span class="nc" id="L273">                Cell cell = headerRow.createCell(i);</span>
+<span class="nc" id="L274">                cell.setCellValue(metaData.getColumnLabel(i + 1));</span>
+<span class="nc" id="L275">                cell.setCellStyle(getHeaderCellStyle(workbook)); // Custom header style method</span>
+            }
+<span class="nc" id="L277">            headerRow.setHeightInPoints(20);</span>
+
+            // Style for doubles
+<span class="nc" id="L280">            CellStyle doubleStyle = workbook.createCellStyle();</span>
+<span class="nc" id="L281">            DataFormat format = workbook.createDataFormat();</span>
+<span class="nc" id="L282">            doubleStyle.setDataFormat(format.getFormat(&quot;#,##0.00&quot;));</span>
+
+            // Populate data rows
+<span class="nc" id="L285">            int rowIndex = 1;</span>
+<span class="nc" id="L286">            loRSRecord.beforeFirst();</span>
+<span class="nc bnc" id="L287" title="All 2 branches missed.">            while (loRSRecord.next()) {</span>
+<span class="nc" id="L288">                Row row = sheet.createRow(rowIndex++);</span>
+<span class="nc bnc" id="L289" title="All 2 branches missed.">                for (int col = 0; col &lt; columnCount; col++) {</span>
+<span class="nc" id="L290">                    Object value = loRSRecord.getObject(col + 1);</span>
+<span class="nc" id="L291">                    Cell cell = row.createCell(col);</span>
+
+<span class="nc bnc" id="L293" title="All 2 branches missed.">                    if (value instanceof Number) {</span>
+<span class="nc" id="L294">                        cell.setCellValue(((Number) value).doubleValue());</span>
+<span class="nc" id="L295">                        cell.setCellStyle(doubleStyle);</span>
+<span class="nc bnc" id="L296" title="All 2 branches missed.">                    } else if (value != null) {</span>
+<span class="nc" id="L297">                        cell.setCellValue(value.toString());</span>
+                    }
+                }
+<span class="nc" id="L300">            }</span>
+
+            // Auto-size and adjust width
+<span class="nc bnc" id="L303" title="All 2 branches missed.">            for (int i = 0; i &lt; columnCount; i++) {</span>
+<span class="nc" id="L304">                sheet.autoSizeColumn(i);</span>
+<span class="nc" id="L305">                int currentWidth = sheet.getColumnWidth(i);</span>
+<span class="nc" id="L306">                sheet.setColumnWidth(i, currentWidth + 1000);</span>
+            }
+
+            // Ensure directory exists
+<span class="nc" id="L310">            File directory = new File(poGRider.getApplPath() + &quot;\\excel export\\&quot;);</span>
+<span class="nc bnc" id="L311" title="All 2 branches missed.">            if (!directory.exists()) {</span>
+<span class="nc" id="L312">                directory.mkdirs();</span>
+            }
+
+            // Generate unique file name if needed
+<span class="nc" id="L316">            String fileFullPath = poGRider.getApplPath() + &quot;\\excel export\\&quot; + psReportName + &quot;.xlsx&quot;;</span>
+<span class="nc" id="L317">            File file = new File(fileFullPath);</span>
+<span class="nc" id="L318">            int count = 1;</span>
+<span class="nc bnc" id="L319" title="All 2 branches missed.">            while (file.exists()) {</span>
+<span class="nc bnc" id="L320" title="All 2 branches missed.">                String baseName = psReportName.contains(&quot;.&quot;)</span>
+<span class="nc" id="L321">                        ? psReportName.substring(0, psReportName.lastIndexOf(&quot;.&quot;))</span>
+                        : psReportName;
+<span class="nc bnc" id="L323" title="All 2 branches missed.">                String extension = psReportName.contains(&quot;.&quot;)</span>
+<span class="nc" id="L324">                        ? psReportName.substring(psReportName.lastIndexOf(&quot;.&quot;))</span>
+                        : &quot;&quot;;
+<span class="nc" id="L326">                fileFullPath = poGRider.getApplPath() + &quot;\\excel export\\&quot; + baseName + &quot;-&quot; + count + extension + &quot;.xlsx&quot;;</span>
+<span class="nc" id="L327">                file = new File(fileFullPath);</span>
+<span class="nc" id="L328">                count++;</span>
+<span class="nc" id="L329">            }</span>
+
+            // Write file
+<span class="nc" id="L332">            try (FileOutputStream fileOut = new FileOutputStream(fileFullPath)) {</span>
+<span class="nc" id="L333">                workbook.write(fileOut);</span>
+            }
+
+<span class="nc" id="L336">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L337">            poJSON.put(&quot;message&quot;, &quot;Exported to Excel successfully: &quot; + fileFullPath);</span>
+
+<span class="nc" id="L339">        } catch (SQLException | IOException e) {</span>
+<span class="nc" id="L340">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L341">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
+<span class="nc" id="L342">            e.printStackTrace();</span>
+<span class="nc" id="L343">        }</span>
+
+<span class="nc" id="L345">        return poJSON;</span>
+    }
+
+    public JSONObject exportReportbyExcel() {
+<span class="nc" id="L349">        poJSON = new JSONObject();</span>
+<span class="nc bnc" id="L350" title="All 2 branches missed.">        if (reportStage == null) {</span>
+<span class="nc" id="L351">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L352">            poJSON.put(&quot;message&quot;, &quot;Invalid Stage detected&quot;);</span>
+<span class="nc" id="L353">            return poJSON;</span>
+        }
+<span class="nc" id="L355">        try (Workbook workbook = new XSSFWorkbook()) {</span>
+<span class="nc" id="L356">            Sheet sheet = workbook.createSheet(psReportName);</span>
+
+            // Get metadata from ResultSet
+<span class="nc" id="L359">            ResultSetMetaData metaData = loRSRecord.getMetaData();</span>
+<span class="nc" id="L360">            int columnCount = metaData.getColumnCount();</span>
+
+            // Create header row
+<span class="nc" id="L363">            Row headerRow = sheet.createRow(0);</span>
+<span class="nc bnc" id="L364" title="All 2 branches missed.">            for (int i = 0; i &lt; columnCount; i++) {</span>
+<span class="nc" id="L365">                Cell cell = headerRow.createCell(i);</span>
+<span class="nc" id="L366">                cell.setCellValue(metaData.getColumnLabel(i + 1));</span>
+<span class="nc" id="L367">                cell.setCellStyle(getHeaderCellStyle(workbook));</span>
+            }
+<span class="nc" id="L369">            headerRow.setHeightInPoints(20);</span>
+
+            // Style for doubles
+<span class="nc" id="L372">            CellStyle doubleStyle = workbook.createCellStyle();</span>
+<span class="nc" id="L373">            DataFormat format = workbook.createDataFormat();</span>
+<span class="nc" id="L374">            doubleStyle.setDataFormat(format.getFormat(&quot;#,##0.00&quot;));</span>
+
+            // Populate data rows
+<span class="nc" id="L377">            int rowIndex = 1;</span>
+<span class="nc" id="L378">            loRSRecord.beforeFirst();</span>
+<span class="nc bnc" id="L379" title="All 2 branches missed.">            while (loRSRecord.next()) {</span>
+<span class="nc" id="L380">                Row row = sheet.createRow(rowIndex++);</span>
+<span class="nc bnc" id="L381" title="All 2 branches missed.">                for (int col = 0; col &lt; columnCount; col++) {</span>
+<span class="nc" id="L382">                    Object value = loRSRecord.getObject(col + 1);</span>
+<span class="nc" id="L383">                    Cell cell = row.createCell(col);</span>
+
+<span class="nc bnc" id="L385" title="All 2 branches missed.">                    if (value instanceof Number) {</span>
+<span class="nc" id="L386">                        cell.setCellValue(((Number) value).doubleValue());</span>
+<span class="nc" id="L387">                        cell.setCellStyle(doubleStyle);</span>
+<span class="nc bnc" id="L388" title="All 2 branches missed.">                    } else if (value != null) {</span>
+<span class="nc" id="L389">                        cell.setCellValue(value.toString());</span>
+                    }
+                }
+<span class="nc" id="L392">            }</span>
+
+            // Auto-size and adjust width
+<span class="nc bnc" id="L395" title="All 2 branches missed.">            for (int i = 0; i &lt; columnCount; i++) {</span>
+<span class="nc" id="L396">                sheet.autoSizeColumn(i);</span>
+<span class="nc" id="L397">                int currentWidth = sheet.getColumnWidth(i);</span>
+<span class="nc" id="L398">                sheet.setColumnWidth(i, currentWidth + 1000);</span>
+            }
+
+            // Let user choose save location
+<span class="nc" id="L402">            FileChooser fileChooser = new FileChooser();</span>
+<span class="nc" id="L403">            fileChooser.setTitle(&quot;Save Report As Excel&quot;);</span>
+<span class="nc" id="L404">            fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter(&quot;Excel Files&quot;, &quot;*.xlsx&quot;));</span>
+<span class="nc" id="L405">            fileChooser.setInitialFileName(psReportName + &quot;.xlsx&quot;);</span>
+
+<span class="nc" id="L407">            File file = fileChooser.showSaveDialog(reportStage);</span>
+<span class="nc bnc" id="L408" title="All 2 branches missed.">            if (file == null) {</span>
+<span class="nc" id="L409">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L410">                return poJSON;</span>
+            }
+
+            // Ensure .xlsx extension
+<span class="nc" id="L414">            String fileFullPath = file.getAbsolutePath();</span>
+<span class="nc bnc" id="L415" title="All 2 branches missed.">            if (!fileFullPath.toLowerCase().endsWith(&quot;.xlsx&quot;)) {</span>
+<span class="nc" id="L416">                fileFullPath += &quot;.xlsx&quot;;</span>
+            }
+
+            // Write file
+<span class="nc" id="L420">            try (FileOutputStream fileOut = new FileOutputStream(fileFullPath)) {</span>
+<span class="nc" id="L421">                workbook.write(fileOut);</span>
+            }
+<span class="nc" id="L423">            poJSON = new JSONObject();</span>
+<span class="nc" id="L424">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+//            poJSON.put(&quot;message&quot;, &quot;Exported to Excel successfully!&quot;);
+
+<span class="nc" id="L427">        } catch (SQLException | IOException e) {</span>
+<span class="nc" id="L428">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L429">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
+<span class="nc" id="L430">            e.printStackTrace();</span>
+<span class="nc" id="L431">        }</span>
+
+<span class="nc" id="L433">        return poJSON;</span>
+    }
+
+    private static CellStyle getHeaderCellStyle(Workbook workbook) {
+<span class="nc" id="L437">        CellStyle headerStyle = workbook.createCellStyle();</span>
+
+        // Set background color
+<span class="nc" id="L440">        headerStyle.setFillForegroundColor(IndexedColors.OLIVE_GREEN.getIndex());</span>
+<span class="nc" id="L441">        headerStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);</span>
+
+<span class="nc" id="L443">        Font font = workbook.createFont();</span>
+<span class="nc" id="L444">        font.setBold(true);</span>
+<span class="nc" id="L445">        font.setColor(IndexedColors.WHITE.getIndex());</span>
+<span class="nc" id="L446">        font.setFontHeightInPoints((short) 12);</span>
+<span class="nc" id="L447">        headerStyle.setFont(font);</span>
+
+        // Set center alignment
+<span class="nc" id="L450">        headerStyle.setAlignment(HorizontalAlignment.CENTER);</span>
+<span class="nc" id="L451">        headerStyle.setVerticalAlignment(VerticalAlignment.CENTER);</span>
+        // Set borders for the header cells
+<span class="nc" id="L453">        headerStyle.setBorderTop(BorderStyle.THIN);</span>
+<span class="nc" id="L454">        headerStyle.setTopBorderColor(IndexedColors.WHITE.getIndex()); // Set top border color to black</span>
+<span class="nc" id="L455">        headerStyle.setBorderBottom(BorderStyle.THIN);</span>
+<span class="nc" id="L456">        headerStyle.setBottomBorderColor(IndexedColors.WHITE.getIndex()); // Set bottom border color to black</span>
+<span class="nc" id="L457">        headerStyle.setBorderLeft(BorderStyle.THIN);</span>
+<span class="nc" id="L458">        headerStyle.setLeftBorderColor(IndexedColors.WHITE.getIndex()); // Set left border color to black</span>
+<span class="nc" id="L459">        headerStyle.setBorderRight(BorderStyle.THIN);</span>
+<span class="nc" id="L460">        headerStyle.setRightBorderColor(IndexedColors.WHITE.getIndex()); // Set right border color to black</span>
+
+<span class="nc" id="L462">        return headerStyle;</span>
+    }
+
+    private JSONObject showUI() throws JRException, SQLException {
+
+<span class="nc" id="L467">        ReportUtilViewController loController = new ReportUtilViewController();</span>
+<span class="nc" id="L468">        URL fxURLResource = loController.getClass().getResource(</span>
+                &quot;/ph/com/guanzongroup/cas/invx/whse/report/view/ReportUtilView.fxml&quot;
+        );
+<span class="nc" id="L471">        FXMLLoader fxmlLoader = new FXMLLoader(fxURLResource);</span>
+<span class="nc" id="L472">        fxmlLoader.setLocation(fxURLResource);</span>
+
+<span class="nc" id="L474">        loController.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L475">        loController.setJasperPath(psJasperPath);</span>
+<span class="nc" id="L476">        loController.setJasperPrint(reportPrint);</span>
+<span class="nc" id="L477">        loController.setReportName(psReportName);</span>
+<span class="nc" id="L478">        loController.isWithExport(pbisWithExport);</span>
+<span class="nc" id="L479">        loController.isWithExportPDF(pbisWithExportPDF);</span>
+
+<span class="nc bnc" id="L481" title="All 2 branches missed.">        if (plReportListener != null) {</span>
+<span class="nc" id="L482">            loController.setReportListener(plReportListener);</span>
+        }
+
+        try {
+<span class="nc" id="L486">            fxmlLoader.setController(loController);</span>
+<span class="nc" id="L487">            Parent parent = fxmlLoader.load();</span>
+<span class="nc" id="L488">            reportStage = new Stage();</span>
+
+            /* SET FORM MOVABLE */
+<span class="nc" id="L491">            parent.setOnMousePressed(event -&gt; {</span>
+<span class="nc" id="L492">                xOffset = event.getSceneX();</span>
+<span class="nc" id="L493">                yOffset = event.getSceneY();</span>
+<span class="nc" id="L494">            });</span>
+<span class="nc" id="L495">            parent.setOnMouseDragged(event -&gt; {</span>
+<span class="nc" id="L496">                reportStage.setX(event.getScreenX() - xOffset);</span>
+<span class="nc" id="L497">                reportStage.setY(event.getScreenY() - yOffset);</span>
+<span class="nc" id="L498">            });</span>
+            /* END SET FORM MOVABLE */
+
+<span class="nc" id="L501">            Scene scene = new Scene(parent);</span>
+
+            // Get screen size and set stage to 75% of it
+<span class="nc" id="L504">            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();</span>
+<span class="nc" id="L505">            reportStage.setWidth(screenBounds.getWidth() * 0.75);</span>
+<span class="nc" id="L506">            reportStage.setHeight(screenBounds.getHeight() * 0.75);</span>
+
+            // Center stage
+<span class="nc" id="L509">            reportStage.setX((screenBounds.getWidth() - reportStage.getWidth()) / 2);</span>
+<span class="nc" id="L510">            reportStage.setY((screenBounds.getHeight() - reportStage.getHeight()) / 2);</span>
+
+<span class="nc" id="L512">            scene.setFill(Color.TRANSPARENT);</span>
+<span class="nc" id="L513">            reportStage.initModality(Modality.APPLICATION_MODAL);</span>
+<span class="nc" id="L514">            reportStage.initStyle(StageStyle.TRANSPARENT);</span>
+<span class="nc" id="L515">            reportStage.setAlwaysOnTop(pbisAlwaysTop);</span>
+<span class="nc" id="L516">            reportStage.setScene(scene);</span>
+<span class="nc" id="L517">            reportStage.showAndWait();</span>
+
+<span class="nc" id="L519">        } catch (IOException e) {</span>
+<span class="nc" id="L520">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L521">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
+<span class="nc" id="L522">            e.printStackTrace();</span>
+<span class="nc" id="L523">            return poJSON;</span>
+<span class="nc" id="L524">        }</span>
+<span class="nc bnc" id="L525" title="All 2 branches missed.">        if (!loController.isCancelled()) {</span>
+<span class="nc" id="L526">            poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+//            poJSON.put(&quot;message&quot;, &quot;UI Displayed!&quot;);
+<span class="nc" id="L528">            return poJSON;</span>
+        }
+
+<span class="nc" id="L531">        return loController.getMessage();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

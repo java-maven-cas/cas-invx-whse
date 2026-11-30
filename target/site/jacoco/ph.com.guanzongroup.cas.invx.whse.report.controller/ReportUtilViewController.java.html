@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReportUtilViewController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-invx-whse</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.invx.whse.report.controller</a> &gt; <span class="el_source">ReportUtilViewController.java</span></div><h1>ReportUtilViewController.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.invx.whse.report.controller;
+
+
+
+import java.awt.print.PrinterJob;
+import java.io.File;
+import java.net.URL;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
+import javafx.embed.swing.SwingNode;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.control.Button;
+import javafx.scene.control.ProgressIndicator;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.text.Text;
+import javafx.stage.FileChooser;
+import javax.swing.JButton;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperPrintManager;
+import net.sf.jasperreports.swing.JRViewer;
+import net.sf.jasperreports.swing.JRViewerToolbar;
+import org.guanzon.appdriver.agent.ShowMessageFX;
+import org.guanzon.appdriver.base.CommonUtils;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.invx.whse.report.ReportUtilListener;
+
+/**
+ * FXML Controller class
+ *
+ * @author Maynard
+ */
+<span class="nc" id="L46">public class ReportUtilViewController implements Initializable {</span>
+
+    private GRiderCAS poGRider;
+<span class="nc" id="L49">    private Map&lt;String, Object&gt; poParamater = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L50">    private String psJasperPath = &quot;&quot;;</span>
+<span class="nc" id="L51">    private String psSQLRecord = &quot;&quot;;</span>
+<span class="nc" id="L52">    private String psReportName = &quot;&quot;;</span>
+
+    private ResultSet loRSRecord;
+
+    private JSONObject poJSON;
+
+<span class="nc" id="L58">    private boolean pbisWithExportPDF = false;</span>
+<span class="nc" id="L59">    private boolean pbisWithExport = false;</span>
+<span class="nc" id="L60">    private boolean pbisCancelled = false;</span>
+
+    private ReportUtilListener plReportListener;
+<span class="nc" id="L63">    private JRViewer jrViewer = null;</span>
+<span class="nc" id="L64">    private JasperPrint psjpReport = null;</span>
+
+    @FXML
+    private AnchorPane apMainReport, apReport;
+    @FXML
+    private Text lblCaption;
+    @FXML
+    private Button btnPrint, btnExport, btnClose, btnExit, btnExportPDF;
+
+    /**
+     * Initializes the controller class.
+     */
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        // TODO
+<span class="nc" id="L79">        poJSON = new JSONObject();</span>
+<span class="nc" id="L80">        lblCaption.setText(lblCaption.getText() + &quot; (&quot; + psReportName + &quot;)&quot;);</span>
+<span class="nc" id="L81">        initButton();</span>
+        try {
+<span class="nc" id="L83">            generateReport();</span>
+<span class="nc" id="L84">        } catch (JRException | SQLException ex) {</span>
+<span class="nc" id="L85">            Logger.getLogger(ReportUtilViewController.class.getName()).log(Level.SEVERE, null, ex);</span>
+
+<span class="nc" id="L87">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L88">            poJSON.put(&quot;message&quot;, &quot;Report is Generating! Encountered Error !&quot; + ex.getMessage());</span>
+<span class="nc" id="L89">            CommonUtils.closeStage(btnExit);</span>
+<span class="nc" id="L90">        }</span>
+
+<span class="nc" id="L92">    }</span>
+
+    private void initButton() {
+<span class="nc" id="L95">        btnExport.setVisible(pbisWithExport);</span>
+<span class="nc" id="L96">        btnExport.setManaged(pbisWithExport);</span>
+<span class="nc" id="L97">        btnExportPDF.setVisible(pbisWithExportPDF);</span>
+<span class="nc" id="L98">        btnExportPDF.setManaged(pbisWithExportPDF);</span>
+<span class="nc" id="L99">        btnPrint.setManaged(true);</span>
+<span class="nc" id="L100">        btnClose.setManaged(true);</span>
+<span class="nc" id="L101">    }</span>
+
+    @FXML
+    private void cmdButton_Click(ActionEvent event) {
+<span class="nc" id="L105">        String lsButton = ((Button) event.getSource()).getId();</span>
+<span class="nc bnc" id="L106" title="All 5 branches missed.">        switch (lsButton) {</span>
+
+            case &quot;btnPrint&quot;:
+<span class="nc bnc" id="L109" title="All 2 branches missed.">                if (!isJSONSuccess(printRecord(), &quot;Initialize printing! &quot;)) {</span>
+<span class="nc" id="L110">                    return;</span>
+                }
+
+<span class="nc bnc" id="L113" title="All 2 branches missed.">                if (plReportListener != null) {</span>
+<span class="nc" id="L114">                    plReportListener.onReportPrint();</span>
+                }
+                break;
+
+            case &quot;btnExport&quot;:
+<span class="nc bnc" id="L119" title="All 2 branches missed.">                if (plReportListener != null) {</span>
+<span class="nc" id="L120">                    plReportListener.onReportExport();</span>
+                }
+                break;
+            case &quot;btnExportPDF&quot;:
+<span class="nc bnc" id="L124" title="All 2 branches missed.">                if (!isJSONSuccess(exportByPDF(), &quot;Initialize export PDF! &quot;)) {</span>
+<span class="nc" id="L125">                    return;</span>
+                }
+
+<span class="nc bnc" id="L128" title="All 2 branches missed.">                if (plReportListener != null) {</span>
+<span class="nc" id="L129">                    plReportListener.onReportExportPDF();</span>
+                }
+                break;
+            case &quot;btnClose&quot;:
+            case &quot;btnExit&quot;:
+<span class="nc bnc" id="L134" title="All 2 branches missed.">                if (plReportListener != null) {</span>
+<span class="nc" id="L135">                    plReportListener.onReportClose();</span>
+                }
+<span class="nc" id="L137">                poJSON = new JSONObject();</span>
+<span class="nc" id="L138">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L139">                CommonUtils.closeStage(btnExit);</span>
+                break;
+        }
+
+<span class="nc" id="L143">    }</span>
+
+    public void setApplicationDriver(Object applicationDriver) {
+<span class="nc" id="L146">        poGRider = (GRiderCAS) applicationDriver;</span>
+<span class="nc" id="L147">    }</span>
+
+    public void setJasperPath(String jasperPath) {
+<span class="nc" id="L150">        psJasperPath = jasperPath;</span>
+<span class="nc" id="L151">    }</span>
+
+    public void setReportName(String reportName) {
+<span class="nc" id="L154">        psReportName = reportName;</span>
+<span class="nc" id="L155">    }</span>
+
+    public void isWithExport(boolean iswithExport) {
+<span class="nc" id="L158">        pbisWithExport = iswithExport;</span>
+<span class="nc" id="L159">    }</span>
+
+    public void isWithExportPDF(boolean iswithExport) {
+<span class="nc" id="L162">        pbisWithExportPDF = iswithExport;</span>
+<span class="nc" id="L163">    }</span>
+
+    public JSONObject getMessage() {
+<span class="nc" id="L166">        return poJSON;</span>
+    }
+
+    public void setJasperPrint(JasperPrint jasperPrint) {
+<span class="nc" id="L170">        this.psjpReport = jasperPrint;</span>
+<span class="nc" id="L171">    }</span>
+
+    public void setParameter(Map&lt;String, Object&gt; value) {
+<span class="nc" id="L174">        poParamater = value;</span>
+<span class="nc" id="L175">    }</span>
+
+    public void addParameter(String keyParameter, Object value) {
+<span class="nc" id="L178">        poParamater.put(keyParameter, value);</span>
+<span class="nc" id="L179">    }</span>
+
+    public boolean isCancelled() {
+<span class="nc" id="L182">        return pbisCancelled;</span>
+    }
+
+    public void setReportListener(ReportUtilListener listener) {
+<span class="nc" id="L186">        this.plReportListener = listener;</span>
+<span class="nc" id="L187">    }</span>
+
+    public JSONObject generateReport() throws JRException, SQLException {
+
+<span class="nc" id="L191">        hideReport();</span>
+<span class="nc" id="L192">        StackPane overlay = getOverlayProgress(apReport);</span>
+<span class="nc" id="L193">        ProgressIndicator pi = (ProgressIndicator) overlay.getChildren().get(0);</span>
+<span class="nc" id="L194">        overlay.setVisible(true);</span>
+<span class="nc" id="L195">        pi.setVisible(true);</span>
+
+<span class="nc" id="L197">        Task&lt;Void&gt; clusterDeliveryTask = new Task&lt;Void&gt;() {</span>
+
+            @Override
+            protected Void call() throws Exception {
+<span class="nc" id="L201">                LoadReport();</span>
+<span class="nc" id="L202">                return null;</span>
+            }
+
+            @Override
+            protected void succeeded() {
+<span class="nc" id="L207">                overlay.setVisible(false);</span>
+<span class="nc" id="L208">                pi.setVisible(false);</span>
+<span class="nc" id="L209">            }</span>
+
+            @Override
+            protected void failed() {
+<span class="nc" id="L213">                overlay.setVisible(false);</span>
+<span class="nc" id="L214">                pi.setVisible(false);</span>
+<span class="nc" id="L215">            }</span>
+
+            @Override
+            protected void cancelled() {
+<span class="nc" id="L219">                overlay.setVisible(false);</span>
+<span class="nc" id="L220">                pi.setVisible(false);</span>
+<span class="nc" id="L221">            }</span>
+        };
+
+<span class="nc" id="L224">        Thread thread = new Thread(clusterDeliveryTask);</span>
+<span class="nc" id="L225">        thread.setDaemon(true);</span>
+<span class="nc" id="L226">        thread.start();</span>
+
+<span class="nc" id="L228">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L229">        poJSON.put(&quot;message&quot;, &quot;Report is Generating&quot;);</span>
+<span class="nc" id="L230">        return poJSON;</span>
+    }
+
+    private JSONObject LoadReport() throws SQLException, JRException {
+
+<span class="nc" id="L235">        String printFileName = psjpReport.toString();</span>
+<span class="nc bnc" id="L236" title="All 2 branches missed.">        if (printFileName != null) {</span>
+<span class="nc" id="L237">            return showReport();</span>
+        } else {
+<span class="nc" id="L239">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L240">            poJSON.put(&quot;message&quot;, &quot;Invalid JasperPrint. Please inform MIS.&quot;);</span>
+<span class="nc" id="L241">            return poJSON;</span>
+
+        }
+
+    }
+
+    private JSONObject showReport() {
+<span class="nc" id="L248">        poJSON = new JSONObject();</span>
+<span class="nc bnc" id="L249" title="All 2 branches missed.">        if (plReportListener != null) {</span>
+<span class="nc" id="L250">            plReportListener.onReportOpen();</span>
+        }
+
+<span class="nc" id="L253">        jrViewer = new JRViewer(psjpReport);</span>
+
+        // Remove Print and Save buttons from JRViewer toolbar
+<span class="nc bnc" id="L256" title="All 2 branches missed.">        for (int lnComponent = 0; lnComponent &lt; jrViewer.getComponentCount(); lnComponent++) {</span>
+<span class="nc bnc" id="L257" title="All 2 branches missed.">            if (jrViewer.getComponent(lnComponent) instanceof JRViewerToolbar) {</span>
+<span class="nc" id="L258">                JRViewerToolbar toolbar = (JRViewerToolbar) jrViewer.getComponent(lnComponent);</span>
+
+<span class="nc bnc" id="L260" title="All 2 branches missed.">                for (int lnToolBar = 0; lnToolBar &lt; toolbar.getComponentCount(); lnToolBar++) {</span>
+<span class="nc bnc" id="L261" title="All 2 branches missed.">                    if (toolbar.getComponent(lnToolBar) instanceof JButton) {</span>
+<span class="nc" id="L262">                        JButton button = (JButton) toolbar.getComponent(lnToolBar);</span>
+
+<span class="nc bnc" id="L264" title="All 2 branches missed.">                        if (button.getToolTipText() != null) {</span>
+<span class="nc bnc" id="L265" title="All 4 branches missed.">                            if (button.getToolTipText().equals(&quot;Save&quot;) || button.getToolTipText().equals(&quot;Print&quot;)) {</span>
+<span class="nc" id="L266">                                button.setEnabled(false);</span>
+<span class="nc" id="L267">                                button.setVisible(false);</span>
+                            }
+                        }
+                    }
+                }
+
+<span class="nc" id="L273">                toolbar.revalidate();</span>
+<span class="nc" id="L274">                toolbar.repaint();</span>
+            }
+        }
+<span class="nc" id="L277">        SwingNode swingNode = new SwingNode();</span>
+<span class="nc" id="L278">        javafx.application.Platform.runLater(() -&gt; {</span>
+<span class="nc" id="L279">            swingNode.setContent(jrViewer);</span>
+
+<span class="nc" id="L281">            AnchorPane.setTopAnchor(swingNode, 0.0);</span>
+<span class="nc" id="L282">            AnchorPane.setBottomAnchor(swingNode, 0.0);</span>
+<span class="nc" id="L283">            AnchorPane.setLeftAnchor(swingNode, 0.0);</span>
+<span class="nc" id="L284">            AnchorPane.setRightAnchor(swingNode, 0.0);</span>
+
+<span class="nc" id="L286">            apReport.getChildren().add(swingNode);</span>
+<span class="nc" id="L287">            apReport.setVisible(true);</span>
+<span class="nc" id="L288">        });</span>
+
+<span class="nc" id="L290">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L291">        poJSON.put(&quot;message&quot;, &quot;Report generated.&quot;);</span>
+<span class="nc" id="L292">        return poJSON;</span>
+    }
+
+    private JSONObject printRecord() {
+<span class="nc" id="L296">        poJSON = new JSONObject();</span>
+        try {
+<span class="nc bnc" id="L298" title="All 2 branches missed.">            if (psjpReport == null) {</span>
+<span class="nc" id="L299">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L300">                poJSON.put(&quot;message&quot;, &quot;Invalid Jasper Print Detected.&quot;);</span>
+
+            }
+<span class="nc" id="L303">            PrinterJob job = PrinterJob.getPrinterJob();</span>
+<span class="nc bnc" id="L304" title="All 2 branches missed.">            if (job.printDialog()) {</span>
+<span class="nc" id="L305">                JasperPrintManager.printReport(psjpReport, false);</span>
+<span class="nc" id="L306">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L307">                return poJSON;</span>
+            } else {
+<span class="nc" id="L309">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L310">                return poJSON;</span>
+            }
+<span class="nc" id="L312">        } catch (JRException ex) {</span>
+<span class="nc" id="L313">            Logger.getLogger(ReportUtilViewController.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L314">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L315">            poJSON.put(&quot;message&quot;, ex.getMessage());</span>
+<span class="nc" id="L316">            return poJSON;</span>
+        }
+    }
+
+    private JSONObject exportByPDF() {
+<span class="nc" id="L321">        poJSON = new JSONObject();</span>
+
+<span class="nc bnc" id="L323" title="All 2 branches missed.">        if (psjpReport == null) {</span>
+<span class="nc" id="L324">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L325">            poJSON.put(&quot;message&quot;, &quot;Report is null&quot;);</span>
+<span class="nc" id="L326">            return poJSON;</span>
+        }
+
+        try {
+<span class="nc" id="L330">            FileChooser fileChooser = new FileChooser();</span>
+<span class="nc" id="L331">            fileChooser.setTitle(&quot;Save Report as PDF&quot;);</span>
+<span class="nc" id="L332">            fileChooser.getExtensionFilters().add(</span>
+                    new FileChooser.ExtensionFilter(&quot;PDF Files&quot;, &quot;*.pdf&quot;)
+            );
+<span class="nc" id="L335">            fileChooser.setInitialFileName(psReportName + &quot;.pdf&quot;);</span>
+
+<span class="nc" id="L337">            File file = fileChooser.showSaveDialog(this.apMainReport.getScene().getWindow());</span>
+<span class="nc bnc" id="L338" title="All 2 branches missed.">            if (file != null) {</span>
+<span class="nc" id="L339">                JasperExportManager.exportReportToPdfFile(psjpReport, file.getAbsolutePath());</span>
+<span class="nc" id="L340">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L341">                poJSON.put(&quot;message&quot;, &quot;Report is Exported to PDF&quot;);</span>
+
+<span class="nc" id="L343">                return poJSON;</span>
+            } else {
+<span class="nc" id="L345">                poJSON = new JSONObject();</span>
+<span class="nc" id="L346">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+
+<span class="nc" id="L348">                return poJSON;</span>
+            }
+<span class="nc" id="L350">        } catch (Exception e) {</span>
+<span class="nc" id="L351">            e.printStackTrace();</span>
+
+<span class="nc" id="L353">            poJSON = new JSONObject();</span>
+<span class="nc" id="L354">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L355">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
+<span class="nc" id="L356">            return poJSON;</span>
+        }
+
+    }
+
+    private void hideReport() {
+<span class="nc" id="L362">        jrViewer = new JRViewer(null);</span>
+<span class="nc" id="L363">        apReport.getChildren().clear();</span>
+<span class="nc" id="L364">        jrViewer.setVisible(false);</span>
+<span class="nc" id="L365">        apReport.setVisible(false);</span>
+<span class="nc" id="L366">    }</span>
+
+    private StackPane getOverlayProgress(AnchorPane foAnchorPane) {
+<span class="nc" id="L369">        ProgressIndicator localIndicator = null;</span>
+<span class="nc" id="L370">        StackPane localOverlay = null;</span>
+
+        // Check if overlay already exists
+<span class="nc bnc" id="L373" title="All 2 branches missed.">        for (Node node : foAnchorPane.getChildren()) {</span>
+<span class="nc bnc" id="L374" title="All 2 branches missed.">            if (node instanceof StackPane) {</span>
+<span class="nc" id="L375">                StackPane stack = (StackPane) node;</span>
+<span class="nc bnc" id="L376" title="All 2 branches missed.">                for (Node child : stack.getChildren()) {</span>
+<span class="nc bnc" id="L377" title="All 2 branches missed.">                    if (child instanceof ProgressIndicator) {</span>
+<span class="nc" id="L378">                        localIndicator = (ProgressIndicator) child;</span>
+<span class="nc" id="L379">                        localOverlay = stack;</span>
+<span class="nc" id="L380">                        break;</span>
+                    }
+<span class="nc" id="L382">                }</span>
+            }
+<span class="nc" id="L384">        }</span>
+
+<span class="nc bnc" id="L386" title="All 2 branches missed.">        if (localIndicator == null) {</span>
+<span class="nc" id="L387">            localIndicator = new ProgressIndicator();</span>
+<span class="nc" id="L388">            localIndicator.setMaxSize(50, 50);</span>
+<span class="nc" id="L389">            localIndicator.setVisible(false);</span>
+<span class="nc" id="L390">            localIndicator.setStyle(&quot;-fx-progress-color: orange;&quot;);</span>
+        }
+
+<span class="nc bnc" id="L393" title="All 2 branches missed.">        if (localOverlay == null) {</span>
+<span class="nc" id="L394">            localOverlay = new StackPane();</span>
+<span class="nc" id="L395">            localOverlay.setPickOnBounds(false); // Let clicks through</span>
+<span class="nc" id="L396">            localOverlay.getChildren().add(localIndicator);</span>
+
+<span class="nc" id="L398">            AnchorPane.setTopAnchor(localOverlay, 0.0);</span>
+<span class="nc" id="L399">            AnchorPane.setBottomAnchor(localOverlay, 0.0);</span>
+<span class="nc" id="L400">            AnchorPane.setLeftAnchor(localOverlay, 0.0);</span>
+<span class="nc" id="L401">            AnchorPane.setRightAnchor(localOverlay, 0.0);</span>
+
+<span class="nc" id="L403">            foAnchorPane.getChildren().add(localOverlay);</span>
+        }
+
+<span class="nc" id="L406">        return localOverlay;</span>
+    }
+
+    private boolean isJSONSuccess(JSONObject loJSON, String fsModule) {
+<span class="nc" id="L410">        String result = (String) loJSON.get(&quot;result&quot;);</span>
+<span class="nc bnc" id="L411" title="All 2 branches missed.">        if (&quot;error&quot;.equals(result)) {</span>
+<span class="nc" id="L412">            String message = (String) loJSON.get(&quot;message&quot;);</span>
+<span class="nc" id="L413">            Platform.runLater(() -&gt; {</span>
+<span class="nc bnc" id="L414" title="All 2 branches missed.">                if (message != null) {</span>
+<span class="nc" id="L415">                    ShowMessageFX.Warning(null, psReportName,  message);</span>
+                }
+<span class="nc" id="L417">            });</span>
+<span class="nc" id="L418">            return false;</span>
+        }
+<span class="nc" id="L420">        String message = (String) loJSON.get(&quot;message&quot;);</span>
+
+<span class="nc" id="L422">        Platform.runLater(() -&gt; {</span>
+<span class="nc bnc" id="L423" title="All 2 branches missed.">            if (message != null) {</span>
+<span class="nc" id="L424">                ShowMessageFX.Information(null, psReportName,  message);</span>
+            }
+<span class="nc" id="L426">        });</span>
+<span class="nc" id="L427">        return true;</span>
+
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

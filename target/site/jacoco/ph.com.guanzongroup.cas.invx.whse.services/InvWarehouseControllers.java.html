@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InvWarehouseControllers.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-invx-whse</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.invx.whse.services</a> &gt; <span class="el_source">InvWarehouseControllers.java</span></div><h1>InvWarehouseControllers.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.invx.whse.services;
+
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.cas.invx.whse.StockRequest;
+
+/**
+ * Creates the stock request controller, set up as cas-inv-warehouse's
+ * InvWarehouseControllers did (branch of the user, entry numbers verified, no
+ * parent). Each call gives a new controller (cas-inv-warehouse kept one per
+ * factory). Only the stock request is here.
+ */
+public class InvWarehouseControllers {
+
+    private final GRiderCAS poGRider;
+    private final LogWrapper poLogWrapper;
+
+<span class="fc" id="L18">    public InvWarehouseControllers(GRiderCAS applicationDriver, LogWrapper logWrapper) {</span>
+<span class="fc" id="L19">        poGRider = applicationDriver;</span>
+<span class="fc" id="L20">        poLogWrapper = logWrapper;</span>
+<span class="fc" id="L21">    }</span>
+
+    public StockRequest StockRequest() {
+<span class="fc bfc" id="L24" title="All 2 branches covered.">        if (poGRider == null) {</span>
+<span class="pc bpc" id="L25" title="1 of 2 branches missed.">            if (poLogWrapper != null) {</span>
+<span class="nc" id="L26">                poLogWrapper.severe(&quot;InvWarehouseControllers.StockRequest: Application driver is not set.&quot;);</span>
+            }
+<span class="fc" id="L28">            return null;</span>
+        }
+
+<span class="fc" id="L31">        StockRequest loController = new StockRequest();</span>
+<span class="fc" id="L32">        loController.setApplicationDriver(poGRider);</span>
+<span class="fc" id="L33">        loController.setBranchCode(poGRider.getBranchCode());</span>
+<span class="fc" id="L34">        loController.setVerifyEntryNo(true);</span>
+<span class="fc" id="L35">        loController.setWithParent(false);</span>
+<span class="fc" id="L36">        loController.setLogWrapper(poLogWrapper);</span>
+<span class="fc" id="L37">        return loController;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,16 @@
+ph\com\guanzongroup\cas\invx\whse\report\ReportUtil.class
+ph\com\guanzongroup\cas\invx\whse\StockRequest.class
+ph\com\guanzongroup\cas\invx\whse\validators\StockRequestValidator.class
+ph\com\guanzongroup\cas\invx\whse\model\Model_Inv_Stock_Request_Master.class
+ph\com\guanzongroup\cas\invx\whse\report\ReportUtilListener.class
+ph\com\guanzongroup\cas\invx\whse\status\StockRequestStatus.class
+ph\com\guanzongroup\cas\invx\whse\ROQ.class
+ph\com\guanzongroup\cas\invx\whse\report\controller\ReportUtilViewController$1.class
+ph\com\guanzongroup\cas\invx\whse\status\InventoryStockIssuanceStatus.class
+ph\com\guanzongroup\cas\invx\whse\services\InvWarehouseModels.class
+ph\com\guanzongroup\cas\invx\whse\StockRequest$1.class
+ph\com\guanzongroup\cas\invx\whse\model\Models.class
+ph\com\guanzongroup\cas\invx\whse\services\InvWarehouseControllers.class
+ph\com\guanzongroup\cas\invx\whse\report\controller\ReportUtilViewController.class
+ph\com\guanzongroup\cas\invx\whse\model\Model_Inv_Stock_Request_Detail.class
+ph\com\guanzongroup\cas\invx\whse\validators\StockRequestValidatorFactory.class

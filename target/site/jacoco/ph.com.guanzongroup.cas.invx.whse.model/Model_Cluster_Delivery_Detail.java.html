@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Cluster_Delivery_Detail.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-invx-whse</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.invx.whse.model</a> &gt; <span class="el_source">Model_Cluster_Delivery_Detail.java</span></div><h1>Model_Cluster_Delivery_Detail.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.invx.whse.model;
+
+import java.sql.SQLException;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.agent.services.ReferenceCache;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.cas.invx.whse.InventoryStockIssuanceNeo;
+import ph.com.guanzongroup.cas.invx.whse.services.DeliveryIssuanceControllers;
+import ph.com.guanzongroup.cas.param.model.Model_Branch;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
+import org.json.simple.JSONObject;
+
+/**
+ *
+ * @author maynevval 08-09-2025
+ */
+<span class="nc" id="L20">public class Model_Cluster_Delivery_Detail extends Model {</span>
+
+    //poBranch is intentionally NOT constructed in initialize() - see Branch() below, which
+    //builds it lazily on first access so opening this record never touches Branch. (poIssuance
+    //is a Transaction subclass, not a Model - out of scope for this pattern, left as-is.
+    //poInventoryMaster was previously eager-constructed here too but had no accessor anywhere
+    //in this class - removed as a dead field.)
+    private Model_Branch poBranch;
+    private InventoryStockIssuanceNeo poIssuance;
+
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L33">            this.poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L35">            this.poEntity.last();</span>
+<span class="nc" id="L36">            this.poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L38">            MiscUtil.initRowSet(poEntity);</span>
+
+<span class="nc" id="L40">            this.poEntity.insertRow();</span>
+<span class="nc" id="L41">            this.poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L43">            this.poEntity.absolute(1);</span>
+
+<span class="nc" id="L45">            this.poEntity.updateObject(&quot;nEntryNox&quot;, 1);</span>
+<span class="nc" id="L46">            this.poEntity.updateObject(&quot;nNoItemsx&quot;, 0);</span>
+<span class="nc" id="L47">            this.poEntity.updateNull(&quot;sReferNox&quot;);</span>
+<span class="nc" id="L48">            this.poEntity.updateNull(&quot;sSourceCd&quot;);</span>
+<span class="nc" id="L49">            this.poEntity.updateNull(&quot;sBranchCd&quot;);</span>
+<span class="nc" id="L50">            this.poEntity.updateString(&quot;cCancelld&quot;, &quot;0&quot;);</span>
+<span class="nc" id="L51">            this.poEntity.updateNull(&quot;dCancelld&quot;);</span>
+<span class="nc" id="L52">            this.ID = poEntity.getMetaData().getColumnLabel(1);</span>
+<span class="nc" id="L53">            this.ID2 = poEntity.getMetaData().getColumnLabel(2);</span>
+
+<span class="nc" id="L55">            this.poIssuance = new DeliveryIssuanceControllers(poGRider, null).InventoryStockIssuanceNeo();</span>
+<span class="nc" id="L56">            poIssuance.initTransaction();</span>
+<span class="nc" id="L57">            poIssuance.setWithParent(true);</span>
+<span class="nc" id="L58">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L59">        } catch (SQLException | GuanzonException e) {</span>
+<span class="nc" id="L60">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L61">            System.exit(1);</span>
+<span class="nc" id="L62">        }</span>
+<span class="nc" id="L63">    }</span>
+    //Getter &amp; Setter 
+    //sTransNox
+    //nEntryNox*
+    //sReferNox*
+    //sSourceCd*
+    //sBranchCd
+    //nNoItemsx
+    //cCancelld
+    //dCancelld
+    //dModified
+
+    //sTransNox
+    public JSONObject setTransactionNo(String transactionNo) {
+<span class="nc" id="L77">        return setValue(&quot;sTransNox&quot;, transactionNo);</span>
+    }
+
+    public String getTransactionNo() {
+<span class="nc" id="L81">        return (String) getValue(&quot;sTransNox&quot;);</span>
+    }
+
+    //nEntryNox
+    public JSONObject setEntryNo(int entryNo) {
+<span class="nc" id="L86">        return setValue(&quot;nEntryNox&quot;, entryNo);</span>
+    }
+
+    public int getEntryNo() {
+<span class="nc" id="L90">        return (int) getValue(&quot;nEntryNox&quot;);</span>
+    }
+
+    //sReferNox
+    public JSONObject setReferNo(String referno) {
+<span class="nc" id="L95">        return setValue(&quot;sReferNox&quot;, referno);</span>
+    }
+
+    public String getReferNo() {
+<span class="nc" id="L99">        return (String) getValue(&quot;sReferNox&quot;);</span>
+    }
+
+    //sSourceCd
+    public JSONObject setSourceCode(String sourceCode) {
+<span class="nc" id="L104">        return setValue(&quot;sSourceCd&quot;, sourceCode);</span>
+    }
+
+    public String getSourceCode() {
+<span class="nc" id="L108">        return (String) getValue(&quot;sSourceCd&quot;);</span>
+    }
+
+    //sBranchCd
+    public JSONObject setBranchCode(String branchCode) {
+<span class="nc" id="L113">        return setValue(&quot;sBranchCd&quot;, branchCode);</span>
+    }
+
+    public String getBranchCode() {
+<span class="nc" id="L117">        return (String) getValue(&quot;sBranchCd&quot;);</span>
+    }
+
+    //nNoItemsx
+    public JSONObject setNoOfItem(Double quantity) {
+<span class="nc" id="L122">        return setValue(&quot;nNoItemsx&quot;, quantity);</span>
+    }
+
+    public Double getNoOfItem() {
+<span class="nc" id="L126">        return Double.valueOf(getValue(&quot;nNoItemsx&quot;).toString());</span>
+    }
+
+    //cCancelld
+    public JSONObject setCancelled(String isCancelled) {
+<span class="nc" id="L131">        return setValue(&quot;cCancelld&quot;, isCancelled);</span>
+    }
+
+    public String getCancelled() {
+<span class="nc" id="L135">        return (String) getValue(&quot;cCancelld&quot;);</span>
+    }
+
+    //dCancelld
+    public JSONObject setCancelledDate(Date modifiedDate) {
+<span class="nc" id="L140">        return setValue(&quot;dCancelld&quot;, modifiedDate);</span>
+    }
+
+    public Date getCancelledDate() {
+<span class="nc" id="L144">        return (Date) getValue(&quot;dCancelld&quot;);</span>
+    }
+
+    //sModified
+    public JSONObject setModifyingId(String modifyingId) {
+<span class="nc" id="L149">        return setValue(&quot;sModified&quot;, modifyingId);</span>
+    }
+
+    public String getModifyingId() {
+<span class="nc" id="L153">        return (String) getValue(&quot;sModified&quot;);</span>
+    }
+
+    //dModified
+    public JSONObject setModifiedDate(Date modifiedDate) {
+<span class="nc" id="L158">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+    }
+
+    public Date getModifiedDate() {
+<span class="nc" id="L162">        return (Date) getValue(&quot;dModified&quot;);</span>
+    }
+
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L167">        return &quot;&quot;;</span>
+    }
+
+    public Model_Branch Branch() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L171" title="All 2 branches missed.">        if (poBranch == null) {</span>
+<span class="nc" id="L172">            poBranch = new ParamModels(poGRider).Branch();</span>
+        }
+        
+<span class="nc bnc" id="L175" title="All 2 branches missed.">        String id = (String) (getValue(&quot;sBranchCd&quot;) == null ? &quot;&quot; : getValue(&quot;sBranchCd&quot;));</span>
+
+<span class="nc bnc" id="L177" title="All 2 branches missed.">        if (!&quot;&quot;.equals(id)) {</span>
+<span class="nc bnc" id="L178" title="All 2 branches missed.">            if (this.poBranch.getEditMode() == 1 &amp;&amp; this.poBranch</span>
+<span class="nc bnc" id="L179" title="All 2 branches missed.">                    .getBranchCode().equals(id)) {</span>
+<span class="nc" id="L180">                return this.poBranch;</span>
+            }
+
+<span class="nc bnc" id="L183" title="All 2 branches missed.">            if (ReferenceCache.tryLoad(&quot;Branch&quot;, id, poBranch)) {</span>
+<span class="nc" id="L184">                return poBranch;</span>
+            }
+
+<span class="nc" id="L187">            this.poJSON = this.poBranch.openRecord(id);</span>
+<span class="nc bnc" id="L188" title="All 2 branches missed.">            if (&quot;success&quot;.equals(this.poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L189">                ReferenceCache.store(&quot;Branch&quot;, id, poBranch);</span>
+<span class="nc" id="L190">                return this.poBranch;</span>
+            }
+<span class="nc" id="L192">            this.poBranch.initialize();</span>
+<span class="nc" id="L193">            return this.poBranch;</span>
+        }
+<span class="nc" id="L195">        this.poBranch.initialize();</span>
+<span class="nc" id="L196">        return this.poBranch;</span>
+    }
+
+    public InventoryStockIssuanceNeo InventoryTransfer() throws SQLException, GuanzonException, CloneNotSupportedException {
+<span class="nc bnc" id="L200" title="All 2 branches missed.">        String id = (String) (getValue(&quot;sReferNox&quot;) == null ? &quot;&quot; : getValue(&quot;sReferNox&quot;));</span>
+        
+<span class="nc bnc" id="L202" title="All 4 branches missed.">        if (!&quot;&quot;.equals(id) &amp;&amp; id != null) {</span>
+<span class="nc" id="L203">            if (this.poIssuance</span>
+<span class="nc bnc" id="L204" title="All 2 branches missed.">                    .getMaster().getTransactionNo() != null) {</span>
+<span class="nc bnc" id="L205" title="All 2 branches missed.">                if (this.poIssuance.getEditMode() == 0 &amp;&amp; this.poIssuance</span>
+<span class="nc bnc" id="L206" title="All 2 branches missed.">                        .getMaster().getTransactionNo().equals(id)) {</span>
+
+<span class="nc" id="L208">                    poIssuance.setWithParent(true);</span>
+<span class="nc" id="L209">                    return this.poIssuance;</span>
+                }
+<span class="nc bnc" id="L211" title="All 2 branches missed.">                if (this.poIssuance.getEditMode() == 1 &amp;&amp; this.poIssuance</span>
+<span class="nc bnc" id="L212" title="All 2 branches missed.">                        .getMaster().getTransactionNo().equals(id)) {</span>
+
+<span class="nc" id="L214">                    poIssuance.setWithParent(true);</span>
+<span class="nc" id="L215">                    return this.poIssuance;</span>
+                }
+<span class="nc bnc" id="L217" title="All 2 branches missed.">                if (this.poIssuance.getEditMode() == 2 &amp;&amp; this.poIssuance</span>
+<span class="nc bnc" id="L218" title="All 2 branches missed.">                        .getMaster().getTransactionNo().equals(id)) {</span>
+
+<span class="nc" id="L220">                    poIssuance.setWithParent(true);</span>
+<span class="nc" id="L221">                    return this.poIssuance;</span>
+                }
+            }
+<span class="nc" id="L224">            this.poJSON = this.poIssuance.OpenTransaction(id);</span>
+<span class="nc bnc" id="L225" title="All 2 branches missed.">            if (&quot;success&quot;.equals(this.poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L226">                return this.poIssuance;</span>
+            }
+<span class="nc" id="L228">            this.poIssuance.initTransaction();</span>
+<span class="nc" id="L229">            poIssuance.NewTransaction();</span>
+<span class="nc" id="L230">            setReferNo(poIssuance.getMaster().getTransactionNo());</span>
+<span class="nc" id="L231">            return this.poIssuance;</span>
+        }
+<span class="nc" id="L233">        this.poIssuance.initTransaction();</span>
+<span class="nc" id="L234">        poIssuance.NewTransaction();</span>
+<span class="nc" id="L235">        setReferNo(poIssuance.getMaster().getTransactionNo());</span>
+<span class="nc" id="L236">        return this.poIssuance;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

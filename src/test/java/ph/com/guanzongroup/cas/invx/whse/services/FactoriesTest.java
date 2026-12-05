@@ -31,4 +31,48 @@ public class FactoriesTest {
         loBranch.setAccessible(true);
         assertEquals("M001", loBranch.get(loFirst));
     }
+
+    @Test
+    public void deliveryAndCountFactoriesWithoutTheDriver() {
+        assertNull(new InvWarehouseModels(null).InventoryCountMaster());
+        assertNull(new InvWarehouseModels(null).InventoryAdjustment());
+        assertNull(new InvWarehouseControllers(null, null).InventoryCount());
+        assertNull(new InvWarehouseControllers(null, null).InventoryAdjustment());
+        assertNull(new InvWarehouseModels(null).InventoryAdjustmentMaster());
+        assertNull(new InvWarehouseModels(null).InventoryAdjustmentDetail());
+        assertNull(new InvWarehouseModels(null).InventoryAdjustmentSerial());
+        DeliveryIssuanceControllers lo = new DeliveryIssuanceControllers(null, null);
+        assertNull(lo.InventoryStockIssuance());
+        assertNull(lo.InventoryStockIssuanceNeo());
+        assertNull(lo.InventoryRequestApproval());
+        assertNull(lo.DeliverySchedule());
+        assertNull(new DeliveryIssuanceModels(null).InventoryTransferMaster());
+    }
+
+    @Test
+    public void deliveryControllersAreNewOnEachCall() {
+        GRiderCAS loDriver = mock(GRiderCAS.class);
+        when(loDriver.getBranchCode()).thenReturn("M001");
+        DeliveryIssuanceControllers lo = new DeliveryIssuanceControllers(loDriver, null);
+        assertNotSame(lo.InventoryStockIssuance(), lo.InventoryStockIssuance());
+        assertNotSame(lo.DeliverySchedule(), lo.DeliverySchedule());
+        assertNotSame(new InvWarehouseControllers(loDriver, null).InventoryCount(), new InvWarehouseControllers(loDriver, null).InventoryCount());
+        assertNotSame(new InvWarehouseControllers(loDriver, null).InventoryAdjustment(), new InvWarehouseControllers(loDriver, null).InventoryAdjustment());
+    }
+
+    @Test
+    public void everyIndustryGetsTheSharedValidators() {
+        for (String lsIndustry : new String[]{"00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "99"}) {
+            assertEquals(ph.com.guanzongroup.cas.invx.whse.validators.DeliveryScheduleValidator.class,
+                    ph.com.guanzongroup.cas.invx.whse.validators.DeliveryScheduleValidatorFactory.make(lsIndustry).getClass());
+            assertEquals(ph.com.guanzongroup.cas.invx.whse.validators.InventoryCountValidator.class,
+                    ph.com.guanzongroup.cas.invx.whse.validators.InventoryCountValidatorFactory.make(lsIndustry).getClass());
+            assertEquals(ph.com.guanzongroup.cas.invx.whse.validators.InventoryStockIssuanceValidator.class,
+                    ph.com.guanzongroup.cas.invx.whse.validators.InventoryIssuanceValidatorFactory.make(lsIndustry).getClass());
+            assertEquals(ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceValidator.class,
+                    ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceValidatorFactory.make(lsIndustry).getClass());
+            assertEquals(ph.com.guanzongroup.cas.invx.whse.validators.InventoryStockRequestApprovalValidator.class,
+                    ph.com.guanzongroup.cas.invx.whse.validators.InventoryStockRequestApprovalValidatorFactory.make(lsIndustry).getClass());
+        }
+    }
 }

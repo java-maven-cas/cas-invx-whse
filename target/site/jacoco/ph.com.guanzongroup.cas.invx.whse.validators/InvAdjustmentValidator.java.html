@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InvAdjustmentValidator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-invx-whse</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.invx.whse.validators</a> &gt; <span class="el_source">InvAdjustmentValidator.java</span></div><h1>InvAdjustmentValidator.java</h1><pre class="source lang-java linenums">/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package ph.com.guanzongroup.cas.invx.whse.validators;
+
+import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Adjustment_Detail;
+import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Adjustment_Master;
+import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Adjustment_Serial;
+import ph.com.guanzongroup.cas.invx.whse.status.InvAdjustmentStatus;
+import org.json.simple.JSONObject;
+/**
+ *
+ * @author Arsiela 
+ */
+<span class="nc" id="L28">public class InvAdjustmentValidator implements GValidator{</span>
+    GRiderCAS poGRider;
+    String psTranStat;
+    JSONObject poJSON;
+    
+    Model_Inv_Adjustment_Master poMaster;
+    List&lt;Model_Inv_Adjustment_Detail&gt; paDetail;
+    List&lt;Model_Inv_Adjustment_Serial&gt; paSerial;
+
+    @Override
+    public void setApplicationDriver(Object applicationDriver) {
+<span class="nc" id="L39">        poGRider = (GRiderCAS) applicationDriver;</span>
+<span class="nc" id="L40">    }</span>
+
+    @Override
+    public void setTransactionStatus(String transactionStatus) {
+<span class="nc" id="L44">        psTranStat = transactionStatus;</span>
+<span class="nc" id="L45">    }</span>
+
+    @Override
+    public void setMaster(Object value) {
+<span class="nc" id="L49">        poMaster = (Model_Inv_Adjustment_Master) value;</span>
+<span class="nc" id="L50">    }</span>
+
+    @Override
+    public void setDetail(ArrayList&lt;Object&gt; value) {
+<span class="nc" id="L54">        throw new UnsupportedOperationException(&quot;Not supported yet.&quot;);</span>
+    }
+
+    @Override
+    public void setOthers(ArrayList&lt;Object&gt; value) {
+<span class="nc" id="L59">        throw new UnsupportedOperationException(&quot;Not supported yet.&quot;);</span>
+    }
+    
+    public void setInvDetails(List&lt;Model_Inv_Adjustment_Detail&gt; value) {
+<span class="nc" id="L63">        paDetail = value;</span>
+<span class="nc" id="L64">    }</span>
+    
+    public void setInvSerials(List&lt;Model_Inv_Adjustment_Serial&gt; value) {
+<span class="nc" id="L67">        paSerial = value;</span>
+<span class="nc" id="L68">    }</span>
+
+    @Override
+    public JSONObject validate() {
+        try {
+<span class="nc bnc" id="L73" title="All 5 branches missed.">            switch (psTranStat){</span>
+                case InvAdjustmentStatus.OPEN:
+<span class="nc" id="L75">                    return validateNew();</span>
+                case InvAdjustmentStatus.CONFIRMED:
+<span class="nc" id="L77">                    return validateApproved();</span>
+                case InvAdjustmentStatus.VOID:
+<span class="nc" id="L79">                    return validateVoid();</span>
+                case InvAdjustmentStatus.CANCELLED:
+<span class="nc" id="L81">                    return validateCancelled();</span>
+                default:
+<span class="nc" id="L83">                    poJSON = new JSONObject();</span>
+<span class="nc" id="L84">                    poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+            }
+<span class="nc" id="L86">        } catch (SQLException ex) {</span>
+<span class="nc" id="L87">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L88">        }</span>
+        
+<span class="nc" id="L90">        return poJSON;</span>
+    }
+    
+    private JSONObject validateNew() throws SQLException{
+<span class="nc" id="L94">        poJSON = new JSONObject();</span>
+<span class="nc" id="L95">        Date loTransactionDate = poMaster.getTransactionDate();</span>
+<span class="nc bnc" id="L96" title="All 2 branches missed.">        if (checkEmpty(poMaster.getTransactionNo())) {</span>
+<span class="nc" id="L97">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L98">            poJSON.put(&quot;message&quot;, &quot;Transaction no must not be empty.&quot;);</span>
+<span class="nc" id="L99">            return poJSON;</span>
+        } 
+        
+<span class="nc bnc" id="L102" title="All 2 branches missed.">        if (checkEmpty(poMaster.getCompanyId())) {</span>
+<span class="nc" id="L103">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L104">            poJSON.put(&quot;message&quot;, &quot;Company must not be empty.&quot;);</span>
+<span class="nc" id="L105">            return poJSON;</span>
+        } 
+        
+<span class="nc bnc" id="L108" title="All 2 branches missed.">        if (checkEmpty(poMaster.getIndustryCode())) {</span>
+<span class="nc" id="L109">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L110">            poJSON.put(&quot;message&quot;, &quot;Industry must not be empty.&quot;);</span>
+<span class="nc" id="L111">            return poJSON;</span>
+        } 
+        
+<span class="nc bnc" id="L114" title="All 2 branches missed.">        if (checkEmpty(poMaster.getBranchCode())) {</span>
+<span class="nc" id="L115">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L116">            poJSON.put(&quot;message&quot;, &quot;Branch must not be empty.&quot;);</span>
+<span class="nc" id="L117">            return poJSON;</span>
+        } 
+        
+<span class="nc bnc" id="L120" title="All 2 branches missed.">        if (checkEmpty(poMaster.getCategoryCode())) {</span>
+<span class="nc" id="L121">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L122">            poJSON.put(&quot;message&quot;, &quot;Category must not be empty.&quot;);</span>
+<span class="nc" id="L123">            return poJSON;</span>
+        } 
+        
+<span class="nc bnc" id="L126" title="All 2 branches missed.">        if (loTransactionDate == null) {</span>
+<span class="nc" id="L127">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L128">            poJSON.put(&quot;message&quot;, &quot;Invalid transaction date.&quot;);</span>
+<span class="nc" id="L129">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L132" title="All 2 branches missed.">        if (&quot;1900-01-01&quot;.equals(xsDateShort(loTransactionDate))) {</span>
+<span class="nc" id="L133">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L134">            poJSON.put(&quot;message&quot;, &quot;Invalid transaction date.&quot;);</span>
+<span class="nc" id="L135">            return poJSON;</span>
+        }
+        
+<span class="nc bnc" id="L138" title="All 2 branches missed.">        if (checkEmpty(poMaster.getRemarks())) {</span>
+<span class="nc" id="L139">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L140">            poJSON.put(&quot;message&quot;, &quot;Remarks is not set.&quot;);</span>
+<span class="nc" id="L141">            return poJSON;</span>
+        }
+        
+<span class="nc" id="L144">        int lnRow = 0;</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">        for(Model_Inv_Adjustment_Detail loDetail : paDetail){</span>
+<span class="nc bnc" id="L146" title="All 2 branches missed.">            if(loDetail.isReverse()){</span>
+<span class="nc" id="L147">                lnRow++;</span>
+            }
+<span class="nc bnc" id="L149" title="All 4 branches missed.">            if(checkNotEmpty(loDetail.getStockId()) &amp;&amp; loDetail.isReverse() ){</span>
+<span class="nc bnc" id="L150" title="All 2 branches missed.">                if(loDetail.getCreditQuantity() &gt; 0</span>
+<span class="nc bnc" id="L151" title="All 2 branches missed.">                    &amp;&amp; loDetail.getDebitQuantity() &gt; 0){</span>
+<span class="nc" id="L152">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L153">                    poJSON.put(&quot;message&quot;, &quot;Credit and Debit quantities cannot both be specified &quot;</span>
+                                            + &quot;at row : &quot; + lnRow
+                                            + &quot;./nPlease enter a value in only one of these fields.&quot;);
+<span class="nc" id="L156">                    return poJSON;</span>
+                }
+            }
+        
+<span class="nc" id="L160">        }</span>
+        
+<span class="nc" id="L162">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L163">        return poJSON;</span>
+    }
+    
+    private JSONObject validateApproved()throws SQLException{
+<span class="nc" id="L167">        poJSON = new JSONObject();</span>
+        
+<span class="nc" id="L169">        poJSON = validateNew();</span>
+<span class="nc bnc" id="L170" title="All 2 branches missed.">        if(&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L171">            return poJSON;</span>
+        }
+        
+<span class="nc" id="L174">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L175">        return poJSON;</span>
+    }
+    
+    private JSONObject validateVoid(){
+<span class="nc" id="L179">        poJSON = new JSONObject();</span>
+                
+<span class="nc" id="L181">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L182">        return poJSON;</span>
+    }
+    
+    private JSONObject validateCancelled(){
+<span class="nc" id="L186">        poJSON = new JSONObject();</span>
+                
+<span class="nc" id="L188">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L189">        return poJSON;</span>
+    }
+    
+    private static String xsDateShort(Date fdValue) {
+<span class="nc" id="L193">        SimpleDateFormat sdf = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;);</span>
+<span class="nc" id="L194">        String date = sdf.format(fdValue);</span>
+<span class="nc" id="L195">        return date;</span>
+    }
+    
+    private LocalDate strToDate(String val) {
+<span class="nc" id="L199">        DateTimeFormatter date_formatter = DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&quot;);</span>
+<span class="nc" id="L200">        LocalDate localDate = LocalDate.parse(val, date_formatter);</span>
+<span class="nc" id="L201">        return localDate;</span>
+    }
+    
+    private boolean checkEmpty(String fsValue){
+<span class="nc bnc" id="L205" title="All 4 branches missed.">        return fsValue == null || &quot;&quot;.equals(fsValue);</span>
+    }
+    private boolean checkNotEmpty(String fsValue){
+<span class="nc bnc" id="L208" title="All 4 branches missed.">        return fsValue != null &amp;&amp; !&quot;&quot;.equals(fsValue);</span>
+    }
+    
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

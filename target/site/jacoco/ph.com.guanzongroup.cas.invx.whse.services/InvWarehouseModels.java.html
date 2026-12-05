@@ -4,40 +4,75 @@ import org.guanzon.appdriver.agent.services.Model;
 import org.guanzon.appdriver.base.GRiderCAS;
 import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Stock_Request_Detail;
 import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Stock_Request_Master;
+import ph.com.guanzongroup.cas.invx.whse.model.Model_Inventory_Adjustment;
+import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Adjustment_Detail;
+import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Adjustment_Master;
+import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Adjustment_Serial;
+import ph.com.guanzongroup.cas.invx.whse.model.Model_Inventory_Count_Detail;
+import ph.com.guanzongroup.cas.invx.whse.model.Model_Inventory_Count_Master;
 
 /**
- * Creates the stock request models (same method names, metadata and tables as
- * cas-inv-warehouse's InvWarehouseModels; only the stock request part is
- * here). Each call gives a new model: cas-inv-warehouse kept one per factory.
+ * Creates the stock request, inventory count and adjustment models (same
+ * method names, metadata and tables as cas-inv-warehouse's InvWarehouseModels). Each call gives a new model: cas-inv-warehouse kept one per factory.
  */
 public class InvWarehouseModels {
 
     private final GRiderCAS poGRider;
 
-<span class="fc" id="L17">    public InvWarehouseModels(GRiderCAS applicationDriver) {</span>
-<span class="fc" id="L18">        poGRider = applicationDriver;</span>
-<span class="fc" id="L19">    }</span>
+<span class="fc" id="L22">    public InvWarehouseModels(GRiderCAS applicationDriver) {</span>
+<span class="fc" id="L23">        poGRider = applicationDriver;</span>
+<span class="fc" id="L24">    }</span>
 
     public Model_Inv_Stock_Request_Master InventoryStockRequestMaster() {
-<span class="fc" id="L22">        return init(new Model_Inv_Stock_Request_Master(), &quot;InventoryStockRequestMaster&quot;,</span>
+<span class="fc" id="L27">        return init(new Model_Inv_Stock_Request_Master(), &quot;InventoryStockRequestMaster&quot;,</span>
                 &quot;Model_Inv_Stock_Request_Master&quot;, &quot;Inv_Stock_Request_Master&quot;);
     }
 
     public Model_Inv_Stock_Request_Detail InventoryStockRequestDetail() {
-<span class="fc" id="L27">        return init(new Model_Inv_Stock_Request_Detail(), &quot;InventoryStockRequestDetail&quot;,</span>
+<span class="fc" id="L32">        return init(new Model_Inv_Stock_Request_Detail(), &quot;InventoryStockRequestDetail&quot;,</span>
                 &quot;Model_Inv_Stock_Request_Detail&quot;, &quot;Inv_Stock_Request_Detail&quot;);
     }
 
+    public Model_Inventory_Count_Master InventoryCountMaster() {
+<span class="fc" id="L37">        return init(new Model_Inventory_Count_Master(), &quot;InventoryCountMaster&quot;,</span>
+                &quot;Model_Inventory_Count_Master&quot;, &quot;Inventory_Count_Master&quot;);
+    }
+
+    public Model_Inventory_Count_Detail InventoryCountDetail() {
+<span class="nc" id="L42">        return init(new Model_Inventory_Count_Detail(), &quot;InventoryCountDetail&quot;,</span>
+                &quot;Model_Inventory_Count_Detail&quot;, &quot;Inventory_Count_Detail&quot;);
+    }
+
+    public Model_Inventory_Adjustment InventoryAdjustment() {
+<span class="fc" id="L47">        return init(new Model_Inventory_Adjustment(), &quot;InventoryAdjustment&quot;,</span>
+                &quot;Model_Inventory_Adjustment&quot;, &quot;Inventory_Adjustment&quot;);
+    }
+
+    public Model_Inv_Adjustment_Master InventoryAdjustmentMaster() {
+<span class="fc" id="L52">        return init(new Model_Inv_Adjustment_Master(), &quot;InventoryAdjustmentMaster&quot;,</span>
+                &quot;Model_Inv_Adjustment_Master&quot;, &quot;Inv_Adjustment_Master&quot;);
+    }
+
+    public Model_Inv_Adjustment_Detail InventoryAdjustmentDetail() {
+<span class="fc" id="L57">        return init(new Model_Inv_Adjustment_Detail(), &quot;InventoryAdjustmentDetail&quot;,</span>
+                &quot;Model_Inv_Adjustment_Detail&quot;, &quot;Inv_Adjustment_Detail&quot;);
+    }
+
+    public Model_Inv_Adjustment_Serial InventoryAdjustmentSerial() {
+<span class="fc" id="L62">        return init(new Model_Inv_Adjustment_Serial(), &quot;InventoryAdjustmentSerial&quot;,</span>
+                &quot;Model_Inv_Adjustment_Serial&quot;, &quot;Inv_Adjustment_Serial&quot;);
+    }
+
     private &lt;T extends Model&gt; T init(T foModel, String fsName, String fsXML, String fsTable) {
-<span class="pc bpc" id="L32" title="1 of 2 branches missed.">        if (poGRider == null) {</span>
-<span class="fc" id="L33">            System.err.println(&quot;InvWarehouseModels.&quot; + fsName + &quot;: Application driver is not set.&quot;);</span>
-<span class="fc" id="L34">            return null;</span>
+<span class="pc bpc" id="L67" title="1 of 2 branches missed.">        if (poGRider == null) {</span>
+<span class="fc" id="L68">            System.err.println(&quot;InvWarehouseModels.&quot; + fsName + &quot;: Application driver is not set.&quot;);</span>
+<span class="fc" id="L69">            return null;</span>
         }
-<span class="nc" id="L36">        foModel.setApplicationDriver(poGRider);</span>
-<span class="nc" id="L37">        foModel.setXML(fsXML);</span>
-<span class="nc" id="L38">        foModel.setTableName(fsTable);</span>
-<span class="nc" id="L39">        foModel.initialize();</span>
-<span class="nc" id="L40">        return foModel;</span>
+<span class="nc" id="L71">        foModel.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L72">        foModel.setXML(fsXML);</span>
+<span class="nc" id="L73">        foModel.setTableName(fsTable);</span>
+<span class="nc" id="L74">        foModel.initialize();</span>
+<span class="nc" id="L75">        return foModel;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

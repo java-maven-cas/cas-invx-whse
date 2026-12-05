@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InventoryClusterIssuanceValidator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-invx-whse</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.invx.whse.validators</a> &gt; <span class="el_source">InventoryClusterIssuanceValidator.java</span></div><h1>InventoryClusterIssuanceValidator.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.invx.whse.validators;
+
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.constant.UserRight;
+import org.guanzon.appdriver.iface.GValidator;
+import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.invx.whse.status.InventoryStockIssuanceStatus;
+import ph.com.guanzongroup.cas.invx.whse.model.Model_Cluster_Delivery_Detail;
+import ph.com.guanzongroup.cas.invx.whse.model.Model_Cluster_Delivery_Master;
+
+/**
+ * One validator for every industry: the cluster issuance rules; the industry copies in cas-inv-warehouse were the same (MC's, the others only logged under MC's name).
+ */
+<span class="fc" id="L25">public class InventoryClusterIssuanceValidator implements GValidator {</span>
+
+    GRiderCAS poGRider;
+    String psTranStat;
+    JSONObject poJSON;
+
+    Model_Cluster_Delivery_Master poMaster;
+    ArrayList&lt;Model_Cluster_Delivery_Detail&gt; paDetail;
+
+    @Override
+    public void setApplicationDriver(Object applicationDriver) {
+<span class="nc" id="L36">        poGRider = (GRiderCAS) applicationDriver;</span>
+<span class="nc" id="L37">    }</span>
+
+    @Override
+    public void setTransactionStatus(String transactionStatus) {
+<span class="nc" id="L41">        psTranStat = transactionStatus;</span>
+<span class="nc" id="L42">    }</span>
+
+    @Override
+    public void setMaster(Object value) {
+<span class="nc" id="L46">        poMaster = (Model_Cluster_Delivery_Master) value;</span>
+<span class="nc" id="L47">    }</span>
+
+    @SuppressWarnings(&quot;unchecked&quot;)
+    @Override
+    public void setDetail(ArrayList&lt;Object&gt; value) {
+<span class="nc" id="L52">        paDetail = (ArrayList&lt;Model_Cluster_Delivery_Detail&gt;) (ArrayList&lt;?&gt;) value;</span>
+<span class="nc" id="L53">    }</span>
+
+    @Override
+    public void setOthers(ArrayList&lt;Object&gt; value) {
+<span class="nc" id="L57">        throw new UnsupportedOperationException(&quot;Not supported yet.&quot;);</span>
+    }
+
+    @Override
+    public JSONObject validate() {
+        try {
+<span class="nc bnc" id="L63" title="All 6 branches missed.">            switch (psTranStat) {</span>
+                case InventoryStockIssuanceStatus.OPEN:
+<span class="nc" id="L65">                    return validateNew();</span>
+                case InventoryStockIssuanceStatus.CONFIRMED:
+<span class="nc" id="L67">                    return validateConfirmed();</span>
+                case InventoryStockIssuanceStatus.POSTED:
+<span class="nc" id="L69">                    return validatePosted();</span>
+                case InventoryStockIssuanceStatus.CANCELLED:
+<span class="nc" id="L71">                    return validateCancelled();</span>
+                case InventoryStockIssuanceStatus.VOID:
+<span class="nc" id="L73">                    return validateVoid();</span>
+                default:
+<span class="nc" id="L75">                    poJSON = new JSONObject();</span>
+<span class="nc" id="L76">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L77">                    poJSON.put(&quot;message&quot;, &quot;unsupported function&quot;);</span>
+            }
+<span class="nc" id="L79">        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
+<span class="nc" id="L80">            Logger.getLogger(InventoryClusterIssuanceValidator.class.getName()).log(Level.SEVERE, null, ex);</span>
+<span class="nc" id="L81">            poJSON = new JSONObject();</span>
+<span class="nc" id="L82">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L83">            poJSON.put(&quot;message&quot;, ex.getMessage());</span>
+<span class="nc" id="L84">        }</span>
+
+<span class="nc" id="L86">        return poJSON;</span>
+    }
+
+    private JSONObject validateNew() throws SQLException {
+<span class="nc" id="L90">        poJSON = new JSONObject();</span>
+<span class="nc" id="L91">        boolean isRequiredApproval = false;</span>
+
+<span class="nc bnc" id="L93" title="All 2 branches missed.">        if (poMaster.getTransactionDate() == null) {</span>
+<span class="nc" id="L94">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L95">            poJSON.put(&quot;message&quot;, &quot;Invalid Transaction Date.&quot;);</span>
+<span class="nc" id="L96">            return poJSON;</span>
+        }
+
+        //change transaction date 
+<span class="nc bnc" id="L100" title="All 2 branches missed.">        if (poMaster.getTransactionDate().after((Date) poGRider.getServerDate())</span>
+<span class="nc bnc" id="L101" title="All 2 branches missed.">                &amp;&amp; poMaster.getTransactionDate().before((Date) poGRider.getServerDate())) {</span>
+<span class="nc" id="L102">            poJSON.put(&quot;message&quot;, &quot;Change of transaction date are not allowed.! Approval is Required&quot;);</span>
+<span class="nc" id="L103">            isRequiredApproval = true;</span>
+        }
+
+<span class="nc bnc" id="L106" title="All 2 branches missed.">        if (poMaster.getDepartreDate() != null) {</span>
+<span class="nc" id="L107">            isRequiredApproval = true;</span>
+        }
+
+//        if (poMaster.getIndustryId() == null) {
+//            poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//            poJSON.put(&quot;message&quot;, &quot;Industry is not set.&quot;);
+//            return poJSON;
+//        }
+<span class="nc bnc" id="L115" title="All 4 branches missed.">        if (poMaster.getCompanyID() == null || poMaster.getCompanyID().isEmpty()) {</span>
+<span class="nc" id="L116">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L117">            poJSON.put(&quot;message&quot;, &quot;Company is not set.&quot;);</span>
+<span class="nc" id="L118">            return poJSON;</span>
+        }
+<span class="nc bnc" id="L120" title="All 2 branches missed.">        if (poMaster.getCategoryId()</span>
+<span class="nc bnc" id="L121" title="All 2 branches missed.">                == null || poMaster.getCategoryId().isEmpty()) {</span>
+<span class="nc" id="L122">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L123">            poJSON.put(&quot;message&quot;, &quot;Category is not set.&quot;);</span>
+<span class="nc" id="L124">            return poJSON;</span>
+        }
+<span class="nc bnc" id="L126" title="All 4 branches missed.">        if (poMaster.getBranchCode() == null || poMaster.getBranchCode().isEmpty()) {</span>
+<span class="nc" id="L127">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L128">            poJSON.put(&quot;message&quot;, &quot;Branch is not set.&quot;);</span>
+<span class="nc" id="L129">            return poJSON;</span>
+        }
+//        if (poMaster.getSerialId() == null || poMaster.getSerialId().isEmpty()) {
+//            poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//            poJSON.put(&quot;message&quot;, &quot;Serial is not set.&quot;);
+//            return poJSON;
+//        }
+//        if (poMaster.getDriverID() == null || poMaster.getDriverID().isEmpty()) {
+//            poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//            poJSON.put(&quot;message&quot;, &quot;Driver is not set.&quot;);
+//            return poJSON;
+//        }
+//        if (poMaster.getEmploy01() == null || poMaster.getEmploy01().isEmpty()) {
+//            poJSON.put(&quot;result&quot;, &quot;error&quot;);
+//            poJSON.put(&quot;message&quot;, &quot;Employee 01 is not set.&quot;);
+//            return poJSON;
+//        }
+
+<span class="nc" id="L147">        int lnDetailCount = 0;</span>
+<span class="nc bnc" id="L148" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; paDetail.size(); lnCtr++) {</span>
+<span class="nc bnc" id="L149" title="All 2 branches missed.">            if (paDetail.get(lnCtr).getReferNo() != null</span>
+<span class="nc bnc" id="L150" title="All 2 branches missed.">                    &amp;&amp; !paDetail.get(lnCtr).getReferNo().isEmpty()) {</span>
+
+<span class="nc" id="L152">                lnDetailCount++;</span>
+
+            }
+        }
+
+<span class="nc bnc" id="L157" title="All 2 branches missed.">        if (lnDetailCount &lt;= 0) {</span>
+<span class="nc" id="L158">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L159">            poJSON.put(&quot;message&quot;, &quot;Detail is not set.&quot;);</span>
+<span class="nc" id="L160">            return poJSON;</span>
+        }
+
+<span class="nc" id="L163">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L164">        poJSON.put(&quot;isRequiredApproval&quot;, isRequiredApproval);</span>
+
+<span class="nc" id="L166">        return poJSON;</span>
+    }
+
+    private JSONObject validateConfirmed() throws SQLException, GuanzonException, CloneNotSupportedException {
+<span class="nc" id="L170">        poJSON = new JSONObject();</span>
+<span class="nc" id="L171">        boolean isRequiredApproval = false;</span>
+
+<span class="nc bnc" id="L173" title="All 2 branches missed.">        if (poMaster.getTransactionDate() == null) {</span>
+<span class="nc" id="L174">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L175">            poJSON.put(&quot;message&quot;, &quot;Invalid Transaction Date.&quot;);</span>
+<span class="nc" id="L176">            return poJSON;</span>
+        }
+
+<span class="nc bnc" id="L179" title="All 2 branches missed.">        if (poMaster.getIndustryId() == null) {</span>
+<span class="nc" id="L180">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L181">            poJSON.put(&quot;message&quot;, &quot;Industry is not set.&quot;);</span>
+<span class="nc" id="L182">            return poJSON;</span>
+        }
+<span class="nc bnc" id="L184" title="All 4 branches missed.">        if (poMaster.getCompanyID() == null || poMaster.getCompanyID().isEmpty()) {</span>
+<span class="nc" id="L185">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L186">            poJSON.put(&quot;message&quot;, &quot;Company is not set.&quot;);</span>
+<span class="nc" id="L187">            return poJSON;</span>
+        }
+
+<span class="nc" id="L190">        int lnDetailCount = 0;</span>
+<span class="nc bnc" id="L191" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; paDetail.size(); lnCtr++) {</span>
+<span class="nc bnc" id="L192" title="All 2 branches missed.">            if (paDetail.get(lnCtr).getReferNo() != null</span>
+<span class="nc bnc" id="L193" title="All 2 branches missed.">                    &amp;&amp; !paDetail.get(lnCtr).getReferNo().isEmpty()) {</span>
+
+<span class="nc" id="L195">                if (paDetail.get(lnCtr).InventoryTransfer().getMaster()</span>
+<span class="nc bnc" id="L196" title="All 2 branches missed.">                        .getTransactionStatus().equals(InventoryStockIssuanceStatus.OPEN)) {</span>
+<span class="nc" id="L197">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L198">                    poJSON.put(&quot;message&quot;, &quot;Unprinted delivery Detected. Row =&quot; + lnCtr+1);</span>
+<span class="nc" id="L199">                    return poJSON;</span>
+                }
+<span class="nc" id="L201">                lnDetailCount++;</span>
+
+            }
+        }
+
+<span class="nc bnc" id="L206" title="All 2 branches missed.">        if (lnDetailCount &lt;= 0) {</span>
+<span class="nc" id="L207">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L208">            poJSON.put(&quot;message&quot;, &quot;Detail is not set.&quot;);</span>
+<span class="nc" id="L209">            return poJSON;</span>
+        }
+
+<span class="nc" id="L212">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L213">        poJSON.put(&quot;isRequiredApproval&quot;, isRequiredApproval);</span>
+
+<span class="nc" id="L215">        return poJSON;</span>
+    }
+
+    private JSONObject validatePosted() {
+<span class="nc" id="L219">        poJSON = new JSONObject();</span>
+<span class="nc" id="L220">        boolean isRequiredApproval = false;</span>
+<span class="nc bnc" id="L221" title="All 2 branches missed.">        if (poGRider.getUserLevel() &lt;= UserRight.ENCODER) {</span>
+<span class="nc" id="L222">            isRequiredApproval = true;</span>
+        }
+
+<span class="nc bnc" id="L225" title="All 2 branches missed.">        if (poMaster.getArrivalDate() == null) {</span>
+<span class="nc" id="L226">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L227">            poJSON.put(&quot;message&quot;, &quot;Invalid Arrival Transaction Date.&quot;);</span>
+<span class="nc" id="L228">            return poJSON;</span>
+        }
+
+<span class="nc" id="L231">        int lnDetailCount = 0;</span>
+<span class="nc bnc" id="L232" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; paDetail.size(); lnCtr++) {</span>
+<span class="nc bnc" id="L233" title="All 2 branches missed.">            if (paDetail.get(lnCtr).getReferNo() != null</span>
+<span class="nc bnc" id="L234" title="All 2 branches missed.">                    &amp;&amp; !paDetail.get(lnCtr).getReferNo().isEmpty()) {</span>
+
+<span class="nc" id="L236">                lnDetailCount++;</span>
+
+            }
+        }
+
+<span class="nc bnc" id="L241" title="All 2 branches missed.">        if (lnDetailCount &lt;= 0) {</span>
+<span class="nc" id="L242">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L243">            poJSON.put(&quot;message&quot;, &quot;Detail is not set.&quot;);</span>
+<span class="nc" id="L244">            return poJSON;</span>
+        }
+
+<span class="nc" id="L247">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L248">        poJSON.put(&quot;isRequiredApproval&quot;, isRequiredApproval);</span>
+<span class="nc" id="L249">        return poJSON;</span>
+    }
+
+    private JSONObject validateCancelled() throws SQLException, GuanzonException, CloneNotSupportedException {
+<span class="nc" id="L253">        boolean isRequiredApproval = false;</span>
+<span class="nc" id="L254">        poJSON = new JSONObject();</span>
+
+<span class="nc bnc" id="L256" title="All 2 branches missed.">        if (poGRider.getUserLevel() &lt;= UserRight.ENCODER) {</span>
+<span class="nc" id="L257">            isRequiredApproval = true;</span>
+        }
+
+<span class="nc bnc" id="L260" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; paDetail.size(); lnCtr++) {</span>
+<span class="nc bnc" id="L261" title="All 2 branches missed.">            if (paDetail.get(lnCtr).getReferNo() != null</span>
+<span class="nc bnc" id="L262" title="All 2 branches missed.">                    &amp;&amp; !paDetail.get(lnCtr).getReferNo().isEmpty()) {</span>
+
+<span class="nc" id="L264">                if (!paDetail.get(lnCtr).InventoryTransfer().getMaster()</span>
+<span class="nc bnc" id="L265" title="All 2 branches missed.">                        .getTransactionStatus().equals(InventoryStockIssuanceStatus.OPEN)) {</span>
+<span class="nc" id="L266">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L267">                    poJSON.put(&quot;message&quot;, &quot;Cofirmed delivery Detected. Row =&quot; + lnCtr+1);</span>
+<span class="nc" id="L268">                    return poJSON;</span>
+                }
+
+            }
+        }
+<span class="nc" id="L273">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L274">        poJSON.put(&quot;isRequiredApproval&quot;, isRequiredApproval);</span>
+<span class="nc" id="L275">        return poJSON;</span>
+    }
+
+   private JSONObject validateVoid() throws SQLException, GuanzonException, CloneNotSupportedException {
+<span class="nc" id="L279">        boolean isRequiredApproval = false;</span>
+<span class="nc" id="L280">        poJSON = new JSONObject();</span>
+
+//        if (poGRider.getUserLevel() &lt;= UserRight.ENCODER) {
+//            isRequiredApproval = true;
+//        }
+
+<span class="nc bnc" id="L286" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; paDetail.size(); lnCtr++) {</span>
+<span class="nc bnc" id="L287" title="All 2 branches missed.">            if (paDetail.get(lnCtr).getReferNo() != null</span>
+<span class="nc bnc" id="L288" title="All 2 branches missed.">                    &amp;&amp; !paDetail.get(lnCtr).getReferNo().isEmpty()) {</span>
+
+<span class="nc" id="L290">                if (paDetail.get(lnCtr).InventoryTransfer().getMaster()</span>
+<span class="nc bnc" id="L291" title="All 2 branches missed.">                        .getTransactionStatus().equals(InventoryStockIssuanceStatus.CONFIRMED)) {</span>
+<span class="nc" id="L292">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L293">                    poJSON.put(&quot;message&quot;, &quot;Cofirmed delivery Detected. Row =&quot; + lnCtr+1);</span>
+<span class="nc" id="L294">                    return poJSON;</span>
+                }
+                
+<span class="nc" id="L297">                if (paDetail.get(lnCtr).InventoryTransfer().getMaster()</span>
+<span class="nc bnc" id="L298" title="All 2 branches missed.">                        .getTransactionStatus().equals(InventoryStockIssuanceStatus.POSTED)) {</span>
+<span class="nc" id="L299">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L300">                    poJSON.put(&quot;message&quot;, &quot;Cofirmed delivery Detected. Row =&quot; + lnCtr+1);</span>
+<span class="nc" id="L301">                    return poJSON;</span>
+                }
+
+            }
+        }
+<span class="nc" id="L306">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+//        poJSON.put(&quot;isRequiredApproval&quot;, isRequiredApproval);
+<span class="nc" id="L308">        return poJSON;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

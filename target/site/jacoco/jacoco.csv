@@ -1,16 +1,258 @@
 GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.11.new TableCell() {...},197,0,22,0,40,0,15,0,4,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,TextFormaterUtil.TextUnaryOperator,17,0,2,0,4,0,3,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.LoadScreenComponents,12,0,0,0,5,0,1,0,1,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.Pairs,9,0,0,0,4,0,1,0,1,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.StageManager,156,0,12,0,42,0,14,0,8,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.new Callback() {...},23,0,0,0,2,0,2,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.new Runnable() {...},38,0,4,0,11,0,5,0,3,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,TextFormaterUtil,7,0,0,0,2,0,1,0,1,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil,7609,108,900,0,1673,8,696,2,246,2
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.ReloadableTableTask,76,0,8,0,25,0,8,0,4,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,ScreenShortcuts,259,0,50,0,54,0,38,0,13,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.RowDragLock,6,0,0,0,3,0,1,0,1,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.MonthYearPicker,9,0,0,0,2,0,2,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.new Callback() {...},14,0,0,0,2,0,2,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.new ListCell() {...},120,0,16,0,26,0,14,0,6,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.new ListCell() {...},26,0,4,0,8,0,4,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.new StringConverter() {...},27,0,6,0,3,0,6,0,3,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.new StringConverter() {...},27,0,6,0,3,0,6,0,3,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.new TableCell() {...},25,0,4,0,7,0,4,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.new Task() {...},14,0,2,0,4,0,3,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.new Runnable() {...},15,0,2,0,5,0,3,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.new EventHandler() {...},20,0,0,0,3,0,2,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,EnterSearch,169,0,40,0,27,0,26,0,6,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,CustomCommonUtil,769,0,82,0,161,0,73,0,32,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.Data,18,0,0,0,7,0,1,0,1,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.ImageViewer,119,0,2,0,31,0,8,0,7,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.JFXUtilDateResult,12,0,0,0,5,0,1,0,1,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.TableKeyEvent,47,0,12,0,11,0,8,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.Status,18,0,0,0,7,0,4,0,4,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.1.new TableRow() {...},64,0,8,0,12,0,6,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.BreakLoopException,3,0,0,0,1,0,1,0,1,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,JFXUtil.MonthYearPicker.Picker,428,0,12,0,96,0,19,0,13,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.utility,SearchFields,69,0,14,0,14,0,8,0,1,0
 cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.report,ReportUtil,1222,0,66,0,282,0,58,0,25,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,DeliverySchedule_HistoryController.new Task() {...},210,0,8,0,38,0,12,0,8,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,DeliverySchedule_HistoryController.new Task() {...},165,0,2,0,27,0,10,0,9,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCountController,4387,0,421,0,930,0,301,0,77,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_ConfirmationControllerLP_Food,3550,0,387,0,751,0,268,0,63,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,DeliverySchedule_HistoryController.new Task() {...},186,0,10,0,35,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_ConfirmationControllerAppliances,3679,0,395,0,765,0,272,0,63,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_ConfirmationControllerCar_SP,3410,0,361,0,713,0,250,0,59,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_EntryControllerMonarch_Food,3398,0,346,0,710,0,250,0,66,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_HistoryControllerCar_SP.new Task() {...},156,0,10,0,37,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_HistoryControllerCar_SP.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,DeliverySchedule_ConfirmationController,2793,0,355,0,619,0,235,0,47,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,AttachmentDialogController,678,0,40,0,168,0,48,0,27,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_HistoryController.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_HistoryController.new Task() {...},160,0,10,0,38,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_HistoryController,2087,0,203,0,425,0,145,0,39,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,WarehouseIndustryScreens.StockIssuanceNeoApprovalIndustry,0,4,0,0,0,2,0,1,0,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryRequest_ApprovalController.new Task() {...},115,0,2,0,34,0,6,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryRequest_ApprovalController.new TableCell() {...},24,0,2,0,6,0,3,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,DeliverySchedule_EntryController,2719,0,349,0,608,0,232,0,47,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_HistoryControllerLP_Food,2003,0,197,0,418,0,143,0,40,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_EntryControllerCar_SP.new Task() {...},156,0,10,0,37,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_EntryControllerCar_SP.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_HistoryControllerLP_Food.new Task() {...},150,0,10,0,35,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryAdjustment_ReportController,1970,0,95,0,351,0,81,0,29,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_HistoryControllerLP_Food.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_EntryControllerLP_Food,4100,0,453,0,864,0,311,0,70,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_EntryController,3524,0,356,0,731,0,255,0,66,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_HistoryControllerMC_SP,2046,0,201,0,420,0,144,0,39,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCount_ConfirmationController.Inclusion,99,0,8,0,18,0,9,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryAdjustment_EntryController.new JFXUtil.TableKeyEvent() {...},91,0,11,0,17,0,8,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_EntryControllerMonarch_Food.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_EntryControllerMonarch_Food.new Task() {...},150,0,10,0,35,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryStockIssuanceConfirmationController,5291,0,519,0,1004,0,354,0,74,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCount_HistoryController.Inclusion,99,0,8,0,18,0,9,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_EntryController.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_EntryControllerCar.new Task() {...},152,0,10,0,35,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_EntryController.new Task() {...},160,0,10,0,38,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_HistoryControllerAppliances,2085,0,207,0,432,0,148,0,40,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_EntryControllerCar.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,DeliverySchedule_ConfirmationController.new Task() {...},165,0,2,0,27,0,10,0,9,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryStockIssuanceNeoController_History,2982,0,280,0,585,0,202,0,58,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCount_ConfirmationController.new Task() {...},97,0,2,0,21,0,6,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCount_ConfirmationController.new Task() {...},217,0,10,0,43,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCount_ConfirmationController.new TableRow() {...},245,0,38,0,59,0,24,0,3,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_ConfirmationControllerMonarch_Food,3318,0,357,0,703,0,248,0,59,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,WarehouseIndustryScreens.StockIssuanceIndustry,4,0,0,0,2,0,1,0,1,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryStockIssuanceController.new Task() {...},192,0,2,0,35,0,11,0,10,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_ConfirmationControllerMC,3413,0,358,0,724,0,250,0,60,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_HistoryControllerCar.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_HistoryControllerCar.new Task() {...},152,0,10,0,35,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,DeliverySchedule_ConfirmationController.new Task() {...},210,0,8,0,38,0,12,0,8,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,DeliverySchedule_ConfirmationController.new Task() {...},186,0,10,0,35,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_EntryControllerAppliances.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_EntryControllerAppliances.new Task() {...},156,0,10,0,37,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_EntryControllerCar_SP.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryStockIssuanceConfirmationController.new Task() {...},216,0,2,0,37,0,11,0,10,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_EntryControllerCar_SP.new Task() {...},156,0,10,0,37,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCountReportController,1537,0,134,0,373,0,102,0,31,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCount_PostingController,3960,0,396,0,828,0,281,0,75,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_ConfirmationControllerAppliances.new Task() {...},156,0,10,0,37,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_ConfirmationControllerAppliances.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_ConfirmationControllerAppliances,3410,0,361,0,713,0,250,0,59,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,WarehouseScreens,0,1731,0,0,0,109,0,4,0,4
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_EntryControllerCar,4006,0,449,0,850,0,309,0,70,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_EntryControllerCar_SP,3480,0,354,0,728,0,254,0,66,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_EntryController,4328,0,468,0,892,0,319,0,70,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_HistoryControllerCar.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_HistoryControllerCar.new Task() {...},152,0,10,0,35,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryStockIssuanceNeoController.new Task() {...},192,0,2,0,35,0,11,0,10,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryStockIssuanceNeoController.new Task() {...},188,0,2,0,33,0,10,0,9,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,WarehouseIndustryScreens.StockIssuanceConfirmationIndustry,4,0,0,0,2,0,1,0,1,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryAdjustment_HistoryController.new JFXUtil.TableKeyEvent() {...},53,0,6,0,10,0,5,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCountController.Inclusion,99,0,8,0,18,0,9,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_ConfirmationControllerCar_SP,3646,0,393,0,761,0,271,0,63,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCount_PostingController.new Task() {...},217,0,10,0,43,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCountController.new Task() {...},217,0,10,0,43,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCountController.new Task() {...},97,0,2,0,21,0,6,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCountController.new TableRow() {...},245,0,38,0,59,0,24,0,3,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCount_PostingController.new TableRow() {...},245,0,38,0,59,0,24,0,3,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,WarehouseIndustryScreens.StockIssuanceNeoIndustry,0,4,0,0,0,2,0,1,0,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_ConfirmationControllerMonarch_Food.new Task() {...},150,0,10,0,35,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_ConfirmationControllerMonarch_Food.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_EntryControllerMC.new Task() {...},122,0,2,0,30,0,6,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_EntryControllerMC.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_HistoryControllerCar,2017,0,203,0,422,0,146,0,40,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryAdjustment_HistoryController,1277,0,73,0,276,0,70,0,29,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_EntryControllerAppliances,4458,0,484,0,927,0,330,0,72,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_HistoryController.new Task() {...},165,0,10,0,40,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_HistoryController.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_ConfirmationControllerAppliances.new Task() {...},172,0,12,0,30,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_ConfirmationControllerAppliances.new Task() {...},165,0,10,0,38,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCountReportController.new Task() {...},148,0,4,0,33,0,8,0,6,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCount_HistoryController,3966,0,403,0,825,0,284,0,75,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryRequest_ApprovalController,2017,0,204,0,443,0,158,0,52,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,DeliverySchedule_HistoryController,2230,0,270,0,491,0,183,0,42,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryAdjustment_SerialController,1098,0,92,0,223,0,76,0,27,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_HistoryControllerCar_SP,2007,0,195,0,414,0,141,0,39,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_EntryControllerCar_SP,4277,0,466,0,892,0,319,0,71,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryStockIssuanceNeoController_Approval.new Task() {...},188,0,2,0,33,0,10,0,9,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryStockIssuanceNeoController_Approval.new Task() {...},192,0,2,0,35,0,11,0,10,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryAdjustment_ReportController.new JFXUtil.TableKeyEvent() {...},53,0,6,0,10,0,5,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_EntryController.new Task() {...},165,0,10,0,38,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_ConfirmationControllerCar_SP.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_EntryController.new Task() {...},172,0,12,0,30,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_ConfirmationControllerCar_SP.new Task() {...},156,0,10,0,37,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_ConfirmationControllerCar.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_ConfirmationControllerCar.new Task() {...},152,0,10,0,35,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_ConfirmationControllerCar,3689,0,394,0,778,0,273,0,64,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_HistoryControllerCar,1992,0,197,0,418,0,143,0,40,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_EntryControllerAppliances,3466,0,350,0,724,0,252,0,66,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_HistoryControllerMC_SP.new Task() {...},156,0,10,0,37,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_ConfirmationControllerMC.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_ConfirmationControllerMC.new Task() {...},152,0,10,0,35,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_HistoryControllerMC_SP.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryStockIssuance_PostingController,3313,0,334,0,671,0,231,0,58,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_HistoryControllerLP_Food,2028,0,203,0,422,0,146,0,40,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCount_ConfirmationController,4827,0,507,0,1018,0,347,0,79,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryAdjustment_EntryController,4361,0,369,0,812,0,256,0,55,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryStockIssuanceNeoController,3658,24,456,0,748,9,294,2,50,2
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_HistoryControllerLP_Food.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_HistoryControllerLP_Food.new Task() {...},150,0,10,0,35,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_EntryControllerMC,3388,0,351,0,720,0,252,0,65,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCount_PostingController.Inclusion,99,0,8,0,18,0,9,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_ConfirmationController,3793,0,400,0,784,0,275,0,63,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCount_HistoryController.new TableRow() {...},245,0,38,0,59,0,24,0,3,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryCount_HistoryController.new Task() {...},217,0,10,0,43,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_ConfirmationController.new Task() {...},160,0,10,0,38,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_EntryControllerAppliances.new Task() {...},156,0,10,0,37,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_HistoryController,2076,0,197,0,423,0,142,0,39,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_HistoryControllerAppliances,2060,0,201,0,428,0,145,0,40,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_ConfirmationController.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_EntryControllerAppliances.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryStockIssuanceController,5118,0,514,0,988,0,351,0,74,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_ConfirmationController.new Task() {...},172,0,12,0,30,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryStockIssuanceNeoController_History.new Task() {...},188,0,2,0,33,0,10,0,9,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_ConfirmationController.new Task() {...},165,0,10,0,38,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,DeliverySchedule_EntryController.new Task() {...},169,0,10,0,31,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,DeliverySchedule_EntryController.new Task() {...},172,0,2,0,30,0,10,0,9,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,DeliverySchedule_EntryController.new Task() {...},210,0,8,0,38,0,12,0,8,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryAdjustment_SerialController.new JFXUtil.TableKeyEvent() {...},53,0,6,0,10,0,5,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_HistoryControllerAppliances.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_HistoryControllerAppliances.new Task() {...},156,0,10,0,37,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryStockIssuance_PostingController.new Task() {...},215,0,4,0,36,0,12,0,10,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryStockIssuanceHistoryController,3408,0,245,0,615,0,194,0,68,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_ConfirmationControllerLP_Food.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_ConfirmationControllerLP_Food.new Task() {...},150,0,10,0,35,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_EntryControllerLP_Food.new Task() {...},147,0,10,0,35,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_EntryControllerLP_Food.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_ConfirmationController,3446,0,363,0,719,0,251,0,59,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_ConfirmationControllerCar_SP.new Task() {...},156,0,10,0,37,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_ConfirmationControllerCar_SP.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_HistoryControllerAppliances.new Task() {...},156,0,10,0,37,0,10,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InvRequest_Roq_HistoryControllerAppliances.new Task() {...},163,0,12,0,29,0,11,0,5,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui,InventoryStockIssuanceNeoController_Approval,4757,40,576,0,953,13,372,1,64,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.status,InvAdjustmentStatus,3,0,0,0,1,0,1,0,1,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.status,DeliveryIssuanceType,20,0,0,0,2,0,2,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.status,InventoryStockIssuancePrint,31,0,8,0,12,0,10,0,3,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.status,DeliveryStockIssuanceRecord,31,0,8,0,12,0,10,0,3,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.status,DeliveryScheduleTruck,28,0,0,0,2,0,2,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.status,InventoryCountStatus,28,0,0,0,2,0,2,0,2,0
 cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.status,StockRequestStatus,3,0,0,0,1,0,1,0,1,0
 cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.status,InventoryStockIssuanceStatus,28,0,0,0,2,0,2,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.status,DeliveryScheduleStatus,28,0,0,0,2,0,2,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.status,InventoryCountPrint,35,0,8,0,14,0,11,0,4,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,InvAdjustment,7310,27,630,0,1372,9,416,2,96,2
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,InventoryRequestApproval,1495,0,124,0,290,0,95,0,29,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,DeliverySchedule,2304,12,187,0,447,4,129,1,31,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,InventoryCount.new ReportUtilListener() {...},82,0,10,0,20,0,11,0,6,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,InventoryCount.new ReportUtilListener() {...},82,0,10,0,20,0,11,0,6,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,InventoryStockIssuanceNeo,9372,0,991,0,1723,0,575,0,71,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,InvAdjustment.CustomJasperViewer,165,0,22,0,36,0,14,0,3,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,InventoryStockIssuance,5075,15,445,0,934,5,276,1,49,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,InventoryCount,7459,21,650,0,1385,7,417,2,79,2
 cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,ROQ,547,0,12,0,126,0,13,0,7,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,InventoryStockIssuanceNeo.new ReportUtilListener() {...},97,0,14,0,23,0,13,0,6,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,StockRequest,4946,12,417,0,898,4,271,1,54,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,InventoryStockIssuanceNeo.new ReportUtilListener() {...},97,0,14,0,23,0,13,0,6,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,InvAdjustment.CustomJasperViewer.new ActionListener() {...},79,0,2,0,12,0,3,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,InvAdjustment.new WindowAdapter() {...},10,0,0,0,3,0,2,0,2,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,InventoryRequestApproval.new ReportUtilListener() {...},60,0,6,0,16,0,9,0,6,0
 cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,StockRequest.new ReportUtilListener() {...},51,0,4,0,15,0,8,0,6,0
-cas-invx-whse,ph.com.guanzongroup.cas.invx.whse,StockRequest,4943,12,417,0,897,4,271,1,54,1
-cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.services,InvWarehouseControllers,4,42,1,3,1,14,1,3,0,2
-cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.services,InvWarehouseModels,14,43,1,1,5,8,1,4,0,4
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.services,DeliveryIssuanceModels,85,33,1,1,15,7,9,3,8,3
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.services,InvWarehouseControllers,12,108,3,9,3,34,3,7,0,4
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.services,DeliveryIssuanceControllers,63,96,3,11,15,28,3,10,0,6
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.services,InvWarehouseModels,24,93,1,1,6,13,2,9,1,9
 cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.report.controller,ReportUtilViewController.new Task() {...},45,0,0,0,12,0,5,0,5,0
 cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.report.controller,ReportUtilViewController,802,0,61,0,199,0,58,0,26,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Model_Inv_Adjustment_Master,568,3,56,0,114,1,62,1,34,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Model_Inventory_Adjustment,373,3,12,0,80,1,35,1,29,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Model_Inventory_Count_Master,697,3,72,0,141,1,75,1,39,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Model_Inventory_Transfer_Master,1000,3,100,0,200,1,110,1,60,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Model_Delivery_Schedule_Detail,247,0,14,0,53,0,27,0,20,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Model_Delivery_Schedule_Master,569,0,58,0,114,0,62,0,33,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Model_Cluster_Delivery_Detail,435,0,36,0,91,0,43,0,25,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Model_Inv_Adjustment_Detail,306,3,16,0,61,1,35,1,27,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Model_Inventory_Transfer_Detail_Expiration,245,0,12,0,52,0,26,0,20,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Model_Cluster_Delivery_Master,1367,0,147,0,277,0,132,0,58,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Model_Inv_Adjustment_Serial,226,3,14,0,45,1,22,1,15,1
 cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Model_Inv_Stock_Request_Master,699,3,64,0,138,1,78,1,46,1
-cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Models,25,0,2,0,6,0,2,0,1,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Model_Inventory_Transfer_Detail,627,0,66,0,127,0,67,0,34,0
 cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Model_Inv_Stock_Request_Detail,774,3,42,0,151,1,74,1,53,1
-cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.validators,StockRequestValidator,160,243,18,26,35,55,17,20,3,10
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Models,25,0,2,0,6,0,2,0,1,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.model,Model_Inventory_Count_Detail,569,0,54,0,117,0,60,0,33,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.model,ModelInventoryAdjustment_Detail,1561,0,6,0,137,0,79,0,76,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.model,ModelInventoryAdjustment_Serial,375,0,0,0,91,0,33,0,33,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.model,ModelInvTableListInformation,67,0,0,0,18,0,9,0,9,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.model,ModelJournalEntry_Detail,273,0,0,0,65,0,22,0,22,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.model,ModelDeliveryAcceptance_Attachment,214,0,0,0,41,0,10,0,10,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.model,ModelInvOrderDetail,399,0,0,0,91,0,33,0,33,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.ui.model,ModelCashDisbursement_Main,422,0,0,0,98,0,30,0,30,0
 cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.validators,StockRequestValidatorFactory,3,18,0,2,1,3,1,2,1,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.validators,InventoryCountValidator,602,3,76,0,116,1,51,1,11,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.validators,InventoryClusterIssuanceValidatorFactory,3,36,0,7,1,8,1,7,1,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.validators,InventoryStockRequestApprovalValidatorFactory,3,36,0,7,1,8,1,7,1,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.validators,InvAdjustmentValidator,418,0,43,0,91,0,40,0,17,0
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.validators,StockRequestValidator,160,243,18,26,35,55,17,20,3,10
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.validators,DeliveryScheduleValidatorFactory,3,36,0,7,1,8,1,7,1,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.validators,InventoryStockRequestApprovalValidator,289,3,37,0,63,1,27,1,8,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.validators,DeliveryScheduleValidator,525,3,58,0,110,1,42,1,11,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.validators,InventoryIssuanceValidatorFactory,7,36,1,7,2,8,2,7,1,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.validators,InventoryStockIssuanceValidator,776,3,94,0,148,1,60,1,11,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.validators,InventoryCountValidatorFactory,7,36,1,7,2,8,2,7,1,1
+cas-invx-whse,ph.com.guanzongroup.cas.invx.whse.validators,InventoryClusterIssuanceValidator,738,3,84,0,145,1,55,1,11,1

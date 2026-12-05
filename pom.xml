@@ -49,6 +49,12 @@
             <artifactId>cas-invx</artifactId>
             <version>0.2-SNAPSHOT</version>
         </dependency>
+        <!-- the stock issuance journal (cas-fund Journal, TBJ) -->
+        <dependency>
+            <groupId>ph.com.guanzongroup</groupId>
+            <artifactId>cas-fund</artifactId>
+            <version>0.2-SNAPSHOT</version>
+        </dependency>
         <dependency>
             <groupId>net.sf.jasperreports</groupId>
             <artifactId>jasperreports</artifactId>
@@ -63,6 +69,33 @@
             <groupId>com.googlecode.json-simple</groupId>
             <artifactId>json-simple</artifactId>
             <version>1.1</version>
+        </dependency>
+
+        <!-- Screens (ph.com.guanzongroup.cas.invx.whse.ui). Optional: projects that use
+             cas-invx-whse as a library don't get these through it. Same versions as integsys. -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>11</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>11</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>de.jensd</groupId>
+            <artifactId>fontawesomefx</artifactId>
+            <version>8.9</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>2.0.29</version>
+            <optional>true</optional>
         </dependency>
 
         <!-- Tests -->

@@ -1,7 +1,7 @@
 package ph.com.guanzongroup.cas.invx.whse.model;
 
 import java.sql.SQLException;
-import org.guanzon.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.appdriver.base.LogWrapper;
 
 /** Shared by the cas-invx-whse models. */
 final class Models {

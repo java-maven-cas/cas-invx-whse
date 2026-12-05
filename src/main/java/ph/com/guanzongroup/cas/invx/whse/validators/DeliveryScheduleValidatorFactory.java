@@ -5,7 +5,7 @@
  */
 package ph.com.guanzongroup.cas.invx.whse.validators;
 
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 
 public class DeliveryScheduleValidatorFactory {
 

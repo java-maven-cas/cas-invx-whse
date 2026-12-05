@@ -1,6 +1,6 @@
 package ph.com.guanzongroup.cas.invx.whse.validators;
 
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 
 /** The stock request validator of an industry (same industries as cas-inv-warehouse). */
 public class StockRequestValidatorFactory {

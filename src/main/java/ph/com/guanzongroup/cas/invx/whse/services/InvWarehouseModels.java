@@ -1,7 +1,7 @@
 package ph.com.guanzongroup.cas.invx.whse.services;
 
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
 import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Stock_Request_Detail;
 import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Stock_Request_Master;
 import ph.com.guanzongroup.cas.invx.whse.model.Model_Inventory_Adjustment;

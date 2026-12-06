@@ -92,8 +92,8 @@ import org.json.simple.parser.ParseException;
         }
 <span class="nc" id="L93">    }</span>
 
-<span class="nc" id="L95">    @FXML</span>
-    private String psFormName = &quot;Inv Stock Request ROQ Confirmation&quot;;
+    @FXML
+<span class="nc" id="L96">    private String psFormName = &quot;Inv Stock Request ROQ Confirmation&quot;;</span>
     @FXML
     private AnchorPane AnchorMain, AnchorDetailMaster;
     private StockRequest invRequestController;
@@ -217,7 +217,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L217">        } catch (ExceptionInInitializerError ex) {</span>
 <span class="nc" id="L218">            Logger.getLogger(InvRequest_Roq_ConfirmationControllerMonarch_Food.class.getName()).log(Level.SEVERE, null, ex);</span>
 
-<span class="nc" id="L220">        }</span>
+        }
         //user access: hide the buttons of the actions this user may not use (keys as in WarehouseScreens)
 <span class="nc" id="L222">        ScreenAccess.of(poApp, this)</span>
 <span class="nc" id="L223">                .action(&quot;UPDATE&quot;, btnUpdate)</span>
@@ -254,7 +254,7 @@ import org.json.simple.parser.ParseException;
 
 <span class="nc" id="L255">        } catch (Exception ex) {</span>
 <span class="nc" id="L256">            Logger.getLogger(InvRequest_Roq_ConfirmationControllerMonarch_Food.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L257">        }</span>
+        }
 
 <span class="nc" id="L259">    }</span>
 
@@ -288,13 +288,13 @@ import org.json.simple.parser.ParseException;
 <span class="nc bnc" id="L288" title="All 4 branches missed.">                    if (pnEditMode != EditMode.ADDNEW || pnEditMode != EditMode.UPDATE) {</span>
 <span class="nc" id="L289">                        pnTblInvDetailRow = moveToNextRow(currentTable, focusedCell);</span>
                     }
-                    break;
+<span class="nc" id="L291">                    break;</span>
                 case UP:
 <span class="nc" id="L293">                    pnTblInvDetailRow = pnTblInvDetailRow;</span>
 <span class="nc bnc" id="L294" title="All 4 branches missed.">                    if (pnEditMode != EditMode.ADDNEW || pnEditMode != EditMode.UPDATE) {</span>
 <span class="nc" id="L295">                        pnTblInvDetailRow = moveToPreviousRow(currentTable, focusedCell);</span>
                     }
-                    break;
+<span class="nc" id="L297">                    break;</span>
                 default:
 <span class="nc" id="L299">                    return;</span>
             }
@@ -362,10 +362,10 @@ import org.json.simple.parser.ParseException;
                     }
 <span class="nc bnc" id="L363" title="All 4 branches missed.">                    if (selectedLocalDate.isBefore(transactionDate) &amp;&amp; !lsReferNo.isEmpty()) {</span>
 <span class="nc" id="L364">                        boolean proceed = ShowMessageFX.YesNo(</span>
-                                &quot;You are changing the transaction date\n&quot;
+<span class="nc" id="L365">                                &quot;You are changing the transaction date\n&quot;</span>
                                 + &quot;If YES, seek approval to proceed with the changed date.\n&quot;
                                 + &quot;If NO, the transaction date will be remain.&quot;,
-                                psFormName, null
+<span class="nc" id="L368">                                psFormName, null</span>
                         );
 <span class="nc bnc" id="L370" title="All 2 branches missed.">                        if (proceed) {</span>
 <span class="nc bnc" id="L371" title="All 2 branches missed.">                            if (poApp.getUserLevel() &lt;= UserRight.ENCODER) {</span>
@@ -375,7 +375,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L375">                                    approved = false;</span>
                                 }
                             }
-                        } else {
+<span class="nc" id="L378">                        } else {</span>
 <span class="nc" id="L379">                            approved = false;</span>
                         }
                     }
@@ -392,10 +392,10 @@ import org.json.simple.parser.ParseException;
 
 <span class="nc bnc" id="L393" title="All 4 branches missed.">                    if (selectedLocalDate.isBefore(dateNow) &amp;&amp; !lsReferNo.isEmpty()) {</span>
 <span class="nc" id="L394">                        boolean proceed = ShowMessageFX.YesNo(</span>
-                                &quot;You selected a backdate with a reference number.\n\n&quot;
+<span class="nc" id="L395">                                &quot;You selected a backdate with a reference number.\n\n&quot;</span>
                                 + &quot;If YES, seek approval to proceed with the backdate.\n&quot;
                                 + &quot;If NO, the transaction date will be reset to today.&quot;,
-                                &quot;Backdate Confirmation&quot;, null
+<span class="nc" id="L398">                                &quot;Backdate Confirmation&quot;, null</span>
                         );
 <span class="nc bnc" id="L400" title="All 2 branches missed.">                        if (proceed) {</span>
 <span class="nc bnc" id="L401" title="All 2 branches missed.">                            if (poApp.getUserLevel() &lt;= UserRight.ENCODER) {</span>
@@ -405,7 +405,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L405">                                    approved = false;</span>
                                 }
                             }
-                        } else {
+<span class="nc" id="L408">                        } else {</span>
 <span class="nc" id="L409">                            approved = false;</span>
                         }
                     }
@@ -413,7 +413,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc bnc" id="L413" title="All 2 branches missed.">                if (approved) {</span>
 <span class="nc" id="L414">                    invRequestController.Master().setTransactionDate(</span>
 <span class="nc" id="L415">                            SQLUtil.toDate(selectedLocalDate.toString(), SQLUtil.FORMAT_SHORT_DATE));</span>
-                } else {
+<span class="nc" id="L416">                } else {</span>
 <span class="nc bnc" id="L417" title="All 2 branches missed.">                    if (pnEditMode == EditMode.ADDNEW) {</span>
 <span class="nc" id="L418">                        dpTransactionDate.setValue(dateNow);</span>
 <span class="nc" id="L419">                        invRequestController.Master().setTransactionDate(</span>
@@ -507,7 +507,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L507">        } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L508">            ShowMessageFX.Error(getStage(), e.getMessage(), &quot;Error&quot;, psFormName);</span>
 <span class="nc" id="L509">            System.exit(1);</span>
-<span class="nc" id="L510">        }</span>
+        }
 <span class="nc" id="L511">    }</span>
 
     private void handleButtonAction(ActionEvent event) {
@@ -528,7 +528,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L528">                        loadDetail();</span>
 
 <span class="nc" id="L530">                        pnEditMode = EditMode.READY;</span>
-                    } else {
+<span class="nc" id="L531">                    } else {</span>
 <span class="nc" id="L532">                        ShowMessageFX.Warning((String) loJSON.get(&quot;message&quot;), &quot;Browse&quot;, null);</span>
                     }
 <span class="nc" id="L534">                    break;</span>
@@ -662,8 +662,8 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L662">                        } catch (ParseException ex) {</span>
 <span class="nc" id="L663">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 
-<span class="nc" id="L665">                        }</span>
-                    } else {
+                        }
+<span class="nc" id="L666">                    } else {</span>
 <span class="nc" id="L667">                        loadMaster();</span>
 <span class="nc" id="L668">                        pnEditMode = invRequestController.getEditMode();</span>
 <span class="nc" id="L669">                        loadTableInvDetail();</span>
@@ -691,7 +691,7 @@ import org.json.simple.parser.ParseException;
 
                     }
 
-                    break;
+<span class="nc" id="L694">                    break;</span>
                 case &quot;btnVoid&quot;:
 <span class="nc" id="L696">                    String status = invRequestController.Master().getTransactionStatus();</span>
 
@@ -713,7 +713,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L713">                            poJSON = ScreenSignals.changed(invRequestController.VoidTransaction(&quot;Voided&quot;));</span>
 <span class="nc" id="L714">                        } catch (ParseException ex) {</span>
 <span class="nc" id="L715">                            Logger.getLogger(InvRequest_Roq_ConfirmationControllerMonarch_Food.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L716">                        }</span>
+                        }
                     }
 
 <span class="nc" id="L719">                    loadMaster();</span>
@@ -745,13 +745,13 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L745">                        tblViewOrderDetails.refresh();</span>
 <span class="nc" id="L746">                        tableListInformation.refresh();</span>
                     }
-                    break;
+<span class="nc" id="L748">                    break;</span>
 
                 case &quot;btnClose&quot;:
 <span class="nc bnc" id="L751" title="All 2 branches missed.">                    if (ShowMessageFX.YesNo(&quot;Are you sure you want to close this form?&quot;, psFormName, null)) {</span>
 <span class="nc" id="L752">                        closeScreen(AnchorMain);</span>
                     }
-                    break;
+<span class="nc" id="L754">                    break;</span>
                 case &quot;btnTransHistory&quot;:
 <span class="nc bnc" id="L756" title="All 4 branches missed.">                    if (pnEditMode != EditMode.READY &amp;&amp; pnEditMode != EditMode.UPDATE) {</span>
 <span class="nc" id="L757">                        ShowMessageFX.Warning(&quot;No transaction status history to load!&quot;, psFormName, null);</span>
@@ -766,7 +766,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L766">                    } catch (Exception ex) {</span>
 <span class="nc" id="L767">                        Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L768">                        ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
-<span class="nc" id="L769">                    }</span>
+                    }
 <span class="nc" id="L770">                    break;</span>
                 case &quot;btnPrint&quot;:
 <span class="nc bnc" id="L772" title="All 4 branches missed.">                    if (invRequestController.Master().getTransactionNo() == null || invRequestController.Master().getTransactionNo().isEmpty()) {</span>
@@ -774,8 +774,8 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L774">                        break;</span>
                     }
 <span class="nc bnc" id="L776" title="All 2 branches missed.">                    if (ShowMessageFX.OkayCancel(null, psFormName, &quot;Do you want to print the transaction ?&quot;) == true) {</span>
-<span class="nc bnc" id="L777" title="All 2 branches missed.">                        if (!isJSONSuccess(invRequestController.printRecord(),</span>
-                                &quot;Initialize Print Transaction&quot;)) {
+<span class="nc" id="L777">                        if (!isJSONSuccess(invRequestController.printRecord(),</span>
+<span class="nc bnc" id="L778" title="All 2 branches missed.">                                &quot;Initialize Print Transaction&quot;)) {</span>
                             break;
                         }
                     }
@@ -788,7 +788,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L788">        } catch (ParseException | JRException | CloneNotSupportedException | ExceptionInInitializerError | SQLException | GuanzonException | NullPointerException e) {</span>
 <span class="nc" id="L789">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(e), e);</span>
 <span class="nc" id="L790">            ShowMessageFX.Error(MiscUtil.getException(e), psFormName, null);</span>
-<span class="nc" id="L791">        }</span>
+        }
 <span class="nc" id="L792">    }</span>
 
     private boolean isJSONSuccess(JSONObject loJSON, String fsModule) {
@@ -838,9 +838,9 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L838">                                        invRequestController.INVMaster(lnCntr).getTransactionNo(),</span>
 <span class="nc" id="L839">                                        invRequestController.INVMaster(lnCntr).getReferenceNo(),</span>
 <span class="nc" id="L840">                                        SQLUtil.dateFormat(invRequestController.INVMaster(lnCntr).getTransactionDate(), SQLUtil.FORMAT_SHORT_DATE),</span>
-                                        &quot;&quot;));
+<span class="nc" id="L841">                                        &quot;&quot;));</span>
                             }
-                        } else {
+<span class="nc" id="L843">                        } else {</span>
 <span class="nc" id="L844">                            tableListInformation_data.clear();</span>
                         }
                     }
@@ -849,14 +849,14 @@ import org.json.simple.parser.ParseException;
 <span class="nc bnc" id="L849" title="All 2 branches missed.">                        if (tableListInformation_data.isEmpty()) {</span>
 <span class="nc" id="L850">                            tableListInformation.setPlaceholder(new Label(&quot;NO RECORD TO LOAD&quot;));</span>
 <span class="nc" id="L851">                            tableListInformation.setItems(FXCollections.observableArrayList(tableListInformation_data));</span>
-                        } else {
+<span class="nc" id="L852">                        } else {</span>
 <span class="nc" id="L853">                            tableListInformation.setItems(FXCollections.observableArrayList(tableListInformation_data));</span>
                         }
 <span class="nc" id="L855">                    });</span>
 
 <span class="nc" id="L857">                } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L858">                    Logger.getLogger(InvRequest_Roq_ConfirmationControllerMonarch_Food.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L859">                }</span>
+                }
 <span class="nc" id="L860">                return null;</span>
             }
 
@@ -881,7 +881,7 @@ import org.json.simple.parser.ParseException;
     private void clearDetailFields() {
         /* Detail Fields*/
 <span class="nc" id="L883">        CustomCommonUtil.setText(&quot;&quot;, tfBrand, tfBarCode, tfDescription,</span>
-                tfReservationQTY, tfQOH, tfInvType, tfROQ, tfClassification);
+<span class="nc" id="L884">                tfReservationQTY, tfQOH, tfInvType, tfROQ, tfClassification);</span>
 <span class="nc" id="L885">        CustomCommonUtil.setText(&quot;0&quot;, tfOrderQuantity);</span>
 <span class="nc" id="L886">    }</span>
 
@@ -943,8 +943,8 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L943">                                String.valueOf(detail.getQuantityOnHand()),</span>
 <span class="nc" id="L944">                                String.valueOf(detail.getReservedOrder()),</span>
 <span class="nc" id="L945">                                String.valueOf(detail.getQuantity()),</span>
-                                &quot;&quot;,
-                                &quot;&quot;
+<span class="nc" id="L946">                                &quot;&quot;,</span>
+<span class="nc" id="L947">                                &quot;&quot;</span>
                         ));
                     }
 
@@ -991,13 +991,13 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L991">                    invRequestController.Master().setReferenceNo(lsValue);</span>
 <span class="nc" id="L992">                    break;</span>
                 case &quot;tfOrderQuantity&quot;:
-<span class="nc" id="L994">                    break;</span>
+                    break;
                 case &quot;tfSearchReferenceNo&quot;:
 <span class="nc" id="L996">                    psReferID = tfSearchReferenceNo.getText();</span>
                     //loadTableList();
-<span class="nc" id="L998">                    break;</span>
+                    break;
             }
-        } else {
+<span class="nc" id="L1000">        } else {</span>
 <span class="nc" id="L1001">            loTextField.selectAll();</span>
         }
 <span class="nc" id="L1003">    };</span>
@@ -1011,14 +1011,14 @@ import org.json.simple.parser.ParseException;
 <span class="nc bnc" id="L1011" title="All 2 branches missed.">                || invRequestController.Master().getTransactionStatus().equals(StockRequestStatus.CONFIRMED)) {</span>
 <span class="nc bnc" id="L1012" title="All 2 branches missed.">            CustomCommonUtil.setDisable(!lbShow, AnchorDetailMaster);</span>
 <span class="nc bnc" id="L1013" title="All 2 branches missed.">            CustomCommonUtil.setDisable(!lbShow,</span>
-                    taRemarks);
+<span class="nc" id="L1014">                    taRemarks);</span>
 
 <span class="nc" id="L1016">            CustomCommonUtil.setDisable(true,</span>
-                    tfInvType, tfReferenceNo, dpTransactionDate, tfReservationQTY,
-                    tfQOH, tfROQ, tfClassification, tfBrand, tfBarCode, tfDescription);
+<span class="nc" id="L1017">                    tfInvType, tfReferenceNo, dpTransactionDate, tfReservationQTY,</span>
+<span class="nc" id="L1018">                    tfQOH, tfROQ, tfClassification, tfBrand, tfBarCode, tfDescription);</span>
 <span class="nc bnc" id="L1019" title="All 2 branches missed.">            CustomCommonUtil.setDisable(!lbShow, tfOrderQuantity);</span>
 
-        } else {
+<span class="nc" id="L1021">        } else {</span>
 <span class="nc" id="L1022">            CustomCommonUtil.setDisable(true, AnchorDetailMaster);</span>
         }
 
@@ -1040,16 +1040,16 @@ import org.json.simple.parser.ParseException;
 <span class="nc bnc" id="L1040" title="All 2 branches missed.">            switch (lsTextAreaID) {</span>
                 case &quot;taRemarks&quot;:
 <span class="nc" id="L1042">                    invRequestController.Master().setRemarks(lsValue);</span>
-<span class="nc" id="L1043">                    break;</span>
+                    break;
             }
-        } else {
+<span class="nc" id="L1045">        } else {</span>
 <span class="nc" id="L1046">            loTextArea.selectAll();</span>
         }
 <span class="nc" id="L1048">    };</span>
 
     private void initTextFieldKeyPressed() {
 <span class="nc" id="L1051">        List&lt;TextField&gt; loTxtField = Arrays.asList(</span>
-                tfOrderQuantity, tfSearchTransNo, tfSearchReferenceNo
+<span class="nc" id="L1052">                tfOrderQuantity, tfSearchTransNo, tfSearchReferenceNo</span>
         );
 
 <span class="nc" id="L1055">        loTxtField.forEach(tf -&gt; tf.setOnKeyPressed(event -&gt; txtField_KeyPressed(event)));</span>
@@ -1057,7 +1057,7 @@ import org.json.simple.parser.ParseException;
 
     private void initButtonsClickActions() {
 <span class="nc" id="L1059">        List&lt;Button&gt; buttons = Arrays.asList(btnSave, btnCancel,</span>
-                btnClose, btnBrowse, btnUpdate, btnRetrieve, btnConfirm, btnVoid, btnTransHistory, btnPrint);
+<span class="nc" id="L1060">                btnClose, btnBrowse, btnUpdate, btnRetrieve, btnConfirm, btnVoid, btnTransHistory, btnPrint);</span>
 
 <span class="nc" id="L1062">        buttons.forEach(button -&gt; button.setOnAction(this::handleButtonAction));</span>
 <span class="nc" id="L1063">    }</span>
@@ -1088,7 +1088,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L1088">                                loadTableList();</span>
 <span class="nc" id="L1089">                                loadTableInvDetail();</span>
 <span class="nc" id="L1090">                                initButtons(pnEditMode);</span>
-                            } else {
+<span class="nc" id="L1091">                            } else {</span>
 <span class="nc" id="L1092">                                ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), &quot;Search Information&quot;, null);</span>
                             }
 <span class="nc" id="L1094">                            break;</span>
@@ -1102,7 +1102,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L1102">                                loadTableList();</span>
 <span class="nc" id="L1103">                                loadTableInvDetail();</span>
 <span class="nc" id="L1104">                                initButtons(pnEditMode);</span>
-                            } else {
+<span class="nc" id="L1105">                            } else {</span>
 <span class="nc" id="L1106">                                ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), &quot;Search Information&quot;, null);</span>
                             }
                             break;
@@ -1162,7 +1162,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L1162">        } catch (Exception e) {</span>
 <span class="nc" id="L1163">            ShowMessageFX.Error(getStage(), e.getMessage(), &quot;Error&quot;, psFormName);</span>
 <span class="nc" id="L1164">            System.exit(1);</span>
-<span class="nc" id="L1165">        }</span>
+        }
 <span class="nc" id="L1166">    }</span>
 
     private void loadTableInvDetailAndSelectedRow() {
@@ -1282,7 +1282,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L1282">                        pnTblInvDetailRow = -1;</span>
 <span class="nc" id="L1283">                        clearDetailFields();</span>
 <span class="nc" id="L1284">                        pnEditMode = invRequestController.getEditMode();</span>
-                    } else {
+<span class="nc" id="L1285">                    } else {</span>
 <span class="nc" id="L1286">                        ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
 <span class="nc" id="L1287">                        pnEditMode = EditMode.UNKNOWN;</span>
                     }
@@ -1292,7 +1292,7 @@ import org.json.simple.parser.ParseException;
 <span class="nc" id="L1292">                } catch (CloneNotSupportedException | SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L1293">                    Logger.getLogger(InvRequest_Roq_ConfirmationControllerMonarch_Food.class.getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L1294">                    ShowMessageFX.Warning(&quot;Error loading data: &quot; + ex.getMessage(), psFormName, null);</span>
-<span class="nc" id="L1295">                }</span>
+                }
             }
         }
 <span class="nc" id="L1298">    }</span>
@@ -1337,7 +1337,7 @@ import org.json.simple.parser.ParseException;
 
 <span class="nc bnc" id="L1338" title="All 4 branches missed.">                if (isSourceNotEmpty &amp;&amp; !tfBarCode.getText().isEmpty()) {</span>
 <span class="nc" id="L1339">                    tfOrderQuantity.requestFocus();</span>
-                } else {
+<span class="nc" id="L1340">                } else {</span>
 <span class="nc bnc" id="L1341" title="All 4 branches missed.">                    if (!tfBarCode.getText().isEmpty() &amp;&amp; (pnEditMode == EditMode.UPDATE)) {</span>
 <span class="nc" id="L1342">                        tfOrderQuantity.requestFocus();</span>
                     }

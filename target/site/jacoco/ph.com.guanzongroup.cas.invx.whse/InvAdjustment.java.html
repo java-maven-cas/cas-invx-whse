@@ -220,7 +220,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
         }
 
 <span class="nc bnc" id="L222" title="All 2 branches missed.">        if ((getDetailCount() - 1) &gt;= 0) {</span>
-<span class="nc" id="L223">            if (</span>
+            if (
 <span class="nc bnc" id="L224" title="All 2 branches missed.">                checkNotEmpty(Detail(getDetailCount() - 1).getStockId())</span>
                 ) {
 <span class="nc" id="L226">                AddDetail();</span>
@@ -311,7 +311,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L311">                loJSON.put(&quot;message&quot;, &quot;Serial &quot; + fsSerial + &quot; is already added to entry no. &quot; + loSerial.getEntryNo() + &quot;.&quot;);</span>
 <span class="nc" id="L312">                return loJSON;</span>
             }
-<span class="nc" id="L314">        }</span>
+        }
 
 <span class="nc" id="L316">        Model_Inv_Adjustment_Serial loSerial = new InvWarehouseModels(poGRider).InventoryAdjustmentSerial();</span>
 <span class="nc" id="L317">        loSerial.newRecord();</span>
@@ -331,12 +331,12 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc bnc" id="L331" title="All 2 branches missed.">                if (loSerial.getEntryNo() &gt; fnEntryNo) {</span>
 <span class="nc" id="L332">                    loSerial.setEntryNo(loSerial.getEntryNo() - 1);</span>
                 }
-            } else {
+<span class="nc" id="L334">            } else {</span>
 <span class="nc bnc" id="L335" title="All 2 branches missed.">                if (loSerial.getEntryNo() == fnEntryNo) {</span>
 <span class="nc" id="L336">                    loSerial.isReverse(true);</span>
                 }
             }
-<span class="nc" id="L339">        }</span>
+        }
 <span class="nc" id="L340">    }</span>
 
     public List&lt;Model_Inv_Adjustment_Serial&gt; getSerials(int fnEntryNo, boolean isAll) {
@@ -346,14 +346,14 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc bnc" id="L346" title="All 2 branches missed.">                if (loSerial.getEntryNo() == fnEntryNo) {</span>
 <span class="nc bnc" id="L347" title="All 2 branches missed.">                    if(isAll){</span>
 <span class="nc" id="L348">                        loList.add(loSerial);</span>
-                    } else {
+<span class="nc" id="L349">                    } else {</span>
 <span class="nc bnc" id="L350" title="All 2 branches missed.">                        if(loSerial.isReverse()){</span>
 <span class="nc" id="L351">                            loList.add(loSerial);</span>
                         }
                     }
                 }
             }
-<span class="nc" id="L356">        }</span>
+        }
 <span class="nc" id="L357">        return loList;</span>
     }
 
@@ -424,7 +424,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
             }
 
 <span class="nc" id="L426">            paSerial.add(loDetail);</span>
-<span class="nc" id="L427">        }</span>
+        }
 
 <span class="nc" id="L429">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L430">        poJSON.put(&quot;message&quot;, &quot;success&quot;);</span>
@@ -548,24 +548,24 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc bnc" id="L548" title="All 2 branches missed.">                                if(detail.getCreditQuantity() &gt; 0.00){</span>
                                    //get the industry code of the category to prevent conflict in inv master / inventory table industry for general category as per ma'am she 11-28-2026 
 <span class="nc" id="L550">                                    loCreditQty.addSerial(Master().Category().getIndustryCode(), loSerial.getSerialId(), false, detail.getInventoryCost(), lsWareHouseId);        </span>
-                                } else {
+<span class="nc" id="L551">                                } else {</span>
                                     //get the industry code of the category to prevent conflict in inv master / inventory table industry for general category as per ma'am she 11-28-2026 
 <span class="nc" id="L553">                                    loDebitQty.addSerial(Master().Category().getIndustryCode(), loSerial.getSerialId(), false, detail.getInventoryCost(), lsWareHouseId);     </span>
                                 }
                             
                             }
-<span class="nc" id="L557">                        }</span>
+                        }
 <span class="nc" id="L558">                    } else {</span>
 <span class="nc bnc" id="L559" title="All 2 branches missed.">                        if(detail.getCreditQuantity() &gt; 0.00){</span>
                             //get the industry code of the category to prevent conflict in inv master / inventory table industry for general category as per ma'am she 11-28-2026 
 <span class="nc" id="L561">                            loCreditQty.addDetail(Master().Category().getIndustryCode(), detail.getStockId(), lsCondition, detail.getCreditQuantity(), 0, detail.getInventoryCost());           </span>
-                        } else {
+<span class="nc" id="L562">                        } else {</span>
                             //get the industry code of the category to prevent conflict in inv master / inventory table industry for general category as per ma'am she 11-28-2026 
 <span class="nc" id="L564">                            loDebitQty.addDetail(Master().Category().getIndustryCode(), detail.getStockId(), lsCondition, detail.getDebitQuantity(), 0, detail.getInventoryCost());             </span>
                         }
                     }
                 }
-<span class="nc" id="L568">            }</span>
+            }
 <span class="nc" id="L569">            loCreditQty.saveTransaction();</span>
 <span class="nc" id="L570">            loDebitQty.saveTransaction();</span>
 
@@ -591,7 +591,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L591">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L592">            poJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>
 <span class="nc" id="L593">            return poJSON;</span>
-<span class="nc" id="L594">        }</span>
+        }
 
 <span class="nc" id="L596">        poJSON = new JSONObject();</span>
 <span class="nc" id="L597">        poJSON = setJSON(&quot;success&quot;, &quot;Transaction confirmed successfully.&quot;);</span>
@@ -619,7 +619,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L619">        } catch (SQLException ex) {</span>
 <span class="nc" id="L620">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L621">            return lsReturnVal; </span>
-<span class="nc" id="L622">        }</span>
+        }
         
 <span class="nc" id="L624">        return lsReturnVal;</span>
     }
@@ -698,24 +698,24 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc bnc" id="L698" title="All 2 branches missed.">                                if(detail.getCreditQuantity() &gt; 0.00){</span>
                                    //get the industry code of the category to prevent conflict in inv master / inventory table industry for general category as per ma'am she 11-28-2026 
 <span class="nc" id="L700">                                    loCreditQty.addSerial(Master().Category().getIndustryCode(), loSerial.getSerialId(), false, detail.getInventoryCost(), lsWareHouseId);       </span>
-                                } else {
+<span class="nc" id="L701">                                } else {</span>
                                     //get the industry code of the category to prevent conflict in inv master / inventory table industry for general category as per ma'am she 11-28-2026 
 <span class="nc" id="L703">                                    loDebitQty.addSerial(Master().Category().getIndustryCode(), loSerial.getSerialId(), false, detail.getInventoryCost(), lsWareHouseId);      </span>
                                 }
                             
                             }
-<span class="nc" id="L707">                        }</span>
+                        }
 <span class="nc" id="L708">                    } else {</span>
 <span class="nc bnc" id="L709" title="All 2 branches missed.">                        if(detail.getCreditQuantity() &gt; 0.00){</span>
                             //get the industry code of the category to prevent conflict in inv master / inventory table industry for general category as per ma'am she 11-28-2026 
 <span class="nc" id="L711">                            loCreditQty.addDetail(Master().Category().getIndustryCode(), detail.getStockId(), lsCondition, detail.getCreditQuantity(), 0, detail.getInventoryCost());              </span>
-                        } else {
+<span class="nc" id="L712">                        } else {</span>
                             //get the industry code of the category to prevent conflict in inv master / inventory table industry for general category as per ma'am she 11-28-2026 
 <span class="nc" id="L714">                            loDebitQty.addDetail(Master().Category().getIndustryCode(), detail.getStockId(), lsCondition, detail.getDebitQuantity(), 0, detail.getInventoryCost());              </span>
                         }
                     }
                 }
-<span class="nc" id="L718">            }</span>
+            }
 <span class="nc" id="L719">            loCreditQty.saveTransaction();</span>
 <span class="nc" id="L720">            loDebitQty.saveTransaction();</span>
 
@@ -741,7 +741,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L741">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L742">            poJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>
 <span class="nc" id="L743">            return poJSON;</span>
-<span class="nc" id="L744">        }</span>
+        }
 
 <span class="nc" id="L746">        poJSON = new JSONObject();</span>
 <span class="nc" id="L747">        poJSON = setJSON(&quot;success&quot;, &quot;Transaction cancelled successfully.&quot;);</span>
@@ -851,10 +851,10 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L851">            poJSON = loObject.OpenTransaction(loRS.getString(&quot;sTransNox&quot;));</span>
 <span class="nc bnc" id="L852" title="All 2 branches missed.">            if (isJSONSuccess(poJSON)) {</span>
 <span class="nc" id="L853">                paMaster.add((InvAdjustment) loObject);</span>
-            } else {
+<span class="nc" id="L854">            } else {</span>
 <span class="nc" id="L855">                return poJSON;</span>
             }
-<span class="nc" id="L857">        }</span>
+        }
 <span class="nc" id="L858">        MiscUtil.close(loRS);</span>
 
 <span class="nc" id="L860">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
@@ -867,7 +867,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc bnc" id="L867" title="All 2 branches missed.">        for(int lnRow = 0;lnRow &lt; getTransactionListCount();lnRow++){</span>
 <span class="nc bnc" id="L868" title="All 2 branches missed.">            if(checkEmpty(fsStatus)){</span>
 <span class="nc" id="L869">                lnTotal++;</span>
-            } else {
+<span class="nc" id="L870">            } else {</span>
 <span class="nc bnc" id="L871" title="All 2 branches missed.">                if(fsStatus.equals(TransactionList(lnRow).Master().getTransactionStatus())){</span>
 <span class="nc" id="L872">                    lnTotal++;</span>
                 }
@@ -950,14 +950,14 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
                     );
 
 <span class="nc bnc" id="L952" title="All 2 branches missed.">        if(pbWithUI){</span>
-<span class="nc bnc" id="L953" title="All 2 branches missed.">            poJSON = ShowDialogFX.Browse(poGRider,</span>
-                    lsSQL,
-                    &quot;&quot;,
-                    &quot;Transaction No»Transaction Date»Branch»Reference No&quot;,
-                    &quot;sTransNox»dTransact»sBranchNm»sReferNox&quot;, 
-                    &quot;a.sTransNox»a.dTransact»b.sBranchNm»a.sReferNox&quot; ,
-                    fbByCode ? 0 : 2);
-        } else {
+<span class="nc" id="L953">            poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L954">                    lsSQL,</span>
+<span class="nc" id="L955">                    &quot;&quot;,</span>
+<span class="nc" id="L956">                    &quot;Transaction No»Transaction Date»Branch»Reference No&quot;,</span>
+<span class="nc" id="L957">                    &quot;sTransNox»dTransact»sBranchNm»sReferNox&quot;, </span>
+<span class="nc" id="L958">                    &quot;a.sTransNox»a.dTransact»b.sBranchNm»a.sReferNox&quot; ,</span>
+<span class="nc bnc" id="L959" title="All 2 branches missed.">                    fbByCode ? 0 : 2);</span>
+<span class="nc" id="L960">        } else {</span>
 <span class="nc" id="L961">            poJSON.put(&quot;sTransNox&quot;, fsValue);</span>
         }
 <span class="nc bnc" id="L963" title="All 2 branches missed.">        if (poJSON != null) {</span>
@@ -988,20 +988,20 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L988">                            + &quot; OR a.sIndstCdx = &quot; + SQLUtil.toSQL(Master().getIndustryCode())</span>
                             + &quot; ) &quot;
                     );
-<span class="nc bnc" id="L991" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Category ID»Description&quot;,
-                &quot;sCategrCd»sCategory&quot;,
-                &quot;a.sCategrCd»a.sDescript&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L991">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L992">                lsSQL,</span>
+<span class="nc" id="L993">                value,</span>
+<span class="nc" id="L994">                &quot;Category ID»Description&quot;,</span>
+<span class="nc" id="L995">                &quot;sCategrCd»sCategory&quot;,</span>
+<span class="nc" id="L996">                &quot;a.sCategrCd»a.sDescript&quot;,</span>
+<span class="nc bnc" id="L997" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L999" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L1000">            poJSON = object.getModel().openRecord((String) poJSON.get(&quot;sCategrCd&quot;));</span>
 <span class="nc bnc" id="L1001" title="All 2 branches missed.">            if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc bnc" id="L1002" title="All 2 branches missed.">                if(fbIsSearch) {</span>
 <span class="nc" id="L1003">                    setCategory(object.getModel().getDescription());</span>
-                } else {
+<span class="nc" id="L1004">                } else {</span>
 <span class="nc bnc" id="L1005" title="All 2 branches missed.">                    if(checkNotEmpty(Master().getCategoryCode())){</span>
 <span class="nc bnc" id="L1006" title="All 2 branches missed.">                        if(!Master().getCategoryCode().equals(object.getModel().getCategoryId())){</span>
 <span class="nc" id="L1007">                            paDetail.clear();</span>
@@ -1013,7 +1013,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
                 }
             }
             
-        } else {
+<span class="nc" id="L1016">        } else {</span>
 <span class="nc" id="L1017">            poJSON = new JSONObject();</span>
 <span class="nc" id="L1018">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1019">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
@@ -1039,13 +1039,13 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L1039">                                            + &quot; AND a.sBranchCd = &quot; + SQLUtil.toSQL(Master().getBranchCode())</span>
                                             );
         
-<span class="nc bnc" id="L1042" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Barcode»Description»QOH»Brand»Model»Variant»Color&quot;,
-                &quot;sBarCodex»sDescript»nQtyOnHnd»sBrandNme»sModelNme»sVrntName»sColorNme&quot;,
-                &quot;b.sBarCodex»b.sDescript»a.nQtyOnHnd»IFNULL(c.sDescript, '')»IFNULL(d.sDescript, '')»IFNULL(f.sDescript, '')»IFNULL(e.sDescript, '')&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L1042">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L1043">                lsSQL,</span>
+<span class="nc" id="L1044">                value,</span>
+<span class="nc" id="L1045">                &quot;Barcode»Description»QOH»Brand»Model»Variant»Color&quot;,</span>
+<span class="nc" id="L1046">                &quot;sBarCodex»sDescript»nQtyOnHnd»sBrandNme»sModelNme»sVrntName»sColorNme&quot;,</span>
+<span class="nc" id="L1047">                &quot;b.sBarCodex»b.sDescript»a.nQtyOnHnd»IFNULL(c.sDescript, '')»IFNULL(d.sDescript, '')»IFNULL(f.sDescript, '')»IFNULL(e.sDescript, '')&quot;,</span>
+<span class="nc bnc" id="L1048" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L1050" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L1051">            poJSON = object.getModel().openRecord((String) poJSON.get(&quot;sStockIDx&quot;));</span>
@@ -1065,10 +1065,10 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L1065">                Detail(row).setStockId(object.getModel().getStockId());</span>
 <span class="nc" id="L1066">                Detail(row).isSerialized(object.getModel().isSerialized());</span>
 <span class="nc" id="L1067">                Detail(row).setInventoryCost(object.getModel().getCost().doubleValue());</span>
-<span class="nc" id="L1068">            }</span>
+            }
             
             
-        } else {
+<span class="nc" id="L1071">        } else {</span>
 <span class="nc" id="L1072">            poJSON = new JSONObject();</span>
 <span class="nc" id="L1073">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1074">            poJSON.put(&quot;message&quot;, &quot;No record loaded.&quot;);</span>
@@ -1147,7 +1147,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L1147">            poJSON = setJSON(&quot;error&quot;, MiscUtil.getException(ex));</span>
 <span class="nc" id="L1148">            poJSON.put(&quot;row&quot;, fnRow);</span>
 <span class="nc" id="L1149">            return poJSON; </span>
-<span class="nc" id="L1150">        }</span>
+        }
 <span class="nc" id="L1151">        poJSON = setJSON(&quot;success&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L1152">        poJSON.put(&quot;row&quot;, fnRow);</span>
 <span class="nc" id="L1153">        return poJSON;</span>
@@ -1175,7 +1175,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
             //Serial not assigned in the current branch
 <span class="nc" id="L1176">            lsSQL = lsSQL + &quot; AND a.sBranchCd = &quot; + SQLUtil.toSQL(Master().getBranchCode())</span>
 <span class="nc" id="L1177">                        + &quot; AND a.cLocation = &quot; + SQLUtil.toSQL(&quot;1&quot;); //current location in the branch</span>
-        } else { //only serials NOT currently assigned to the logged-in branch can be selected.
+<span class="nc" id="L1178">        } else { //only serials NOT currently assigned to the logged-in branch can be selected.</span>
             //Serial assigned in the current branch
 <span class="nc" id="L1180">            lsSQL = lsSQL + &quot; AND a.sBranchCd != &quot; + SQLUtil.toSQL(Master().getBranchCode())</span>
 <span class="nc" id="L1181">                        + &quot; AND ( a.cLocation = &quot; + SQLUtil.toSQL(&quot;2&quot;) //on supplier</span>
@@ -1189,13 +1189,13 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L1189">        String lsColName = &quot;sSerial01»sSerial02»sDescript»sBrandNme»sModelNme»sVarntNme»sColorNme&quot;; //»sPlateNoP»sCStckrNo</span>
 <span class="nc" id="L1190">        String lsColCrit = &quot;a.sSerial01»a.sSerial02»a.sDescript»IFNULL(d.sBrandNme, '')»IFNULL(e.sDescript, '')»IFNULL(f.sDescript, '')»IFNULL(g.sDescript, '')&quot;; //»b.sPlateNoP»b.sCStckrNo</span>
         
-<span class="nc bnc" id="L1192" title="All 2 branches missed.">        poJSON = ShowDialogFX.Browse(poGRider,</span>
-                lsSQL,
-                fsValue,
-                lsHeader,
-                lsColName,
-                lsColCrit,
-                fbIsSerail1 ? 0 : 1);
+<span class="nc" id="L1192">        poJSON = ShowDialogFX.Browse(poGRider,</span>
+<span class="nc" id="L1193">                lsSQL,</span>
+<span class="nc" id="L1194">                fsValue,</span>
+<span class="nc" id="L1195">                lsHeader,</span>
+<span class="nc" id="L1196">                lsColName,</span>
+<span class="nc" id="L1197">                lsColCrit,</span>
+<span class="nc bnc" id="L1198" title="All 2 branches missed.">                fbIsSerail1 ? 0 : 1);</span>
 
 <span class="nc bnc" id="L1200" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L1201">            String lsSerialId = (String) poJSON.get(&quot;sSerialID&quot;);</span>
@@ -1310,7 +1310,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 
 <span class="nc" id="L1311">        } catch (SQLException ex) {</span>
 <span class="nc" id="L1312">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L1313">        }</span>
+        }
 
 <span class="nc" id="L1315">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L1316">        return poJSON;</span>
@@ -1359,7 +1359,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc bnc" id="L1359" title="All 10 branches missed.">            if ((lsDetail == null || &quot;&quot;.equals(lsDetail)) || (Double.valueOf(lnDebitQty) &lt;= 0.00 &amp;&amp; Double.valueOf(lnCreditQty) &lt;= 0.00) || &quot;-&quot;.equals(lsReverse)) {</span>
 <span class="nc bnc" id="L1360" title="All 2 branches missed.">                if(item.getEditMode() == EditMode.ADDNEW){</span>
 <span class="nc" id="L1361">                    detail.remove(); // Correctly remove the item</span>
-                } else {
+<span class="nc" id="L1362">                } else {</span>
                     //Set the original qty value of the deactivated entry no
 <span class="nc" id="L1364">                    Model_Inv_Adjustment_Detail loObj = new InvWarehouseModels(poGRider).InventoryAdjustmentDetail();</span>
 <span class="nc" id="L1365">                    loObj.initialize();</span>
@@ -1384,7 +1384,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
                     
                 }
             }
-<span class="nc" id="L1387">        }</span>
+        }
 
 <span class="nc bnc" id="L1389" title="All 2 branches missed.">        if (getDetailCount() &lt;= 0) {</span>
 <span class="nc" id="L1390">            poJSON = setJSON(&quot;error&quot;, &quot;No record detail to be save.&quot;);</span>
@@ -1415,7 +1415,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L1415">                    serial.remove(); // Correctly remove the item</span>
                 }
             }
-<span class="nc" id="L1418">        }</span>
+        }
 
 <span class="nc bnc" id="L1420" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; getSerialListCount(); lnCtr++) {</span>
 <span class="nc" id="L1421">            Serial(lnCtr).setTransactionNo(Master().getTransactionNo());</span>
@@ -1443,14 +1443,14 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc bnc" id="L1443" title="All 2 branches missed.">                        if (lnCount != lnCreditQty) {</span>
 <span class="nc" id="L1444">                            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1445">                            poJSON.put(&quot;message&quot;, &quot;Entry no. &quot; + lnRowNum + &quot; requires &quot; + lnCreditQty</span>
-                                    + &quot; serial(s), but &quot; + lnCount + &quot; were entered.&quot;);
+<span class="nc" id="L1446">                                    + &quot; serial(s), but &quot; + lnCount + &quot; were entered.&quot;);</span>
 <span class="nc" id="L1447">                            return poJSON;</span>
                         }
                     } else {
 <span class="nc bnc" id="L1450" title="All 2 branches missed.">                        if (lnCount != lnDebitQty) {</span>
 <span class="nc" id="L1451">                            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1452">                            poJSON.put(&quot;message&quot;, &quot;Entry no. &quot; + lnRowNum + &quot; requires &quot; + lnDebitQty</span>
-                                    + &quot; serial(s), but &quot; + lnCount + &quot; were entered.&quot;);
+<span class="nc" id="L1453">                                    + &quot; serial(s), but &quot; + lnCount + &quot; were entered.&quot;);</span>
 <span class="nc" id="L1454">                            return poJSON;</span>
                         }
                     }
@@ -1478,10 +1478,10 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L1478">                    int dotIndex = TransactionAttachmentList(lnCtr).getModel().getFileName().lastIndexOf(&quot;.&quot;);</span>
 <span class="nc bnc" id="L1479" title="All 2 branches missed.">                    if (dotIndex == -1) {</span>
 <span class="nc" id="L1480">                        lsNewFileName = TransactionAttachmentList(lnCtr).getModel().getFileName() +&quot;_&quot;+lnCopies;</span>
-                    } else {
+<span class="nc" id="L1481">                    } else {</span>
 <span class="nc" id="L1482">                        lsNewFileName = TransactionAttachmentList(lnCtr).getModel().getFileName().substring(0, dotIndex) +&quot;_&quot;+ lnCopies +TransactionAttachmentList(lnCtr).getModel().getFileName().substring(dotIndex);</span>
                     }
-<span class="nc" id="L1484">                }</span>
+                }
 
 <span class="nc bnc" id="L1486" title="All 2 branches missed.">                if(lnCopies &gt; 0){</span>
 <span class="nc" id="L1487">                    Path source = Paths.get(fsFilePath);</span>
@@ -1499,7 +1499,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L1499">                        TransactionAttachmentList(lnCtr).getModel().setFileName(lsNewFileName);</span>
 <span class="nc" id="L1500">                    } catch (Exception e) {</span>
 <span class="nc" id="L1501">                        e.printStackTrace();</span>
-<span class="nc" id="L1502">                    }</span>
+                    }
                 }
             }
 
@@ -1513,7 +1513,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
                 }
 <span class="nc" id="L1514">            } catch (Exception ex) {</span>
 <span class="nc" id="L1515">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L1516">            }</span>
+            }
 
         }
 
@@ -1557,7 +1557,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L1557">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L1558">            poJSON = setJSON(&quot;error&quot;, MiscUtil.getException(ex));</span>
 <span class="nc" id="L1559">            return poJSON;</span>
-<span class="nc" id="L1560">        }</span>
+        }
 
 <span class="nc" id="L1562">        return poJSON;</span>
     }
@@ -1580,7 +1580,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
                 }
 
 <span class="nc" id="L1582">                lsCondition = &quot;a.cTranStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L1583">            } else {</span>
 <span class="nc" id="L1584">                lsCondition = &quot;a.cTranStat = &quot; + SQLUtil.toSQL(psTranStat);</span>
             }
         }
@@ -1721,7 +1721,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L1721">                        loJournal.Detail(lnRow).setCreditAmount(xlist1.getCredit());</span>
 <span class="nc" id="L1722">                        loJournal.Detail(lnRow).setDebitAmount(xlist1.getDebit());</span>
 <span class="nc" id="L1723">                        loJournal.AddDetail();</span>
-<span class="nc" id="L1724">                    }</span>
+                    }
 <span class="nc" id="L1725">                } else {</span>
 <span class="nc" id="L1726">                    return setJSON(&quot;error&quot;, jsonmaster.toJSONString());</span>
                 }
@@ -1770,7 +1770,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L1770">                    return poJSON;</span>
                 }
                 
-<span class="nc" id="L1773">            } else {</span>
+            } else {
                 //Cancel the generated Journal
 <span class="nc" id="L1775">                String lsJournalTransNo = getJournalTransNo();</span>
 <span class="nc bnc" id="L1776" title="All 2 branches missed.">                if(checkNotEmpty(lsJournalTransNo)){</span>
@@ -1791,7 +1791,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L1791">        } catch (SQLException | GuanzonException | ScriptException | CloneNotSupportedException | ParseException | NullPointerException ex) {</span>
 <span class="nc" id="L1792">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L1793">            return setJSON(&quot;error&quot;, MiscUtil.getException(ex));</span>
-<span class="nc" id="L1794">        } </span>
+        } 
             
 <span class="nc" id="L1796">        return poJSON;</span>
     }
@@ -1817,7 +1817,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L1817">            MiscUtil.close(loRS);</span>
 <span class="nc" id="L1818">        } catch (SQLException ex) {</span>
 <span class="nc" id="L1819">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L1820">        }</span>
+        }
 
 <span class="nc" id="L1822">        return lsTransNo;</span>
     }
@@ -1853,10 +1853,10 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc bnc" id="L1853" title="All 2 branches missed.">        if (paAttachments.isEmpty()) {</span>
 <span class="nc" id="L1854">            paAttachments.add(TransactionAttachment());</span>
 <span class="nc" id="L1855">            poJSON = paAttachments.get(getTransactionAttachmentCount() - 1).newRecord();</span>
-        } else {
+<span class="nc" id="L1856">        } else {</span>
 <span class="nc bnc" id="L1857" title="All 2 branches missed.">            if (!paAttachments.get(paAttachments.size() - 1).getModel().getTransactionNo().isEmpty()) {</span>
 <span class="nc" id="L1858">                paAttachments.add(TransactionAttachment());</span>
-            } else {
+<span class="nc" id="L1859">            } else {</span>
 <span class="nc" id="L1860">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1861">                poJSON.put(&quot;message&quot;, &quot;Unable to add transaction attachment.&quot;);</span>
 <span class="nc" id="L1862">                return poJSON;</span>
@@ -1884,7 +1884,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 
 <span class="nc bnc" id="L1885" title="All 2 branches missed.">        if(paAttachments.get(fnRow).getEditMode() == EditMode.ADDNEW){</span>
 <span class="nc" id="L1886">            paAttachments.remove(fnRow);</span>
-        } else {
+<span class="nc" id="L1887">        } else {</span>
 <span class="nc" id="L1888">            paAttachments.get(fnRow).getModel().setRecordStatus(RecordStatus.INACTIVE);</span>
         }
 
@@ -1933,11 +1933,11 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 
             // Copy file into the target directory
 <span class="nc" id="L1935">            Files.copy(source, targetDir.resolve(source.getFileName()),</span>
-                    StandardCopyOption.REPLACE_EXISTING);
+<span class="nc" id="L1936">                    StandardCopyOption.REPLACE_EXISTING);</span>
 
 <span class="nc" id="L1938">        } catch (Exception e) {</span>
 <span class="nc" id="L1939">            e.printStackTrace();</span>
-<span class="nc" id="L1940">        }</span>
+        }
 <span class="nc" id="L1941">    }</span>
 
     /**
@@ -1966,19 +1966,19 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 
             //Download Attachments
 <span class="nc" id="L1968">            poJSON = WebFile.DownloadFile(WebFile.getAccessToken(System.getProperty(&quot;sys.default.access.token&quot;))</span>
-                    , &quot;0032&quot; //Constant
-                    , &quot;&quot; //Empty
+<span class="nc" id="L1969">                    , &quot;0032&quot; //Constant</span>
+<span class="nc" id="L1970">                    , &quot;&quot; //Empty</span>
 <span class="nc" id="L1971">                    , paAttachments.get(getTransactionAttachmentCount() - 1).getModel().getFileName()</span>
-                    , SOURCE_CODE
+<span class="nc" id="L1972">                    , SOURCE_CODE</span>
 <span class="nc" id="L1973">                    , paAttachments.get(getTransactionAttachmentCount() - 1).getModel().getSourceNo()</span>
-                    , &quot;&quot;);
+<span class="nc" id="L1974">                    , &quot;&quot;);</span>
 <span class="nc bnc" id="L1975" title="All 2 branches missed.">            if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 
 <span class="nc" id="L1977">                poJSON = (JSONObject) poJSON.get(&quot;payload&quot;);</span>
-<span class="nc bnc" id="L1978" title="All 2 branches missed.">                if(WebFile.Base64ToFile((String) poJSON.get(&quot;data&quot;)</span>
+<span class="nc" id="L1978">                if(WebFile.Base64ToFile((String) poJSON.get(&quot;data&quot;)</span>
 <span class="nc" id="L1979">                        , (String) poJSON.get(&quot;hash&quot;)</span>
 <span class="nc" id="L1980">                        , System.getProperty(&quot;sys.default.path.temp.attachments&quot;) + &quot;/&quot;</span>
-<span class="nc" id="L1981">                        , (String) poJSON.get(&quot;filename&quot;))){</span>
+<span class="nc bnc" id="L1981" title="All 2 branches missed.">                        , (String) poJSON.get(&quot;filename&quot;))){</span>
                 } else {
 <span class="nc" id="L1983">                    poJSON = (JSONObject) poJSON.get(&quot;error&quot;);</span>
 <span class="nc" id="L1984">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
@@ -2016,7 +2016,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
             }
 <span class="nc" id="L2017">            MiscUtil.close(loRS);</span>
 <span class="nc" id="L2018">        } catch (SQLException e) {</span>
-<span class="nc" id="L2019">        }</span>
+        }
 <span class="nc" id="L2020">        return poJSON;</span>
     }
 
@@ -2054,15 +2054,15 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
         }
 
 <span class="nc" id="L2056">        JSONObject result = WebFile.UploadFile(getAccessToken(access)</span>
-                , &quot;0032&quot;
-                , &quot;&quot;
+<span class="nc" id="L2057">                , &quot;0032&quot;</span>
+<span class="nc" id="L2058">                , &quot;&quot;</span>
 <span class="nc" id="L2059">                , paAttachments.get(fnRow).getModel().getFileName()</span>
 <span class="nc" id="L2060">                , instance.getBranchCode()</span>
-                , hash
+<span class="nc" id="L2061">                , hash</span>
 <span class="nc" id="L2062">                , encodeFileToBase64Binary(file)</span>
 <span class="nc" id="L2063">                , paAttachments.get(fnRow).getModel().getSourceCode()</span>
 <span class="nc" id="L2064">                , paAttachments.get(fnRow).getModel().getSourceNo()</span>
-                , &quot;&quot;);
+<span class="nc" id="L2065">                , &quot;&quot;);</span>
 
 <span class="nc bnc" id="L2067" title="All 2 branches missed.">        if(&quot;error&quot;.equalsIgnoreCase((String) result.get(&quot;result&quot;))){</span>
 <span class="nc" id="L2068">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
@@ -2178,7 +2178,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
             JRMapCollectionDataSource dataSource;
 <span class="nc bnc" id="L2179" title="All 2 branches missed.">            if(fbIsSummary){</span>
 <span class="nc" id="L2180">                dataSource = new JRMapCollectionDataSource(summary);</span>
-            } else {
+<span class="nc" id="L2181">            } else {</span>
 <span class="nc" id="L2182">                dataSource = new JRMapCollectionDataSource(detail);</span>
             }
             
@@ -2189,7 +2189,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L2189">                String jrxmlPath = System.getProperty(&quot;sys.default.path.config&quot;);</span>
 <span class="nc bnc" id="L2190" title="All 2 branches missed.">                if(fbIsSummary){</span>
 <span class="nc" id="L2191">                    jrxmlPath = jrxmlPath + &quot;/Reports/InventoryAdjustmentSummary.jrxml&quot;;</span>
-                } else {
+<span class="nc" id="L2192">                } else {</span>
 <span class="nc" id="L2193">                    jrxmlPath = jrxmlPath + &quot;/Reports/InventoryAdjustmentDetail.jrxml&quot;;</span>
                 }
 
@@ -2198,9 +2198,9 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L2198">                JasperPrint finalPrint = null;</span>
 <span class="nc" id="L2199">                JasperPrint currentPrint =</span>
 <span class="nc" id="L2200">                        JasperFillManager.fillReport(</span>
-                                jasperReport,
-                                parameters,
-                                dataSource
+<span class="nc" id="L2201">                                jasperReport,</span>
+<span class="nc" id="L2202">                                parameters,</span>
+<span class="nc" id="L2203">                                dataSource</span>
                         );
 
     //             ---------------------------------------------
@@ -2209,7 +2209,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 
 <span class="nc bnc" id="L2210" title="All 2 branches missed.">                if (finalPrint == null) {</span>
 <span class="nc" id="L2211">                    finalPrint = currentPrint;</span>
-                } else {
+<span class="nc" id="L2212">                } else {</span>
 
 <span class="nc" id="L2214">                    finalPrint.getPages().addAll(</span>
 <span class="nc" id="L2215">                            currentPrint.getPages()</span>
@@ -2238,7 +2238,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L2238">            poJSON.put(&quot;message&quot;,&quot;Transaction print aborted!&quot;);</span>
 <span class="nc" id="L2239">            Logger.getLogger(getClass().getName())</span>
 <span class="nc" id="L2240">                    .log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L2241">        }</span>
+        }
 
 <span class="nc" id="L2243">        return poJSON;</span>
     }
@@ -2248,13 +2248,13 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc bnc" id="L2248" title="All 2 branches missed.">            if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L2249">                ShowMessageFX.Warning(null, &quot;Computerized Accounting System&quot;,</span>
 <span class="nc" id="L2250">                        (String) poJSON.get(&quot;message&quot;));</span>
-            } else {
+<span class="nc" id="L2251">            } else {</span>
 <span class="nc bnc" id="L2252" title="All 2 branches missed.">                if (pbIsPrinted) {</span>
 <span class="nc" id="L2253">                    ShowMessageFX.Information(null, &quot;Computerized Accounting System&quot;,</span>
-                            &quot;Report Printed Successfully&quot;);
-                } else {
+<span class="nc" id="L2254">                            &quot;Report Printed Successfully&quot;);</span>
+<span class="nc" id="L2255">                } else {</span>
 <span class="nc" id="L2256">                    ShowMessageFX.Warning(null, &quot;Computerized Accounting System&quot;,</span>
-                            &quot;Printing was canceled by the user.&quot;);
+<span class="nc" id="L2257">                            &quot;Printing was canceled by the user.&quot;);</span>
                 }
             }
 <span class="nc" id="L2260">        });</span>
@@ -2303,7 +2303,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L2303">                                                pbIsPrinted = JasperPrintManager.printReport(jasperPrint, true);</span>
 <span class="nc bnc" id="L2304" title="All 2 branches missed.">                                                if (pbIsPrinted) {</span>
 <span class="nc" id="L2305">                                                    CustomJasperViewer.this.dispose();</span>
-                                                } else {
+<span class="nc" id="L2306">                                                } else {</span>
 <span class="nc" id="L2307">                                                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L2308">                                                    poJSON.put(&quot;message&quot;,  &quot;Printing was canceled by the user.&quot;);</span>
                                                 }
@@ -2311,7 +2311,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L2311">                                                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L2312">                                                poJSON.put(&quot;message&quot;,  &quot;Print Failed: &quot; + ex.getMessage());</span>
 <span class="nc" id="L2313">                                                Logger.getLogger(getClass().getName()).log(Level.SEVERE,  ex.getMessage(), ex);</span>
-<span class="nc" id="L2314">                                            }</span>
+                                            }
 <span class="nc" id="L2315">                                        }</span>
                                     });
                                 } else {
@@ -2329,7 +2329,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L2329">            } catch (Exception e) {</span>
 <span class="nc" id="L2330">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L2331">                poJSON.put(&quot;message&quot;, &quot;Error customizing print button: &quot; + e.getMessage());</span>
-<span class="nc" id="L2332">            }</span>
+            }
 
 <span class="nc" id="L2334">            return poJSON;</span>
         }
@@ -2360,7 +2360,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L2360">                InvAdjustment loObj = TransactionList(lnCtr);</span>
 <span class="nc" id="L2361">                lnRow++;       </span>
 <span class="nc" id="L2362">                addSummaryList(rows</span>
-                        , lnRow
+<span class="nc" id="L2363">                        , lnRow</span>
 <span class="nc" id="L2364">                        , getSafe(loObj.Master().getTransactionNo())</span>
 <span class="nc" id="L2365">                        , loObj.Master().getTransactionDate()</span>
 <span class="nc" id="L2366">                        , getSafe(loObj.Master().getReferenceNo())</span>
@@ -2377,7 +2377,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
             }
 <span class="nc" id="L2378">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L2379">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L2380">        }</span>
+        }
 <span class="nc" id="L2381">        return rows;</span>
     }
  
@@ -2432,7 +2432,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
                     
 <span class="nc bnc" id="L2433" title="All 2 branches missed.">                    if(loDetail.getCreditQuantity() &gt; 0.00){</span>
 <span class="nc" id="L2434">                        lnTotalCost = loDetail.getInventoryCost() * loDetail.getCreditQuantity();</span>
-                    } else {
+<span class="nc" id="L2435">                    } else {</span>
 <span class="nc" id="L2436">                        lnTotalCost = loDetail.getInventoryCost() * loDetail.getDebitQuantity();</span>
                     }
                     
@@ -2442,7 +2442,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc bnc" id="L2442" title="All 2 branches missed.">                        for(Model_Inv_Adjustment_Serial serial : loSerial){</span>
 <span class="nc" id="L2443">                            lnCount++; </span>
 <span class="nc" id="L2444">                            addDetailList(rows</span>
-                                    , lnCount
+<span class="nc" id="L2445">                                    , lnCount</span>
 <span class="nc" id="L2446">                                    , getSafe(loObj.Master().getTransactionNo())</span>
 <span class="nc" id="L2447">                                    , loObj.Master().getTransactionDate()</span>
 <span class="nc" id="L2448">                                    , getSafe(loObj.Master().getReferenceNo())</span>
@@ -2461,11 +2461,11 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L2461">                                    , getStatus(loObj.Master().getTransactionStatus()).toUpperCase()</span>
 <span class="nc" id="L2462">                                    , getSafe(loObj.Master().getRemarks())</span>
                             );
-<span class="nc" id="L2464">                        }</span>
+                        }
 <span class="nc" id="L2465">                    } else {</span>
 <span class="nc" id="L2466">                        lnCount++; </span>
 <span class="nc" id="L2467">                        addDetailList(rows</span>
-                                , lnCount
+<span class="nc" id="L2468">                                , lnCount</span>
 <span class="nc" id="L2469">                                , getSafe(loObj.Master().getTransactionNo())</span>
 <span class="nc" id="L2470">                                , loObj.Master().getTransactionDate()</span>
 <span class="nc" id="L2471">                                , getSafe(loObj.Master().getReferenceNo())</span>
@@ -2480,7 +2480,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L2480">                                , loDetail.getCreditQuantity()</span>
 <span class="nc" id="L2481">                                , loDetail.getDebitQuantity()</span>
 <span class="nc" id="L2482">                                , loDetail.getInventoryCost()</span>
-                                , lnTotalCost
+<span class="nc" id="L2483">                                , lnTotalCost</span>
 <span class="nc" id="L2484">                                , getStatus(loObj.Master().getTransactionStatus()).toUpperCase()</span>
 <span class="nc" id="L2485">                                , getSafe(loObj.Master().getRemarks())</span>
                         );
@@ -2489,7 +2489,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
             }
 <span class="nc" id="L2490">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L2491">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L2492">        }</span>
+        }
 <span class="nc" id="L2493">        return rows;</span>
     }
  
@@ -2614,7 +2614,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
         CachedRowSet crs;
 <span class="nc bnc" id="L2615" title="All 2 branches missed.">        if(pbWithUI){</span>
 <span class="nc" id="L2616">            crs = getStatusHistory();</span>
-        } else {
+<span class="nc" id="L2617">        } else {</span>
 <span class="nc" id="L2618">            crs = getStatusHistoryTest();</span>
         }
 
@@ -2688,7 +2688,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc bnc" id="L2688" title="All 4 branches missed.">                    if (loRS.getString(&quot;sModified&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sModified&quot;))) {</span>
 <span class="nc bnc" id="L2689" title="All 2 branches missed.">                        if (loRS.getString(&quot;sModified&quot;).length() &gt; 10) {</span>
 <span class="nc" id="L2690">                            lsEntry = getSysUser(poGRider.Decrypt(loRS.getString(&quot;sModified&quot;)),false);</span>
-                        } else {
+<span class="nc" id="L2691">                        } else {</span>
 <span class="nc" id="L2692">                            lsEntry = getSysUser(loRS.getString(&quot;sModified&quot;),false);</span>
                         }
                         // Get the LocalDateTime from your result set
@@ -2702,7 +2702,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L2702">        } catch (SQLException e) {</span>
 <span class="nc" id="L2703">            poJSON = setJSON(&quot;error&quot;, e.getMessage());</span>
 <span class="nc" id="L2704">            return poJSON;</span>
-<span class="nc" id="L2705">        }</span>
+        }
 
 <span class="nc" id="L2707">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L2708">        poJSON.put(&quot;sCompnyNm&quot;, lsEntry);</span>
@@ -2721,7 +2721,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc bnc" id="L2721" title="All 2 branches missed.">                if (loRS.next()) {</span>
 <span class="nc bnc" id="L2722" title="All 2 branches missed.">                    if(fbIsID) {</span>
 <span class="nc" id="L2723">                        lsEntry = loRS.getString(&quot;sEmployNo&quot;);</span>
-                    } else {
+<span class="nc" id="L2724">                    } else {</span>
 <span class="nc" id="L2725">                        lsEntry = loRS.getString(&quot;sCompnyNm&quot;);</span>
                     }
                 }
@@ -2730,7 +2730,7 @@ import ph.com.guanzongroup.cas.fund.status.JournalStatus;
 <span class="nc" id="L2730">        } catch (SQLException e) {</span>
 <span class="nc" id="L2731">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L2732">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L2733">        }</span>
+        }
 <span class="nc" id="L2734">        return lsEntry;</span>
     }
 

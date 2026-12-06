@@ -135,8 +135,8 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L135">                        break;</span>
                     }
 <span class="nc bnc" id="L137" title="All 2 branches missed.">                    if (ShowMessageFX.OkayCancel(null, psFormName, &quot;Do you want to print the transaction ?&quot;) == true) {</span>
-<span class="nc bnc" id="L138" title="All 2 branches missed.">                        if (!isJSONSuccess(poAppController.printRecord(),</span>
-                                &quot;Initialize Print Transaction&quot;)) {
+<span class="nc" id="L138">                        if (!isJSONSuccess(poAppController.printRecord(),</span>
+<span class="nc bnc" id="L139" title="All 2 branches missed.">                                &quot;Initialize Print Transaction&quot;)) {</span>
 <span class="nc" id="L140">                            break;</span>
                         }
                     }
@@ -154,13 +154,13 @@ import javafx.scene.control.TableColumn;
 
 <span class="nc bnc" id="L155" title="All 2 branches missed.">                    if (lastFocusedControl == null) {</span>
 <span class="nc" id="L156">                        ShowMessageFX.Information(null, psFormName,</span>
-                                &quot;Search unavailable. Please ensure a searchable field is selected or focused before proceeding..&quot;);
+<span class="nc" id="L157">                                &quot;Search unavailable. Please ensure a searchable field is selected or focused before proceeding..&quot;);</span>
 <span class="nc" id="L158">                        break;</span>
                     }
 
 <span class="nc bnc" id="L161" title="All 2 branches missed.">                    if (lastFocusedControl == null) {</span>
 <span class="nc" id="L162">                        ShowMessageFX.Information(null, psFormName,</span>
-                                &quot;Search unavailable. Please ensure a searchable field is selected or focused before proceeding..&quot;);
+<span class="nc" id="L163">                                &quot;Search unavailable. Please ensure a searchable field is selected or focused before proceeding..&quot;);</span>
 <span class="nc" id="L164">                        break;</span>
                     }
 <span class="nc bnc" id="L166" title="All 2 branches missed.">                    switch (lastFocusedControl.getId()) {</span>
@@ -174,7 +174,7 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L174">                            break;</span>
                         default:
 <span class="nc" id="L176">                            ShowMessageFX.Information(null, psFormName,</span>
-                                    &quot;Search unavailable. Please ensure a searchable field is selected or focused before proceeding..&quot;);
+<span class="nc" id="L177">                                    &quot;Search unavailable. Please ensure a searchable field is selected or focused before proceeding..&quot;);</span>
 
                             break;
 
@@ -208,8 +208,8 @@ import javafx.scene.control.TableColumn;
                     }
 
                     //refresh ui
-<span class="nc bnc" id="L211" title="All 2 branches missed.">                    if (!isJSONSuccess(poAppController.OpenTransaction(tblColTransaction.getCellData(pnTransaction)),</span>
-                            &quot;Initialize Open Transaction&quot;)) {
+<span class="nc" id="L211">                    if (!isJSONSuccess(poAppController.OpenTransaction(tblColTransaction.getCellData(pnTransaction)),</span>
+<span class="nc bnc" id="L212" title="All 2 branches missed.">                            &quot;Initialize Open Transaction&quot;)) {</span>
 <span class="nc" id="L213">                        return;</span>
 
                     }
@@ -220,8 +220,8 @@ import javafx.scene.control.TableColumn;
                 case &quot;btnCancel&quot;:
 <span class="nc bnc" id="L221" title="All 2 branches missed.">                    if (ShowMessageFX.OkayCancel(null, psFormName, &quot;Do you want to disregard changes?&quot;) == true) {</span>
 <span class="nc bnc" id="L222" title="All 2 branches missed.">                        if (poAppController.getEditMode() != EditMode.ADDNEW) {</span>
-<span class="nc bnc" id="L223" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.OpenTransaction(poAppController.getMaster().getTransactionNo()),</span>
-                                    &quot;Initialize Open Transaction&quot;)) {
+<span class="nc" id="L223">                            if (!isJSONSuccess(poAppController.OpenTransaction(poAppController.getMaster().getTransactionNo()),</span>
+<span class="nc" id="L224">                                    &quot;Initialize Open Transaction&quot;)) {</span>
 
                             }
 <span class="nc" id="L227">                            getLoadedTransaction();</span>
@@ -256,7 +256,7 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L256">            initButtonDisplay(pnEditMode);</span>
 <span class="nc" id="L257">        } catch (Exception e) {</span>
 <span class="nc" id="L258">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, e);</span>
-<span class="nc" id="L259">        }</span>
+        }
 <span class="nc" id="L260">    }</span>
 
     @FXML
@@ -275,8 +275,8 @@ import javafx.scene.control.TableColumn;
 
             try {
 <span class="nc" id="L277">                event.consume();</span>
-<span class="nc bnc" id="L278" title="All 2 branches missed.">                if (!isJSONSuccess(poAppController.OpenTransaction(tblColTransaction.getCellData(pnTransaction)),</span>
-                        &quot;Initialize Open Transaction&quot;)) {
+<span class="nc" id="L278">                if (!isJSONSuccess(poAppController.OpenTransaction(tblColTransaction.getCellData(pnTransaction)),</span>
+<span class="nc bnc" id="L279" title="All 2 branches missed.">                        &quot;Initialize Open Transaction&quot;)) {</span>
 <span class="nc" id="L280">                    return;</span>
 
                 }
@@ -286,7 +286,7 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L286">                Logger.getLogger(DeliverySchedule_EntryController.class.getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L287">                poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
 
-<span class="nc" id="L289">            }</span>
+            }
         }
 <span class="nc" id="L291">        return;</span>
     }
@@ -316,7 +316,7 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L316">                Logger.getLogger(DeliverySchedule_EntryController.class.getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L317">                poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
 
-<span class="nc" id="L319">            }</span>
+            }
         }
 <span class="nc" id="L321">        return;</span>
     }
@@ -371,7 +371,7 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L371">                throw new RuntimeException(e);</span>
 <span class="nc" id="L372">            } catch (CloneNotSupportedException e) {</span>
 <span class="nc" id="L373">                throw new RuntimeException(e);</span>
-<span class="nc" id="L374">            }</span>
+            }
         } else {
 <span class="nc" id="L376">            loTextField.selectAll();</span>
         }
@@ -435,7 +435,7 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L435">            initializeTableDetail();</span>
 <span class="nc" id="L436">        } catch (Exception e) {</span>
 <span class="nc" id="L437">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, e);</span>
-<span class="nc" id="L438">        }</span>
+        }
         //user access: hide the buttons of the actions this user may not use (keys as in WarehouseScreens)
 <span class="nc" id="L440">        ScreenAccess.of(poApp, this)</span>
 <span class="nc" id="L441">                .action(&quot;UPDATE&quot;, btnUpdate)</span>
@@ -449,18 +449,18 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L449">            field.setAccessible(true);</span>
             try {
 <span class="nc" id="L451">                Object value = field.get(this);</span>
-<span class="nc bnc" id="L452" title="All 12 branches missed.">                if (value instanceof TextField</span>
-                        || value instanceof TextArea
-                        || value instanceof Button
-                        || value instanceof TableView
-                        || value instanceof DatePicker
-                        || value instanceof ComboBox) {
+<span class="nc bnc" id="L452" title="All 2 branches missed.">                if (value instanceof TextField</span>
+<span class="nc bnc" id="L453" title="All 2 branches missed.">                        || value instanceof TextArea</span>
+<span class="nc bnc" id="L454" title="All 2 branches missed.">                        || value instanceof Button</span>
+<span class="nc bnc" id="L455" title="All 2 branches missed.">                        || value instanceof TableView</span>
+<span class="nc bnc" id="L456" title="All 2 branches missed.">                        || value instanceof DatePicker</span>
+<span class="nc bnc" id="L457" title="All 2 branches missed.">                        || value instanceof ComboBox) {</span>
 <span class="nc" id="L458">                    controls.add((Control) value);</span>
                 }
 <span class="nc" id="L460">            } catch (IllegalAccessException e) {</span>
 <span class="nc" id="L461">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, e);</span>
 <span class="nc" id="L462">                poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
-<span class="nc" id="L463">            }</span>
+            }
         }
 <span class="nc" id="L465">        return controls;</span>
     }
@@ -479,9 +479,9 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L479">                        localOverlay = stack;</span>
 <span class="nc" id="L480">                        break;</span>
                     }
-<span class="nc" id="L482">                }</span>
+                }
             }
-<span class="nc" id="L484">        }</span>
+        }
 
 <span class="nc bnc" id="L486" title="All 2 branches missed.">        if (localIndicator == null) {</span>
 <span class="nc" id="L487">            localIndicator = new ProgressIndicator();</span>
@@ -514,7 +514,7 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L514">                poLogWrapper.severe(psFormName + &quot; :&quot; + message);</span>
 <span class="nc bnc" id="L515" title="All 2 branches missed.">                if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L516">                    ShowMessageFX.Warning(null, psFormName, message);</span>
-                } else {
+<span class="nc" id="L517">                } else {</span>
 <span class="nc" id="L518">                    Platform.runLater(() -&gt; ShowMessageFX.Warning(null, psFormName, message));</span>
                 }
             }
@@ -526,7 +526,7 @@ import javafx.scene.control.TableColumn;
 <span class="nc bnc" id="L526" title="All 2 branches missed.">        if (message != null) {</span>
 <span class="nc bnc" id="L527" title="All 2 branches missed.">            if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L528">                ShowMessageFX.Information(null, psFormName, message);</span>
-            } else {
+<span class="nc" id="L529">            } else {</span>
 <span class="nc" id="L530">                Platform.runLater(() -&gt; ShowMessageFX.Information(null, psFormName, message));</span>
             }
         }
@@ -575,7 +575,7 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L575">                TableView loControlField = (TableView) loControl;</span>
 <span class="nc" id="L576">                controllerFocusTracker(loControlField);</span>
             }
-<span class="nc" id="L578">        }</span>
+        }
 <span class="nc" id="L579">        clearAllInputs();</span>
 <span class="nc" id="L580">    }</span>
 
@@ -612,7 +612,7 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L612">            } catch (IllegalAccessException e) {</span>
 <span class="nc" id="L613">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, e);</span>
 <span class="nc" id="L614">                poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
-<span class="nc" id="L615">            }</span>
+            }
         }
 <span class="nc" id="L617">    }</span>
 
@@ -631,7 +631,7 @@ import javafx.scene.control.TableColumn;
 <span class="nc bnc" id="L631" title="All 2 branches missed.">            } else if (loControl instanceof TextArea) {</span>
 <span class="nc" id="L632">                ((TextArea) loControl).clear();</span>
             }
-<span class="nc" id="L634">        }</span>
+        }
 <span class="nc" id="L635">        pnEditMode = poAppController.getEditMode();</span>
 <span class="nc" id="L636">        initButtonDisplay(poAppController.getEditMode());</span>
 <span class="nc" id="L637">    }</span>
@@ -650,7 +650,7 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L650">        String lsValue = &quot;&quot;;</span>
 <span class="nc bnc" id="L651" title="All 2 branches missed.">        if (loTxtField.getText() == null) {</span>
 <span class="nc" id="L652">            lsValue = &quot;&quot;;</span>
-        } else {
+<span class="nc" id="L653">        } else {</span>
 <span class="nc" id="L654">            lsValue = loTxtField.getText();</span>
         }
         try {
@@ -684,7 +684,7 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L684">            Logger.getLogger(DeliverySchedule_EntryController.class</span>
 <span class="nc" id="L685">                    .getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L686">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L687">        }</span>
+        }
 <span class="nc" id="L688">    }</span>
     private void initTransactionTable() {
 
@@ -696,20 +696,20 @@ import javafx.scene.control.TableColumn;
 
 <span class="nc bnc" id="L697" title="All 2 branches missed.">                if (empty) {</span>
 <span class="nc" id="L698">                    setText(null);</span>
-                } else {
+<span class="nc" id="L699">                } else {</span>
 <span class="nc" id="L700">                    setText(String.valueOf(getIndex() + 1));</span>
                 }
 <span class="nc" id="L702">            }</span>
-        });
+<span class="nc" id="L703">        });</span>
 
 <span class="nc" id="L705">        tblColTransaction.setCellValueFactory(</span>
 <span class="nc" id="L706">                loModel -&gt; new SimpleStringProperty(</span>
 <span class="nc" id="L707">                        loModel.getValue().getTransactionNo()</span>
-                )
+<span class="nc" id="L708">                )</span>
         );
 
 <span class="nc" id="L711">        tblColBranch.setCellValueFactory(</span>
-                loModel -&gt; {
+<span class="nc" id="L712">                loModel -&gt; {</span>
                     try {
 <span class="nc" id="L714">                        return new SimpleStringProperty(</span>
 <span class="nc" id="L715">                                loModel.getValue().Branch().getBranchName()</span>
@@ -718,7 +718,7 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L718">                    } catch (SQLException | GuanzonException ex) {</span>
 
 <span class="nc" id="L720">                        Logger.getLogger(</span>
-                                InventoryRequest_ApprovalController.class
+<span class="nc" id="L721">                                InventoryRequest_ApprovalController.class</span>
 <span class="nc" id="L722">                                        .getName()</span>
 <span class="nc" id="L723">                        ).log(Level.SEVERE, null, ex);</span>
 
@@ -731,9 +731,9 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L731">                loModel -&gt; new SimpleStringProperty(</span>
 <span class="nc" id="L732">                        SQLUtil.dateFormat(</span>
 <span class="nc" id="L733">                                loModel.getValue().getTransactionDate(),</span>
-                                SQLUtil.FORMAT_LONG_DATE
+<span class="nc" id="L734">                                SQLUtil.FORMAT_LONG_DATE</span>
                         )
-                )
+<span class="nc" id="L736">                )</span>
         );
 <span class="nc" id="L738">    }</span>
     private void loadSelectedBranchClusterDelivery() throws CloneNotSupportedException {
@@ -755,9 +755,9 @@ import javafx.scene.control.TableColumn;
 
 <span class="nc" id="L756">                        long lnLoadStart = System.currentTimeMillis();</span>
 
-<span class="nc bnc" id="L758" title="All 2 branches missed.">                        if (!isJSONSuccess(</span>
+<span class="nc" id="L758">                        if (!isJSONSuccess(</span>
 <span class="nc" id="L759">                                poAppController.loadTransactionList(),</span>
-                                &quot;Initialize : Load of Transaction List&quot;)) {
+<span class="nc bnc" id="L760" title="All 2 branches missed.">                                &quot;Initialize : Load of Transaction List&quot;)) {</span>
 
 <span class="nc" id="L762">                            return null;</span>
                         }
@@ -770,7 +770,7 @@ import javafx.scene.control.TableColumn;
 
 
 <span class="nc" id="L772">                        return FXCollections.observableArrayList(</span>
-                                new ArrayList&lt;Model_Inv_Stock_Request_Master&gt;(rawList)
+<span class="nc" id="L773">                                new ArrayList&lt;Model_Inv_Stock_Request_Master&gt;(rawList)</span>
                         );
                     }
 
@@ -796,7 +796,7 @@ import javafx.scene.control.TableColumn;
 <span class="nc" id="L796">                            Logger.getLogger(</span>
 <span class="nc" id="L797">                                    InventoryRequest_ApprovalController.class.getName()</span>
 <span class="nc" id="L798">                            ).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L799">                        }</span>
+                        }
 
 <span class="nc" id="L801">                        overlay.setVisible(false);</span>
 <span class="nc" id="L802">                        pi.setVisible(false);</span>
@@ -1034,7 +1034,7 @@ import javafx.scene.control.TableColumn;
 
         // Restore or select last row
 <span class="nc bnc" id="L1036" title="All 4 branches missed.">        int indexToSelect = (pnCTransactionDetail &gt;= 0 &amp;&amp; pnCTransactionDetail &lt; laTransactionDetail.size())</span>
-                ? pnCTransactionDetail
+<span class="nc" id="L1037">                ? pnCTransactionDetail</span>
 <span class="nc" id="L1038">                : laTransactionDetail.size() - 1;</span>
 
 <span class="nc" id="L1040">        tblRequestDetail.getSelectionModel().select(indexToSelect);</span>
@@ -1047,13 +1047,13 @@ import javafx.scene.control.TableColumn;
     public void retrieveBySystemMonitor(String transNo) {
 
         try {
-<span class="nc bnc" id="L1050" title="All 2 branches missed.">            if (!isJSONSuccess(poAppController.RetrieveRecord(transNo),</span>
-                    &quot;Initialize Retrieve Transaction&quot;)) {
+<span class="nc" id="L1050">            if (!isJSONSuccess(poAppController.RetrieveRecord(transNo),</span>
+<span class="nc bnc" id="L1051" title="All 2 branches missed.">                    &quot;Initialize Retrieve Transaction&quot;)) {</span>
 <span class="nc" id="L1052">                return;</span>
             }
 
-<span class="nc bnc" id="L1055" title="All 2 branches missed.">            if (!isJSONSuccess(poAppController.OpenTransaction(transNo),</span>
-                    &quot;Initialize Open Transaction&quot;)) {
+<span class="nc" id="L1055">            if (!isJSONSuccess(poAppController.OpenTransaction(transNo),</span>
+<span class="nc bnc" id="L1056" title="All 2 branches missed.">                    &quot;Initialize Open Transaction&quot;)) {</span>
 <span class="nc" id="L1057">                return;</span>
             }
 
@@ -1065,7 +1065,7 @@ import javafx.scene.control.TableColumn;
 
 <span class="nc" id="L1066">        } catch (CloneNotSupportedException | SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L1067">            Logger.getLogger(InventoryRequest_ApprovalController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L1068">        }</span>
+        }
 
 <span class="nc" id="L1070">    }</span>
 }

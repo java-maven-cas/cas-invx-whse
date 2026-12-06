@@ -43,166 +43,166 @@ import ph.com.guanzongroup.appdriver.agent.screen.ScreenProvider;
 <span class="fc" id="L43">        List&lt;ScreenEntry&gt; laScreens = new ArrayList&lt;&gt;();</span>
         //stock request, and the ROQ (reorder quantity) request
 <span class="fc" id="L45">        laScreens.add(ScreenEntry.of(InvRequest_EntryController.class,</span>
-                FXML + &quot;InvRequest_Entry.fxml&quot;, INTEGSYS + &quot;InvRequest_EntryController&quot;)
+<span class="fc" id="L46">                FXML + &quot;InvRequest_Entry.fxml&quot;, INTEGSYS + &quot;InvRequest_EntryController&quot;)</span>
 <span class="fc" id="L47">                .withActions(NEW, UPDATE, VOID));</span>
 <span class="fc" id="L48">        laScreens.add(ScreenEntry.of(InvRequest_ConfirmationController.class,</span>
-                FXML + &quot;InvRequest_Confirmation.fxml&quot;, INTEGSYS + &quot;InvRequest_ConfirmationController&quot;)
+<span class="fc" id="L49">                FXML + &quot;InvRequest_Confirmation.fxml&quot;, INTEGSYS + &quot;InvRequest_ConfirmationController&quot;)</span>
 <span class="fc" id="L50">                .withActions(UPDATE, CONFIRM, VOID));</span>
 <span class="fc" id="L51">        laScreens.add(ScreenEntry.of(InvRequest_HistoryController.class,</span>
-                FXML + &quot;InvRequest_History.fxml&quot;, INTEGSYS + &quot;InvRequest_HistoryController&quot;));
+<span class="fc" id="L52">                FXML + &quot;InvRequest_History.fxml&quot;, INTEGSYS + &quot;InvRequest_HistoryController&quot;));</span>
 <span class="fc" id="L53">        laScreens.add(ScreenEntry.of(InvRequest_Roq_EntryController.class,</span>
-                FXML + &quot;InvRequest_ROQ_Entry.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryController&quot;)
+<span class="fc" id="L54">                FXML + &quot;InvRequest_ROQ_Entry.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryController&quot;)</span>
 <span class="fc" id="L55">                .withActions(NEW, UPDATE, VOID));</span>
 <span class="fc" id="L56">        laScreens.add(ScreenEntry.of(InvRequest_Roq_ConfirmationController.class,</span>
-                FXML + &quot;InvRequest_ROQ_Confirmation.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationController&quot;)
+<span class="fc" id="L57">                FXML + &quot;InvRequest_ROQ_Confirmation.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationController&quot;)</span>
 <span class="fc" id="L58">                .withActions(UPDATE, CONFIRM, VOID));</span>
 <span class="fc" id="L59">        laScreens.add(ScreenEntry.of(InvRequest_Roq_HistoryController.class,</span>
-                FXML + &quot;InvRequest_ROQ_History.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryController&quot;));
+<span class="fc" id="L60">                FXML + &quot;InvRequest_ROQ_History.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryController&quot;));</span>
 <span class="fc" id="L61">        laScreens.add(ScreenEntry.of(InventoryRequest_ApprovalController.class,</span>
-                FXML + &quot;InventoryRequest_Approval.fxml&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalController&quot;,
-                INTEGSYS + &quot;InventoryRequest_ApprovalControllerAppliance&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalControllerCar&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalControllerCar_SP&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalControllerLP_Food&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalControllerMC&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalControllerMC_SP&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalControllerMP&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalControllerMonarch_Food&quot;)
+<span class="fc" id="L62">                FXML + &quot;InventoryRequest_Approval.fxml&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalController&quot;,</span>
+<span class="fc" id="L63">                INTEGSYS + &quot;InventoryRequest_ApprovalControllerAppliance&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalControllerCar&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalControllerCar_SP&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalControllerLP_Food&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalControllerMC&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalControllerMC_SP&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalControllerMP&quot;, INTEGSYS + &quot;InventoryRequest_ApprovalControllerMonarch_Food&quot;)</span>
 <span class="fc" id="L64">                .withActions(UPDATE));</span>
         //stock issuance (delivery to branches) and its schedule
 <span class="fc" id="L66">        laScreens.add(ScreenEntry.of(InventoryStockIssuanceController.class,</span>
-                FXML + &quot;InventoryStockIssuance.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceController&quot;)
+<span class="fc" id="L67">                FXML + &quot;InventoryStockIssuance.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceController&quot;)</span>
 <span class="fc" id="L68">                .withActions(NEW, UPDATE, VOID, PRINT));</span>
 <span class="fc" id="L69">        laScreens.add(ScreenEntry.of(InventoryStockIssuanceConfirmationController.class,</span>
-                FXML + &quot;InventoryStockIssuance_Confirmation.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationController&quot;)
+<span class="fc" id="L70">                FXML + &quot;InventoryStockIssuance_Confirmation.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationController&quot;)</span>
 <span class="fc" id="L71">                .withActions(UPDATE, APPROVE, DEPARTURE, VOID, PRINT));</span>
 <span class="fc" id="L72">        laScreens.add(ScreenEntry.of(InventoryStockIssuance_PostingController.class,</span>
-                FXML + &quot;InventoryStockIssuancePosting.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingController&quot;,
-                INTEGSYS + &quot;InventoryStockIssuance_PostingControllerAppliance&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingControllerCar&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingControllerCar_SP&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingControllerLP_Food&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingControllerMC&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingControllerMC_SP&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingControllerMP&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingControllerMonarch_Food&quot;)
+<span class="fc" id="L73">                FXML + &quot;InventoryStockIssuancePosting.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingController&quot;,</span>
+<span class="fc" id="L74">                INTEGSYS + &quot;InventoryStockIssuance_PostingControllerAppliance&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingControllerCar&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingControllerCar_SP&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingControllerLP_Food&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingControllerMC&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingControllerMC_SP&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingControllerMP&quot;, INTEGSYS + &quot;InventoryStockIssuance_PostingControllerMonarch_Food&quot;)</span>
 <span class="fc" id="L75">                .withActions(POST));</span>
 <span class="fc" id="L76">        laScreens.add(ScreenEntry.of(InventoryStockIssuanceHistoryController.class,</span>
-                FXML + &quot;InventoryStockIssuance_History.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryController&quot;,
-                INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerAppliance&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerCar&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerCar_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerLP_Food&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerMC&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerMC_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerMP&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerMonarch_Food&quot;)
+<span class="fc" id="L77">                FXML + &quot;InventoryStockIssuance_History.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryController&quot;,</span>
+<span class="fc" id="L78">                INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerAppliance&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerCar&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerCar_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerLP_Food&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerMC&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerMC_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerMP&quot;, INTEGSYS + &quot;InventoryStockIssuanceHistoryControllerMonarch_Food&quot;)</span>
 <span class="fc" id="L79">                .withActions(ARRIVAL, PRINT));</span>
 <span class="fc" id="L80">        laScreens.add(ScreenEntry.of(DeliverySchedule_EntryController.class,</span>
-                FXML + &quot;DeliverySchedule_Entry.fxml&quot;, INTEGSYS + &quot;DeliverySchedule_EntryController&quot;,
-                INTEGSYS + &quot;DeliverySchedule_EntryControllerAppliance&quot;, INTEGSYS + &quot;DeliverySchedule_EntryControllerCar&quot;, INTEGSYS + &quot;DeliverySchedule_EntryControllerCar_SP&quot;, INTEGSYS + &quot;DeliverySchedule_EntryControllerLP_Food&quot;, INTEGSYS + &quot;DeliverySchedule_EntryControllerMC&quot;, INTEGSYS + &quot;DeliverySchedule_EntryControllerMC_SP&quot;, INTEGSYS + &quot;DeliverySchedule_EntryControllerMP&quot;, INTEGSYS + &quot;DeliverySchedule_EntryControllerMonarch_Food&quot;)
+<span class="fc" id="L81">                FXML + &quot;DeliverySchedule_Entry.fxml&quot;, INTEGSYS + &quot;DeliverySchedule_EntryController&quot;,</span>
+<span class="fc" id="L82">                INTEGSYS + &quot;DeliverySchedule_EntryControllerAppliance&quot;, INTEGSYS + &quot;DeliverySchedule_EntryControllerCar&quot;, INTEGSYS + &quot;DeliverySchedule_EntryControllerCar_SP&quot;, INTEGSYS + &quot;DeliverySchedule_EntryControllerLP_Food&quot;, INTEGSYS + &quot;DeliverySchedule_EntryControllerMC&quot;, INTEGSYS + &quot;DeliverySchedule_EntryControllerMC_SP&quot;, INTEGSYS + &quot;DeliverySchedule_EntryControllerMP&quot;, INTEGSYS + &quot;DeliverySchedule_EntryControllerMonarch_Food&quot;)</span>
 <span class="fc" id="L83">                .withActions(NEW, UPDATE, VOID));</span>
 <span class="fc" id="L84">        laScreens.add(ScreenEntry.of(DeliverySchedule_ConfirmationController.class,</span>
-                FXML + &quot;DeliverySchedule_Confirmation.fxml&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationController&quot;,
-                INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerAppliance&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerCar&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerCar_SP&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerLP_Food&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerMC&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerMC_SP&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerMP&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerMonarch_Food&quot;)
+<span class="fc" id="L85">                FXML + &quot;DeliverySchedule_Confirmation.fxml&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationController&quot;,</span>
+<span class="fc" id="L86">                INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerAppliance&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerCar&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerCar_SP&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerLP_Food&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerMC&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerMC_SP&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerMP&quot;, INTEGSYS + &quot;DeliverySchedule_ConfirmationControllerMonarch_Food&quot;)</span>
 <span class="fc" id="L87">                .withActions(UPDATE, APPROVE, VOID));</span>
 <span class="fc" id="L88">        laScreens.add(ScreenEntry.of(DeliverySchedule_HistoryController.class,</span>
-                FXML + &quot;DeliverySchedule_History.fxml&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryController&quot;,
-                INTEGSYS + &quot;DeliverySchedule_HistoryControllerAppliance&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryControllerCar&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryControllerCar_SP&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryControllerLP_Food&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryControllerMC&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryControllerMC_SP&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryControllerMP&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryControllerMonarch_Food&quot;)
+<span class="fc" id="L89">                FXML + &quot;DeliverySchedule_History.fxml&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryController&quot;,</span>
+<span class="fc" id="L90">                INTEGSYS + &quot;DeliverySchedule_HistoryControllerAppliance&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryControllerCar&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryControllerCar_SP&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryControllerLP_Food&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryControllerMC&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryControllerMC_SP&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryControllerMP&quot;, INTEGSYS + &quot;DeliverySchedule_HistoryControllerMonarch_Food&quot;)</span>
 <span class="fc" id="L91">                .withActions(POST));</span>
         //inventory count
 <span class="fc" id="L93">        laScreens.add(ScreenEntry.of(InventoryCountController.class,</span>
-                FXML + &quot;InventoryCount.fxml&quot;, INTEGSYS + &quot;InventoryCountController&quot;)
+<span class="fc" id="L94">                FXML + &quot;InventoryCount.fxml&quot;, INTEGSYS + &quot;InventoryCountController&quot;)</span>
 <span class="fc" id="L95">                .withActions(NEW, UPDATE, VOID, ATTACH));</span>
 <span class="fc" id="L96">        laScreens.add(ScreenEntry.of(InventoryCount_ConfirmationController.class,</span>
-                FXML + &quot;InventoryCount_Confirmation.fxml&quot;, INTEGSYS + &quot;InventoryCount_ConfirmationController&quot;)
+<span class="fc" id="L97">                FXML + &quot;InventoryCount_Confirmation.fxml&quot;, INTEGSYS + &quot;InventoryCount_ConfirmationController&quot;)</span>
 <span class="fc" id="L98">                .withActions(UPDATE, VERIFY, VOID, ATTACH));</span>
 <span class="fc" id="L99">        laScreens.add(ScreenEntry.of(InventoryCount_PostingController.class,</span>
-                FXML + &quot;InventoryCount_Posting.fxml&quot;, INTEGSYS + &quot;InventoryCount_PostingController&quot;)
+<span class="fc" id="L100">                FXML + &quot;InventoryCount_Posting.fxml&quot;, INTEGSYS + &quot;InventoryCount_PostingController&quot;)</span>
 <span class="fc" id="L101">                .withActions(POST, ATTACH));</span>
 <span class="fc" id="L102">        laScreens.add(ScreenEntry.of(InventoryCount_HistoryController.class,</span>
-                FXML + &quot;InventoryCount_History.fxml&quot;, INTEGSYS + &quot;InventoryCount_HistoryController&quot;)
+<span class="fc" id="L103">                FXML + &quot;InventoryCount_History.fxml&quot;, INTEGSYS + &quot;InventoryCount_HistoryController&quot;)</span>
 <span class="fc" id="L104">                .withActions(ATTACH));</span>
 <span class="fc" id="L105">        laScreens.add(ScreenEntry.of(InventoryCountReportController.class,</span>
-                FXML + &quot;InventoryCountReport.fxml&quot;, INTEGSYS + &quot;InventoryCountReportController&quot;));
+<span class="fc" id="L106">                FXML + &quot;InventoryCountReport.fxml&quot;, INTEGSYS + &quot;InventoryCountReportController&quot;));</span>
         //inventory adjustment (cas-inv's InvAdjustment, integsys 2026-12-05); the Serial window opens from Entry
 <span class="fc" id="L108">        laScreens.add(ScreenEntry.of(InventoryAdjustment_EntryController.class,</span>
-                FXML + &quot;InventoryAdjustment_Entry.fxml&quot;, INTEGSYS + &quot;InventoryAdjustment_EntryController&quot;)
+<span class="fc" id="L109">                FXML + &quot;InventoryAdjustment_Entry.fxml&quot;, INTEGSYS + &quot;InventoryAdjustment_EntryController&quot;)</span>
 <span class="fc" id="L110">                .withActions(NEW, UPDATE, CONFIRM, VOID, ATTACH));</span>
 <span class="fc" id="L111">        laScreens.add(ScreenEntry.of(InventoryAdjustment_HistoryController.class,</span>
-                FXML + &quot;InventoryAdjustment_History.fxml&quot;, INTEGSYS + &quot;InventoryAdjustment_HistoryController&quot;));
+<span class="fc" id="L112">                FXML + &quot;InventoryAdjustment_History.fxml&quot;, INTEGSYS + &quot;InventoryAdjustment_HistoryController&quot;));</span>
 <span class="fc" id="L113">        laScreens.add(ScreenEntry.of(InventoryAdjustment_ReportController.class,</span>
-                FXML + &quot;InventoryAdjustment_Report.fxml&quot;, INTEGSYS + &quot;InventoryAdjustment_ReportController&quot;)
+<span class="fc" id="L114">                FXML + &quot;InventoryAdjustment_Report.fxml&quot;, INTEGSYS + &quot;InventoryAdjustment_ReportController&quot;)</span>
 <span class="fc" id="L115">                .withActions(PRINT));</span>
         //the industries' stock request / ROQ copies (integsys InvRequest_EntryControllerCar, ...): separate forks,
         //one screen per pair that was the same screen (SP Car + SP MC, LP + Monarch Food, Appliances + MP, Car + MC)
 <span class="fc" id="L118">        laScreens.add(ScreenEntry.of(InvRequest_EntryControllerCar_SP.class,</span>
-                FXML + &quot;InvRequest_EntryCar_SP.fxml&quot;, INTEGSYS + &quot;InvRequest_EntryControllerCar_SP&quot;, INTEGSYS + &quot;InvRequest_EntryControllerMC_SP&quot;)
+<span class="fc" id="L119">                FXML + &quot;InvRequest_EntryCar_SP.fxml&quot;, INTEGSYS + &quot;InvRequest_EntryControllerCar_SP&quot;, INTEGSYS + &quot;InvRequest_EntryControllerMC_SP&quot;)</span>
 <span class="fc" id="L120">                .withActions(NEW, UPDATE, VOID));</span>
 <span class="fc" id="L121">        laScreens.add(ScreenEntry.of(InvRequest_EntryControllerLP_Food.class,</span>
-                FXML + &quot;InvRequest_EntryLP_Food.fxml&quot;, INTEGSYS + &quot;InvRequest_EntryControllerLP_Food&quot;, INTEGSYS + &quot;InvRequest_EntryControllerMonarch_Food&quot;)
+<span class="fc" id="L122">                FXML + &quot;InvRequest_EntryLP_Food.fxml&quot;, INTEGSYS + &quot;InvRequest_EntryControllerLP_Food&quot;, INTEGSYS + &quot;InvRequest_EntryControllerMonarch_Food&quot;)</span>
 <span class="fc" id="L123">                .withActions(NEW, UPDATE, VOID));</span>
 <span class="fc" id="L124">        laScreens.add(ScreenEntry.of(InvRequest_EntryControllerAppliances.class,</span>
-                FXML + &quot;InvRequest_EntryAppliances.fxml&quot;, INTEGSYS + &quot;InvRequest_EntryControllerAppliances&quot;, INTEGSYS + &quot;InvRequest_EntryControllerMP&quot;)
+<span class="fc" id="L125">                FXML + &quot;InvRequest_EntryAppliances.fxml&quot;, INTEGSYS + &quot;InvRequest_EntryControllerAppliances&quot;, INTEGSYS + &quot;InvRequest_EntryControllerMP&quot;)</span>
 <span class="fc" id="L126">                .withActions(NEW, UPDATE, VOID));</span>
 <span class="fc" id="L127">        laScreens.add(ScreenEntry.of(InvRequest_EntryControllerCar.class,</span>
-                FXML + &quot;InvRequest_EntryCar.fxml&quot;, INTEGSYS + &quot;InvRequest_EntryControllerCar&quot;, INTEGSYS + &quot;InvRequest_EntryControllerMC&quot;)
+<span class="fc" id="L128">                FXML + &quot;InvRequest_EntryCar.fxml&quot;, INTEGSYS + &quot;InvRequest_EntryControllerCar&quot;, INTEGSYS + &quot;InvRequest_EntryControllerMC&quot;)</span>
 <span class="fc" id="L129">                .withActions(NEW, UPDATE, VOID));</span>
 <span class="fc" id="L130">        laScreens.add(ScreenEntry.of(InvRequest_ConfirmationControllerCar_SP.class,</span>
-                FXML + &quot;InvRequest_ConfirmationCar_SP.fxml&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerCar_SP&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerMC_SP&quot;)
+<span class="fc" id="L131">                FXML + &quot;InvRequest_ConfirmationCar_SP.fxml&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerCar_SP&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerMC_SP&quot;)</span>
 <span class="fc" id="L132">                .withActions(UPDATE, CONFIRM, VOID));</span>
 <span class="fc" id="L133">        laScreens.add(ScreenEntry.of(InvRequest_ConfirmationControllerLP_Food.class,</span>
-                FXML + &quot;InvRequest_ConfirmationLP_Food.fxml&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerLP_Food&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerMonarch_Food&quot;)
+<span class="fc" id="L134">                FXML + &quot;InvRequest_ConfirmationLP_Food.fxml&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerLP_Food&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerMonarch_Food&quot;)</span>
 <span class="fc" id="L135">                .withActions(UPDATE, CONFIRM, VOID));</span>
 <span class="fc" id="L136">        laScreens.add(ScreenEntry.of(InvRequest_ConfirmationControllerAppliances.class,</span>
-                FXML + &quot;InvRequest_ConfirmationAppliances.fxml&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerAppliances&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerMP&quot;)
+<span class="fc" id="L137">                FXML + &quot;InvRequest_ConfirmationAppliances.fxml&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerAppliances&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerMP&quot;)</span>
 <span class="fc" id="L138">                .withActions(UPDATE, CONFIRM, VOID));</span>
 <span class="fc" id="L139">        laScreens.add(ScreenEntry.of(InvRequest_ConfirmationControllerCar.class,</span>
-                FXML + &quot;InvRequest_ConfirmationCar.fxml&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerCar&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerMC&quot;)
+<span class="fc" id="L140">                FXML + &quot;InvRequest_ConfirmationCar.fxml&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerCar&quot;, INTEGSYS + &quot;InvRequest_ConfirmationControllerMC&quot;)</span>
 <span class="fc" id="L141">                .withActions(UPDATE, CONFIRM, VOID));</span>
 <span class="fc" id="L142">        laScreens.add(ScreenEntry.of(InvRequest_HistoryControllerCar_SP.class,</span>
-                FXML + &quot;InvRequest_HistoryCar_SP.fxml&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerCar_SP&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerMC_SP&quot;));
+<span class="fc" id="L143">                FXML + &quot;InvRequest_HistoryCar_SP.fxml&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerCar_SP&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerMC_SP&quot;));</span>
 <span class="fc" id="L144">        laScreens.add(ScreenEntry.of(InvRequest_HistoryControllerLP_Food.class,</span>
-                FXML + &quot;InvRequest_HistoryLP_Food.fxml&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerLP_Food&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerMonarch_Food&quot;));
+<span class="fc" id="L145">                FXML + &quot;InvRequest_HistoryLP_Food.fxml&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerLP_Food&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerMonarch_Food&quot;));</span>
 <span class="fc" id="L146">        laScreens.add(ScreenEntry.of(InvRequest_HistoryControllerAppliances.class,</span>
-                FXML + &quot;InvRequest_HistoryAppliances.fxml&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerAppliances&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerMP&quot;));
+<span class="fc" id="L147">                FXML + &quot;InvRequest_HistoryAppliances.fxml&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerAppliances&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerMP&quot;));</span>
 <span class="fc" id="L148">        laScreens.add(ScreenEntry.of(InvRequest_HistoryControllerCar.class,</span>
-                FXML + &quot;InvRequest_HistoryCar.fxml&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerCar&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerMC&quot;));
+<span class="fc" id="L149">                FXML + &quot;InvRequest_HistoryCar.fxml&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerCar&quot;, INTEGSYS + &quot;InvRequest_HistoryControllerMC&quot;));</span>
 <span class="fc" id="L150">        laScreens.add(ScreenEntry.of(InvRequest_Roq_EntryControllerCar_SP.class,</span>
-                FXML + &quot;InvRequest_Roq_EntryCar_SP.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerCar_SP&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerMC_SP&quot;)
+<span class="fc" id="L151">                FXML + &quot;InvRequest_Roq_EntryCar_SP.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerCar_SP&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerMC_SP&quot;)</span>
 <span class="fc" id="L152">                .withActions(NEW, UPDATE, VOID));</span>
 <span class="fc" id="L153">        laScreens.add(ScreenEntry.of(InvRequest_Roq_EntryControllerMonarch_Food.class,</span>
-                FXML + &quot;InvRequest_Roq_EntryMonarch_Food.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerLP_Food&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerMonarch_Food&quot;)
+<span class="fc" id="L154">                FXML + &quot;InvRequest_Roq_EntryMonarch_Food.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerLP_Food&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerMonarch_Food&quot;)</span>
 <span class="fc" id="L155">                .withActions(NEW, UPDATE, VOID));</span>
 <span class="fc" id="L156">        laScreens.add(ScreenEntry.of(InvRequest_Roq_EntryControllerAppliances.class,</span>
-                FXML + &quot;InvRequest_Roq_EntryAppliances.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerAppliances&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerMP&quot;)
+<span class="fc" id="L157">                FXML + &quot;InvRequest_Roq_EntryAppliances.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerAppliances&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerMP&quot;)</span>
 <span class="fc" id="L158">                .withActions(NEW, UPDATE, VOID));</span>
 <span class="fc" id="L159">        laScreens.add(ScreenEntry.of(InvRequest_Roq_EntryControllerMC.class,</span>
-                FXML + &quot;InvRequest_Roq_EntryMC.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerCar&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerMC&quot;)
+<span class="fc" id="L160">                FXML + &quot;InvRequest_Roq_EntryMC.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerCar&quot;, INTEGSYS + &quot;InvRequest_Roq_EntryControllerMC&quot;)</span>
 <span class="fc" id="L161">                .withActions(NEW, UPDATE, VOID));</span>
 <span class="fc" id="L162">        laScreens.add(ScreenEntry.of(InvRequest_Roq_ConfirmationControllerCar_SP.class,</span>
-                FXML + &quot;InvRequest_Roq_ConfirmationCar_SP.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerCar_SP&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerMC_SP&quot;)
+<span class="fc" id="L163">                FXML + &quot;InvRequest_Roq_ConfirmationCar_SP.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerCar_SP&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerMC_SP&quot;)</span>
 <span class="fc" id="L164">                .withActions(UPDATE, CONFIRM, VOID));</span>
 <span class="fc" id="L165">        laScreens.add(ScreenEntry.of(InvRequest_Roq_ConfirmationControllerMonarch_Food.class,</span>
-                FXML + &quot;InvRequest_Roq_ConfirmationMonarch_Food.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerLP_Food&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerMonarch_Food&quot;)
+<span class="fc" id="L166">                FXML + &quot;InvRequest_Roq_ConfirmationMonarch_Food.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerLP_Food&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerMonarch_Food&quot;)</span>
 <span class="fc" id="L167">                .withActions(UPDATE, CONFIRM, VOID));</span>
 <span class="fc" id="L168">        laScreens.add(ScreenEntry.of(InvRequest_Roq_ConfirmationControllerAppliances.class,</span>
-                FXML + &quot;InvRequest_Roq_ConfirmationAppliances.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerAppliances&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerMP&quot;)
+<span class="fc" id="L169">                FXML + &quot;InvRequest_Roq_ConfirmationAppliances.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerAppliances&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerMP&quot;)</span>
 <span class="fc" id="L170">                .withActions(UPDATE, CONFIRM, VOID));</span>
 <span class="fc" id="L171">        laScreens.add(ScreenEntry.of(InvRequest_Roq_ConfirmationControllerMC.class,</span>
-                FXML + &quot;InvRequest_Roq_ConfirmationMC.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerCar&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerMC&quot;)
+<span class="fc" id="L172">                FXML + &quot;InvRequest_Roq_ConfirmationMC.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerCar&quot;, INTEGSYS + &quot;InvRequest_Roq_ConfirmationControllerMC&quot;)</span>
 <span class="fc" id="L173">                .withActions(UPDATE, CONFIRM, VOID));</span>
 <span class="fc" id="L174">        laScreens.add(ScreenEntry.of(InvRequest_Roq_HistoryControllerMC_SP.class,</span>
-                FXML + &quot;InvRequest_Roq_HistoryMC_SP.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerCar_SP&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerMC_SP&quot;));
+<span class="fc" id="L175">                FXML + &quot;InvRequest_Roq_HistoryMC_SP.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerCar_SP&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerMC_SP&quot;));</span>
 <span class="fc" id="L176">        laScreens.add(ScreenEntry.of(InvRequest_Roq_HistoryControllerLP_Food.class,</span>
-                FXML + &quot;InvRequest_Roq_HistoryLP_Food.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerLP_Food&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerMonarch_Food&quot;));
+<span class="fc" id="L177">                FXML + &quot;InvRequest_Roq_HistoryLP_Food.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerLP_Food&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerMonarch_Food&quot;));</span>
 <span class="fc" id="L178">        laScreens.add(ScreenEntry.of(InvRequest_Roq_HistoryControllerAppliances.class,</span>
-                FXML + &quot;InvRequest_Roq_HistoryAppliances.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerAppliances&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerMP&quot;));
+<span class="fc" id="L179">                FXML + &quot;InvRequest_Roq_HistoryAppliances.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerAppliances&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerMP&quot;));</span>
 <span class="fc" id="L180">        laScreens.add(ScreenEntry.of(InvRequest_Roq_HistoryControllerCar.class,</span>
-                FXML + &quot;InvRequest_Roq_HistoryCar.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerCar&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerMC&quot;));
+<span class="fc" id="L181">                FXML + &quot;InvRequest_Roq_HistoryCar.fxml&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerCar&quot;, INTEGSYS + &quot;InvRequest_Roq_HistoryControllerMC&quot;));</span>
         //the industries' stock issuance and confirmation: the item's cost, no cost entry (WarehouseIndustryScreens)
 <span class="fc" id="L183">        laScreens.add(ScreenEntry.of(WarehouseIndustryScreens.StockIssuanceIndustry.class,</span>
-                FXML + &quot;InventoryStockIssuance.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerAppliance&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerCar&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerCar_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerLP_Food&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerMC&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerMC_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerMP&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerMonarch_Food&quot;)
+<span class="fc" id="L184">                FXML + &quot;InventoryStockIssuance.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerAppliance&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerCar&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerCar_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerLP_Food&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerMC&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerMC_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerMP&quot;, INTEGSYS + &quot;InventoryStockIssuanceControllerMonarch_Food&quot;)</span>
 <span class="fc" id="L185">                .withActions(NEW, UPDATE, VOID, PRINT));</span>
 <span class="fc" id="L186">        laScreens.add(ScreenEntry.of(WarehouseIndustryScreens.StockIssuanceConfirmationIndustry.class,</span>
-                FXML + &quot;InventoryStockIssuance_Confirmation.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerAppliance&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerCar&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerCar_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerLP_Food&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerMC&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerMC_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerMP&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerMonarch_Food&quot;)
+<span class="fc" id="L187">                FXML + &quot;InventoryStockIssuance_Confirmation.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerAppliance&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerCar&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerCar_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerLP_Food&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerMC&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerMC_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerMP&quot;, INTEGSYS + &quot;InventoryStockIssuanceConfirmationControllerMonarch_Food&quot;)</span>
 <span class="fc" id="L188">                .withActions(UPDATE, APPROVE, DEPARTURE, VOID, PRINT));</span>
         //Neo stock issuance (General); the industries' integsys copies (InventoryStockIssuanceNeoControllerMC, ...)
         //keep the item's cost read only and cap the issued quantity (WarehouseIndustryScreens)
 <span class="fc" id="L191">        laScreens.add(ScreenEntry.of(InventoryStockIssuanceNeoController.class,</span>
-                FXML + &quot;InventoryStockIssuanceNeo.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController&quot;)
+<span class="fc" id="L192">                FXML + &quot;InventoryStockIssuanceNeo.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController&quot;)</span>
 <span class="fc" id="L193">                .withActions(NEW, UPDATE, VOID));</span>
 <span class="fc" id="L194">        laScreens.add(ScreenEntry.of(WarehouseIndustryScreens.StockIssuanceNeoIndustry.class,</span>
-                FXML + &quot;InventoryStockIssuanceNeo.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerAppliance&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerCar&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerCar_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerLP_Food&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerMC&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerMC_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerMP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerMonarch_Food&quot;)
+<span class="fc" id="L195">                FXML + &quot;InventoryStockIssuanceNeo.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerAppliance&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerCar&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerCar_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerLP_Food&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerMC&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerMC_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerMP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoControllerMonarch_Food&quot;)</span>
 <span class="fc" id="L196">                .withActions(NEW, UPDATE, VOID));</span>
 <span class="fc" id="L197">        laScreens.add(ScreenEntry.of(InventoryStockIssuanceNeoController_Approval.class,</span>
-                FXML + &quot;InventoryStockIssuanceNeo_Approval.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_Approval&quot;)
+<span class="fc" id="L198">                FXML + &quot;InventoryStockIssuanceNeo_Approval.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_Approval&quot;)</span>
 <span class="fc" id="L199">                .withActions(UPDATE, APPROVE, VOID, PRINT));</span>
 <span class="fc" id="L200">        laScreens.add(ScreenEntry.of(WarehouseIndustryScreens.StockIssuanceNeoApprovalIndustry.class,</span>
-                FXML + &quot;InventoryStockIssuanceNeo_Approval.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalAppliance&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalCar&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalCar_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalLP_Food&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalMC&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalMC_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalMP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalMonarch_Food&quot;)
+<span class="fc" id="L201">                FXML + &quot;InventoryStockIssuanceNeo_Approval.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalAppliance&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalCar&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalCar_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalLP_Food&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalMC&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalMC_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalMP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_ApprovalMonarch_Food&quot;)</span>
 <span class="fc" id="L202">                .withActions(UPDATE, APPROVE, VOID, PRINT));</span>
 <span class="fc" id="L203">        laScreens.add(ScreenEntry.of(InventoryStockIssuanceNeoController_History.class,</span>
-                FXML + &quot;InventoryStockIssuanceNeo_History.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_History&quot;,
-                INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryAppliance&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryCar&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryCar_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryLP_Food&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryMC&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryMC_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryMP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryMonarch_Food&quot;)
+<span class="fc" id="L204">                FXML + &quot;InventoryStockIssuanceNeo_History.fxml&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_History&quot;,</span>
+<span class="fc" id="L205">                INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryAppliance&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryCar&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryCar_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryLP_Food&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryMC&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryMC_SP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryMP&quot;, INTEGSYS + &quot;InventoryStockIssuanceNeoController_HistoryMonarch_Food&quot;)</span>
 <span class="fc" id="L206">                .withActions(PRINT));</span>
 <span class="fc" id="L207">        return laScreens;</span>
     }

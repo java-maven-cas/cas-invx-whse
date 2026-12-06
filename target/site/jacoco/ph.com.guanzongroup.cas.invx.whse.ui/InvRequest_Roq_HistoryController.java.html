@@ -84,8 +84,8 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L84">    }</span>
 
     //test
-<span class="nc" id="L87">    @FXML</span>
-    private String psFormName = &quot;Inv Stock Request ROQ History&quot;;
+    @FXML
+<span class="nc" id="L88">    private String psFormName = &quot;Inv Stock Request ROQ History&quot;;</span>
     @FXML
     private AnchorPane AnchorMain;
     private GRiderCAS poApp;
@@ -194,16 +194,16 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L194">            tblViewOrderDetails.setOnMouseClicked(this::tblViewOrderDetails_Clicked);</span>
 <span class="nc" id="L195">        } catch (ExceptionInInitializerError ex) {</span>
 <span class="nc" id="L196">            Logger.getLogger(InvRequest_Roq_HistoryController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L197">        }</span>
+        }
 
 <span class="nc" id="L199">    }</span>
 
     private void clearDetailFields() {
         /* Detail Fields*/
 <span class="nc" id="L203">        CustomCommonUtil.setText(&quot;&quot;, tfBrand, tfModel,</span>
-                tfColor, tfReservationQTY, tfCancelledQTY,tfQOH,
-                tfInvType, tfVariant, tfROQ, tfClassification,
-                tfMeasure);
+<span class="nc" id="L204">                tfColor, tfReservationQTY, tfCancelledQTY,tfQOH,</span>
+<span class="nc" id="L205">                tfInvType, tfVariant, tfROQ, tfClassification,</span>
+<span class="nc" id="L206">                tfMeasure);</span>
 <span class="nc" id="L207">        CustomCommonUtil.setText(&quot;0&quot;, tfOrderQuantity);</span>
 <span class="nc" id="L208">    }</span>
 
@@ -255,7 +255,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L255">                        pnTblInvDetailRow = -1;</span>
 <span class="nc" id="L256">                        clearDetailFields();</span>
 <span class="nc" id="L257">                        pnEditMode = invRequestController.getEditMode();</span>
-                    } else {
+<span class="nc" id="L258">                    } else {</span>
 <span class="nc" id="L259">                        ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
 <span class="nc" id="L260">                        pnEditMode = EditMode.UNKNOWN;</span>
                     }
@@ -265,7 +265,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L265">                } catch (CloneNotSupportedException | SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L266">                    Logger.getLogger(InvRequest_Roq_HistoryController.class.getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L267">                    ShowMessageFX.Warning(&quot;Error loading data: &quot; + ex.getMessage(), psFormName, null);</span>
-<span class="nc" id="L268">                }</span>
+                }
             }
         }
 <span class="nc" id="L271">    }</span>
@@ -277,7 +277,7 @@ import org.json.simple.JSONObject;
 
 <span class="nc" id="L278">        } catch (Exception ex) {</span>
 <span class="nc" id="L279">            Logger.getLogger(InvRequest_Roq_HistoryController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L280">        }</span>
+        }
 
 <span class="nc" id="L282">    }</span>
 
@@ -306,7 +306,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L306">                                loadTableList();</span>
 <span class="nc" id="L307">                                loadTableInvDetail();</span>
 <span class="nc" id="L308">                                initButtons(pnEditMode);</span>
-                            } else {
+<span class="nc" id="L309">                            } else {</span>
 <span class="nc" id="L310">                                ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), &quot;Search Information&quot;, null);</span>
                             }
 <span class="nc" id="L312">                            break;</span>
@@ -320,7 +320,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L320">                                loadTableList();</span>
 <span class="nc" id="L321">                                loadTableInvDetail();</span>
 <span class="nc" id="L322">                                initButtons(pnEditMode);</span>
-                            } else {
+<span class="nc" id="L323">                            } else {</span>
 <span class="nc" id="L324">                                ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), &quot;Search Information&quot;, null);</span>
                             }
                             break;
@@ -338,7 +338,7 @@ import org.json.simple.JSONObject;
             }
 <span class="nc" id="L339">        } catch (Exception e) {</span>
 <span class="nc" id="L340">            ShowMessageFX.Error(getStage(), e.getMessage(), &quot;Error&quot;, psFormName);</span>
-<span class="nc" id="L341">        }</span>
+        }
 <span class="nc" id="L342">    }</span>
 
     private void handleButtonAction(ActionEvent event) {
@@ -360,7 +360,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L360">                        loadTableInvDetail();</span>
 <span class="nc" id="L361">                        loadDetail();</span>
 
-                    } else {
+<span class="nc" id="L363">                    } else {</span>
 <span class="nc" id="L364">                        ShowMessageFX.Warning((String) loJSON.get(&quot;message&quot;), &quot;Browse&quot;, null);</span>
                     }
 <span class="nc" id="L366">                    break;</span>
@@ -368,7 +368,7 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L368" title="All 2 branches missed.">                    if (ShowMessageFX.YesNo(&quot;Are you sure you want to close this form?&quot;, psFormName, null)) {</span>
 <span class="nc" id="L369">                        closeScreen(AnchorMain);</span>
                     }
-                    break;
+<span class="nc" id="L371">                    break;</span>
                 case &quot;btnTransHistory&quot;:
 <span class="nc bnc" id="L373" title="All 4 branches missed.">                    if (pnEditMode != EditMode.READY &amp;&amp; pnEditMode != EditMode.UPDATE) {</span>
 <span class="nc" id="L374">                        ShowMessageFX.Warning(&quot;No transaction status history to load!&quot;, psFormName, null);</span>
@@ -383,7 +383,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L383">                    } catch (Exception ex) {</span>
 <span class="nc" id="L384">                        Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L385">                        ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
-<span class="nc" id="L386">                    }</span>
+                    }
 <span class="nc" id="L387">                    break;</span>
                 case &quot;btnPrint&quot;:
 <span class="nc bnc" id="L389" title="All 4 branches missed.">                    if (invRequestController.Master().getTransactionNo() == null || invRequestController.Master().getTransactionNo().isEmpty()) {</span>
@@ -391,8 +391,8 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L391">                        break;</span>
                     }
 <span class="nc bnc" id="L393" title="All 2 branches missed.">                    if (ShowMessageFX.OkayCancel(null, psFormName, &quot;Do you want to print the transaction ?&quot;) == true) {</span>
-<span class="nc bnc" id="L394" title="All 2 branches missed.">                        if (!isJSONSuccess(invRequestController.printRecord(),</span>
-                                &quot;Initialize Print Transaction&quot;)) {
+<span class="nc" id="L394">                        if (!isJSONSuccess(invRequestController.printRecord(),</span>
+<span class="nc bnc" id="L395" title="All 2 branches missed.">                                &quot;Initialize Print Transaction&quot;)) {</span>
                             break;
                         }
                     }
@@ -405,7 +405,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L405">        } catch (JRException | CloneNotSupportedException | ExceptionInInitializerError | SQLException | GuanzonException | NullPointerException e) {</span>
 <span class="nc" id="L406">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(e), e);</span>
 <span class="nc" id="L407">            ShowMessageFX.Error(MiscUtil.getException(e), psFormName, null);</span>
-<span class="nc" id="L408">        }</span>
+        }
 <span class="nc" id="L409">    }</span>
 
     private boolean isJSONSuccess(JSONObject loJSON, String fsModule) {
@@ -455,9 +455,9 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L455">                                        invRequestController.INVMaster(lnCntr).getTransactionNo(),</span>
 <span class="nc" id="L456">                                        invRequestController.INVMaster(lnCntr).getReferenceNo(),</span>
 <span class="nc" id="L457">                                        SQLUtil.dateFormat(invRequestController.INVMaster(lnCntr).getTransactionDate(), SQLUtil.FORMAT_SHORT_DATE),</span>
-                                        &quot;&quot;));
+<span class="nc" id="L458">                                        &quot;&quot;));</span>
                             }
-                        } else {
+<span class="nc" id="L460">                        } else {</span>
 <span class="nc" id="L461">                            tableListInformation_data.clear();</span>
                         }
                     }
@@ -466,14 +466,14 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L466" title="All 2 branches missed.">                        if (tableListInformation_data.isEmpty()) {</span>
 <span class="nc" id="L467">                            tableListInformation.setPlaceholder(new Label(&quot;NO RECORD TO LOAD&quot;));</span>
 <span class="nc" id="L468">                            tableListInformation.setItems(FXCollections.observableArrayList(tableListInformation_data));</span>
-                        } else {
+<span class="nc" id="L469">                        } else {</span>
 <span class="nc" id="L470">                            tableListInformation.setItems(FXCollections.observableArrayList(tableListInformation_data));</span>
                         }
 <span class="nc" id="L472">                    });</span>
 
 <span class="nc" id="L474">                } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L475">                    Logger.getLogger(InvRequest_Roq_HistoryController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L476">                }</span>
+                }
 <span class="nc" id="L477">                return null;</span>
             }
 
@@ -497,7 +497,7 @@ import org.json.simple.JSONObject;
 
     private void initTextFieldKeyPressed() {
 <span class="nc" id="L499">        List&lt;TextField&gt; loTxtField = Arrays.asList(</span>
-                tfOrderQuantity, tfSearchTransNo, tfSearchReferenceNo
+<span class="nc" id="L500">                tfOrderQuantity, tfSearchTransNo, tfSearchReferenceNo</span>
         );
 
 <span class="nc" id="L503">        loTxtField.forEach(tf -&gt; tf.setOnKeyPressed(event -&gt; txtField_KeyPressed(event)));</span>
@@ -539,7 +539,7 @@ import org.json.simple.JSONObject;
 
     private void initButtonsClickActions() {
 <span class="nc" id="L541">        List&lt;Button&gt; buttons = Arrays.asList(btnBrowse,</span>
-                btnRetrieve, btnClose, btnTransHistory, btnPrint);
+<span class="nc" id="L542">                btnRetrieve, btnClose, btnTransHistory, btnPrint);</span>
 
 <span class="nc" id="L544">        buttons.forEach(button -&gt; button.setOnAction(this::handleButtonAction));</span>
 <span class="nc" id="L545">    }</span>
@@ -582,7 +582,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L582">        } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L583">            ShowMessageFX.Error(getStage(), e.getMessage(), &quot;Error&quot;, psFormName);</span>
 <span class="nc" id="L584">            System.exit(1);</span>
-<span class="nc" id="L585">        }</span>
+        }
 <span class="nc" id="L586">    }</span>
 
     private void loadTableInvDetail() {
@@ -756,7 +756,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L756">        } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L757">            ShowMessageFX.Error(getStage(), e.getMessage(), &quot;Error&quot;, psFormName);</span>
 <span class="nc" id="L758">            System.exit(1);</span>
-<span class="nc" id="L759">        }</span>
+        }
 <span class="nc" id="L760">    }</span>
 
     private void initDatePickerActions() {
@@ -784,10 +784,10 @@ import org.json.simple.JSONObject;
                     }
 <span class="nc bnc" id="L785" title="All 4 branches missed.">                    if (selectedLocalDate.isBefore(transactionDate) &amp;&amp; !lsReferNo.isEmpty()) {</span>
 <span class="nc" id="L786">                        boolean proceed = ShowMessageFX.YesNo(</span>
-                                &quot;You are changing the transaction date\n&quot;
+<span class="nc" id="L787">                                &quot;You are changing the transaction date\n&quot;</span>
                                 + &quot;If YES, seek approval to proceed with the changed date.\n&quot;
                                 + &quot;If NO, the transaction date will be remain.&quot;,
-                                psFormName, null
+<span class="nc" id="L790">                                psFormName, null</span>
                         );
 <span class="nc bnc" id="L792" title="All 2 branches missed.">                        if (proceed) {</span>
 <span class="nc bnc" id="L793" title="All 2 branches missed.">                            if (poApp.getUserLevel() &lt;= UserRight.ENCODER) {</span>
@@ -797,7 +797,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L797">                                    approved = false;</span>
                                 }
                             }
-                        } else {
+<span class="nc" id="L800">                        } else {</span>
 <span class="nc" id="L801">                            approved = false;</span>
                         }
                     }
@@ -814,10 +814,10 @@ import org.json.simple.JSONObject;
 
 <span class="nc bnc" id="L815" title="All 4 branches missed.">                    if (selectedLocalDate.isBefore(dateNow) &amp;&amp; !lsReferNo.isEmpty()) {</span>
 <span class="nc" id="L816">                        boolean proceed = ShowMessageFX.YesNo(</span>
-                                &quot;You selected a backdate with a reference number.\n\n&quot;
+<span class="nc" id="L817">                                &quot;You selected a backdate with a reference number.\n\n&quot;</span>
                                 + &quot;If YES, seek approval to proceed with the backdate.\n&quot;
                                 + &quot;If NO, the transaction date will be reset to today.&quot;,
-                                &quot;Backdate Confirmation&quot;, null
+<span class="nc" id="L820">                                &quot;Backdate Confirmation&quot;, null</span>
                         );
 <span class="nc bnc" id="L822" title="All 2 branches missed.">                        if (proceed) {</span>
 <span class="nc bnc" id="L823" title="All 2 branches missed.">                            if (poApp.getUserLevel() &lt;= UserRight.ENCODER) {</span>
@@ -827,7 +827,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L827">                                    approved = false;</span>
                                 }
                             }
-                        } else {
+<span class="nc" id="L830">                        } else {</span>
 <span class="nc" id="L831">                            approved = false;</span>
                         }
                     }
@@ -835,7 +835,7 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L835" title="All 2 branches missed.">                if (approved) {</span>
 <span class="nc" id="L836">                    invRequestController.Master().setTransactionDate(</span>
 <span class="nc" id="L837">                            SQLUtil.toDate(selectedLocalDate.toString(), SQLUtil.FORMAT_SHORT_DATE));</span>
-                } else {
+<span class="nc" id="L838">                } else {</span>
 <span class="nc bnc" id="L839" title="All 2 branches missed.">                    if (pnEditMode == EditMode.ADDNEW) {</span>
 <span class="nc" id="L840">                        dpTransactionDate.setValue(dateNow);</span>
 <span class="nc" id="L841">                        invRequestController.Master().setTransactionDate(</span>
@@ -858,15 +858,15 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L858" title="All 4 branches missed.">        boolean lbShow = (fnEditMode == EditMode.ADDNEW || fnEditMode == EditMode.UPDATE);</span>
         /*Master Fields */
 <span class="nc bnc" id="L860" title="All 2 branches missed.">        CustomCommonUtil.setDisable(!lbShow,</span>
-                dpTransactionDate, tfTransactionNo, taRemarks,
-                tfReferenceNo);
+<span class="nc" id="L861">                dpTransactionDate, tfTransactionNo, taRemarks,</span>
+<span class="nc" id="L862">                tfReferenceNo);</span>
 <span class="nc bnc" id="L863" title="All 2 branches missed.">        CustomCommonUtil.setDisable(!lbShow,</span>
-                tfOrderQuantity);
+<span class="nc" id="L864">                tfOrderQuantity);</span>
 <span class="nc" id="L865">        CustomCommonUtil.setDisable(true,</span>
-                tfInvType, tfVariant, tfColor, tfReservationQTY,tfCancelledQTY,
-                tfQOH, tfROQ, tfClassification, tfModel, tfBrand,
-                tfDescription, tfBarCode,
-                tfMeasure);
+<span class="nc" id="L866">                tfInvType, tfVariant, tfColor, tfReservationQTY,tfCancelledQTY,</span>
+<span class="nc" id="L867">                tfQOH, tfROQ, tfClassification, tfModel, tfBrand,</span>
+<span class="nc" id="L868">                tfDescription, tfBarCode,</span>
+<span class="nc" id="L869">                tfMeasure);</span>
 <span class="nc bnc" id="L870" title="All 2 branches missed.">        if (!tfReferenceNo.getText().isEmpty()) {</span>
 <span class="nc bnc" id="L871" title="All 2 branches missed.">            dpTransactionDate.setDisable(!lbShow);</span>
         }

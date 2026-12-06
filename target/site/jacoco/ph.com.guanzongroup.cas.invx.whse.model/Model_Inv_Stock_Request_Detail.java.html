@@ -72,7 +72,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L72">            pnEditMode = EditMode.UNKNOWN;</span>
 <span class="nc" id="L73">        } catch (SQLException e) {</span>
 <span class="nc" id="L74">            Models.initFailed(logwrapr, getClass(), e);</span>
-<span class="nc" id="L75">        }</span>
+        }
 <span class="nc" id="L76">    }</span>
     
     private static String xsDateShort(Date fdValue) {
@@ -348,7 +348,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L348">                poJSON = new JSONObject();</span>
 <span class="nc" id="L349">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L350">                poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
-            } else {
+<span class="nc" id="L351">            } else {</span>
 <span class="nc" id="L352">                poJSON = new JSONObject();</span>
 <span class="nc" id="L353">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L354">                poJSON.put(&quot;message&quot;, &quot;No record to load.&quot;);</span>
@@ -358,7 +358,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L358">            poJSON = new JSONObject();</span>
 <span class="nc" id="L359">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L360">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L361">        }</span>
+        }
 
 <span class="nc" id="L363">        return poJSON;</span>
     }

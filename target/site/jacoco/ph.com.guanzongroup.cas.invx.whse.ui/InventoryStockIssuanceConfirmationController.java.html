@@ -285,7 +285,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L285">            ShowMessageFX.Error(MiscUtil.getException(e), psFormName, null);</span>
 
 <span class="nc" id="L287">            poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
-<span class="nc" id="L288">        }</span>
+        }
         //user access: hide the buttons of the actions this user may not use (keys as in WarehouseScreens)
 <span class="nc" id="L290">        ScreenAccess.of(poApp, this)</span>
 <span class="nc" id="L291">                .action(&quot;UPDATE&quot;, btnUpdate, btnUpdateDelivery)</span>
@@ -307,11 +307,11 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 
             try {
 <span class="nc" id="L309">                e.consume();</span>
-<span class="nc bnc" id="L310" title="All 2 branches missed.">                if (!isJSONSuccess(poAppController.requestDetail(pnTransactionStock),</span>
-                        &quot;Add Stock Request Detail. &quot;)) {
+<span class="nc" id="L310">                if (!isJSONSuccess(poAppController.requestDetail(pnTransactionStock),</span>
+<span class="nc bnc" id="L311" title="All 2 branches missed.">                        &quot;Add Stock Request Detail. &quot;)) {</span>
 <span class="nc bnc" id="L312" title="All 2 branches missed.">                    if (ShowMessageFX.OkayCancel(null, psFormName, &quot;Selected Delivery is not yet Saved. Do you want to replace Transaction? &quot;) == true) {</span>
-<span class="nc bnc" id="L313" title="All 2 branches missed.">                        if (!isJSONSuccess(poAppController.replaceDetail(pnTransactionDetail, pnTransactionStock),</span>
-                                &quot;Replace Stock Request Detail. &quot;)) {
+<span class="nc" id="L313">                        if (!isJSONSuccess(poAppController.replaceDetail(pnTransactionDetail, pnTransactionStock),</span>
+<span class="nc bnc" id="L314" title="All 2 branches missed.">                                &quot;Replace Stock Request Detail. &quot;)) {</span>
 <span class="nc" id="L315">                            return;</span>
                         }
                     }
@@ -325,7 +325,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 
 <span class="nc" id="L326">                poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
 
-<span class="nc" id="L328">            }</span>
+            }
 
         }
 <span class="nc" id="L331">        return;</span>
@@ -348,7 +348,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L348">            ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 
 <span class="nc" id="L350">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L351">        }</span>
+        }
 <span class="nc" id="L352">    }</span>
 
     @FXML
@@ -364,7 +364,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L364">            loadSelectedTransactionDetailOther(pnTransactionDetailOther);</span>
 <span class="nc" id="L365">        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L366">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L367">        }</span>
+        }
 <span class="nc" id="L368">    }</span>
 
     @FXML
@@ -375,8 +375,8 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc bnc" id="L375" title="All 16 branches missed.">            switch (btnID) {</span>
                 case &quot;btnBrowse&quot;:
 <span class="nc bnc" id="L377" title="All 2 branches missed.">                    if (lastFocusedControl == null) {</span>
-<span class="nc bnc" id="L378" title="All 2 branches missed.">                        if (!isJSONSuccess(poAppController.searchTransaction(tfSearchTransNo.getText(), true, true),</span>
-                                &quot;Initialize Browse Transaction&quot;)) {
+<span class="nc" id="L378">                        if (!isJSONSuccess(poAppController.searchTransaction(tfSearchTransNo.getText(), true, true),</span>
+<span class="nc bnc" id="L379" title="All 2 branches missed.">                                &quot;Initialize Browse Transaction&quot;)) {</span>
 <span class="nc" id="L380">                            return;</span>
                         }
 <span class="nc" id="L382">                        getLoadedTransaction();</span>
@@ -386,8 +386,8 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
                     }
 <span class="nc bnc" id="L387" title="All 3 branches missed.">                    switch (lastFocusedControl.getId()) {</span>
                         case &quot;tfSearchTransNo&quot;:
-<span class="nc bnc" id="L389" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchTransaction(tfSearchTransNo.getText(), true, true),</span>
-                                    &quot;Initialize Browse Transaction&quot;)) {
+<span class="nc" id="L389">                            if (!isJSONSuccess(poAppController.searchTransaction(tfSearchTransNo.getText(), true, true),</span>
+<span class="nc bnc" id="L390" title="All 2 branches missed.">                                    &quot;Initialize Browse Transaction&quot;)) {</span>
 <span class="nc" id="L391">                                return;</span>
                             }
 <span class="nc" id="L393">                            getLoadedTransaction();</span>
@@ -395,8 +395,8 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L395">                            break;</span>
 
                         case &quot;tfSearchCluster&quot;:
-<span class="nc bnc" id="L398" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchTransaction(tfSearchCluster.getText(), true, false),</span>
-                                    &quot;Initialize Browse Transaction&quot;)) {
+<span class="nc" id="L398">                            if (!isJSONSuccess(poAppController.searchTransaction(tfSearchCluster.getText(), true, false),</span>
+<span class="nc bnc" id="L399" title="All 2 branches missed.">                                    &quot;Initialize Browse Transaction&quot;)) {</span>
 <span class="nc" id="L400">                                return;</span>
                             }
 <span class="nc" id="L402">                            getLoadedTransaction();</span>
@@ -404,8 +404,8 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L404">                            break;</span>
                         default:
                             //Search record
-<span class="nc bnc" id="L407" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchTransaction(&quot;&quot;, true, true),</span>
-                                    &quot;Initialize Browse Transaction&quot;)) {
+<span class="nc" id="L407">                            if (!isJSONSuccess(poAppController.searchTransaction(&quot;&quot;, true, true),</span>
+<span class="nc bnc" id="L408" title="All 2 branches missed.">                                    &quot;Initialize Browse Transaction&quot;)) {</span>
 <span class="nc" id="L409">                                return;</span>
                             }
 <span class="nc" id="L411">                            getLoadedTransaction();</span>
@@ -415,7 +415,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
                 case &quot;btnSearch&quot;:
 <span class="nc bnc" id="L416" title="All 2 branches missed.">                    if (lastFocusedControl == null) {</span>
 <span class="nc" id="L417">                        ShowMessageFX.Information(null, psFormName,</span>
-                                &quot;Search unavailable. Please ensure a searchable field is selected or focused before proceeding..&quot;);
+<span class="nc" id="L418">                                &quot;Search unavailable. Please ensure a searchable field is selected or focused before proceeding..&quot;);</span>
 <span class="nc" id="L419">                        return;</span>
                     }
 
@@ -431,8 +431,8 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L431">                                getLoadedTransaction();</span>
 <span class="nc" id="L432">                                pnEditMode = poAppController.getEditMode();</span>
                             }
-<span class="nc bnc" id="L434" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchTransactionCluster(tfClusterName.getText(), false),</span>
-                                    &quot;Initialize Search Cluster! &quot;)) {
+<span class="nc" id="L434">                            if (!isJSONSuccess(poAppController.searchTransactionCluster(tfClusterName.getText(), false),</span>
+<span class="nc bnc" id="L435" title="All 2 branches missed.">                                    &quot;Initialize Search Cluster! &quot;)) {</span>
 <span class="nc" id="L436">                                return;</span>
                             }
 <span class="nc" id="L438">                            loadTransactionMaster();</span>
@@ -444,8 +444,8 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L444">                                    return;</span>
                                 }
                             }
-<span class="nc bnc" id="L447" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchTransactionTown(tfTownName.getText(), false),</span>
-                                    &quot;Initialize Search Town Name! &quot;)) {
+<span class="nc" id="L447">                            if (!isJSONSuccess(poAppController.searchTransactionTown(tfTownName.getText(), false),</span>
+<span class="nc bnc" id="L448" title="All 2 branches missed.">                                    &quot;Initialize Search Town Name! &quot;)) {</span>
 <span class="nc" id="L449">                                return;</span>
                             }
 <span class="nc" id="L451">                            loadTransactionMaster();</span>
@@ -453,42 +453,42 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L453">                            break;</span>
 
                         case &quot;tfPlateNo&quot;:
-<span class="nc bnc" id="L456" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchTransactionPlate(tfPlateNo.getText(), false),</span>
-                                    &quot;Initialize Search Plate! &quot;)) {
+<span class="nc" id="L456">                            if (!isJSONSuccess(poAppController.searchTransactionPlate(tfPlateNo.getText(), false),</span>
+<span class="nc bnc" id="L457" title="All 2 branches missed.">                                    &quot;Initialize Search Plate! &quot;)) {</span>
 <span class="nc" id="L458">                                return;</span>
                             }
 <span class="nc" id="L460">                            loadTransactionMaster();</span>
 <span class="nc" id="L461">                            break;</span>
 
                         case &quot;tfDriver&quot;:
-<span class="nc bnc" id="L464" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchTransactionDriver(tfDriver.getText(), false),</span>
-                                    &quot;Initialize Search Driver! &quot;)) {
+<span class="nc" id="L464">                            if (!isJSONSuccess(poAppController.searchTransactionDriver(tfDriver.getText(), false),</span>
+<span class="nc bnc" id="L465" title="All 2 branches missed.">                                    &quot;Initialize Search Driver! &quot;)) {</span>
 <span class="nc" id="L466">                                return;</span>
                             }
 <span class="nc" id="L468">                            loadTransactionMaster();</span>
 <span class="nc" id="L469">                            break;</span>
                         case &quot;tfAssistant1&quot;:
-<span class="nc bnc" id="L471" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchTransactionAssistant01(tfAssistant1.getText(), false),</span>
-                                    &quot;Initialize Search Assitant 1! &quot;)) {
+<span class="nc" id="L471">                            if (!isJSONSuccess(poAppController.searchTransactionAssistant01(tfAssistant1.getText(), false),</span>
+<span class="nc bnc" id="L472" title="All 2 branches missed.">                                    &quot;Initialize Search Assitant 1! &quot;)) {</span>
 <span class="nc" id="L473">                                return;</span>
                             }
 <span class="nc" id="L475">                            loadTransactionMaster();</span>
 <span class="nc" id="L476">                            break;</span>
                         case &quot;tfAssistant2&quot;:
-<span class="nc bnc" id="L478" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchTransactionAssistant02(tfAssistant2.getText(), false),</span>
-                                    &quot;Initialize Search Assitant 2! &quot;)) {
+<span class="nc" id="L478">                            if (!isJSONSuccess(poAppController.searchTransactionAssistant02(tfAssistant2.getText(), false),</span>
+<span class="nc bnc" id="L479" title="All 2 branches missed.">                                    &quot;Initialize Search Assitant 2! &quot;)) {</span>
 <span class="nc" id="L480">                                return;</span>
                             }
 <span class="nc" id="L482">                            loadTransactionMaster();</span>
 <span class="nc" id="L483">                            break;</span>
                         case &quot;tfSerial&quot;:
-<span class="nc bnc" id="L485" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.searchDetailIssuanceSerial(pnTransactionDetail, pnTransactionDetailOther, tfSerial.getText(), true, true),</span>
-                                    &quot;Initialize Search Serial&quot;)) {
+<span class="nc" id="L485">                            if (!isJSONSuccess(poAppController.searchDetailIssuanceSerial(pnTransactionDetail, pnTransactionDetailOther, tfSerial.getText(), true, true),</span>
+<span class="nc bnc" id="L486" title="All 2 branches missed.">                                    &quot;Initialize Search Serial&quot;)) {</span>
 <span class="nc" id="L487">                                return;</span>
                             }
                         case &quot;tfProjectCode&quot;:
-<span class="nc bnc" id="L490" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.getDetail(pnTransactionDetail).InventoryTransfer().searchTransactionProject(tfProjectCode.getText(), false),</span>
-                                    &quot;Initialize Search Project Code! &quot;)) {
+<span class="nc" id="L490">                            if (!isJSONSuccess(poAppController.getDetail(pnTransactionDetail).InventoryTransfer().searchTransactionProject(tfProjectCode.getText(), false),</span>
+<span class="nc bnc" id="L491" title="All 2 branches missed.">                                    &quot;Initialize Search Project Code! &quot;)) {</span>
 <span class="nc" id="L492">                                return;</span>
                             }
 <span class="nc" id="L494">                            tfProjectCode.setText(poAppController.getDetail(pnTransactionDetail).InventoryTransfer().getMaster().getProjectCode());</span>
@@ -601,8 +601,8 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
                 case &quot;btnCancel&quot;:
 <span class="nc bnc" id="L602" title="All 2 branches missed.">                    if (ShowMessageFX.OkayCancel(null, psFormName, &quot;Do you want to disregard changes?&quot;) == true) {</span>
 <span class="nc bnc" id="L603" title="All 2 branches missed.">                        if (poAppController.getEditMode() != EditMode.ADDNEW) {</span>
-<span class="nc bnc" id="L604" title="All 2 branches missed.">                            if (!isJSONSuccess(poAppController.OpenTransaction(tfTransNo.getText()),</span>
-                                    &quot;Initialize Open Transaction&quot;)) {
+<span class="nc" id="L604">                            if (!isJSONSuccess(poAppController.OpenTransaction(tfTransNo.getText()),</span>
+<span class="nc" id="L605">                                    &quot;Initialize Open Transaction&quot;)) {</span>
 
                             }
 <span class="nc" id="L608">                            getLoadedTransaction();</span>
@@ -645,13 +645,13 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L645">                    } catch (Exception ex) {</span>
 <span class="nc" id="L646">                        Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L647">                        ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
-<span class="nc" id="L648">                    }</span>
+                    }
 <span class="nc" id="L649">                    break;</span>
 
                 case &quot;btnRetrieve&quot;:
 <span class="nc bnc" id="L652" title="All 2 branches missed.">                    if (tfClusterName.getText().isEmpty()) {</span>
 <span class="nc" id="L653">                        ShowMessageFX.Information(null, psFormName,</span>
-                                &quot;Please select a Cluster to Retrieve Stock Request&quot;);
+<span class="nc" id="L654">                                &quot;Please select a Cluster to Retrieve Stock Request&quot;);</span>
 
 <span class="nc" id="L656">                        return;</span>
                     }
@@ -664,7 +664,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc bnc" id="L664" title="All 2 branches missed.">                    if (ShowMessageFX.OkayCancel(null, &quot;Close Tab&quot;, &quot;Are you sure you want to close this Tab?&quot;)) {</span>
 <span class="nc" id="L665">                        closeScreen(apMainAnchor);</span>
                     }
-                    break;
+<span class="nc" id="L667">                    break;</span>
                 case &quot;btnSaveDelivery&quot;:
 <span class="nc bnc" id="L669" title="All 2 branches missed.">                    if (tfDelilveryTransNo.getText().isEmpty()) {</span>
 <span class="nc" id="L670">                        ShowMessageFX.Information(&quot;No Delivery Selected..&quot;, &quot;Stock Request Issuance&quot;, &quot;&quot;);</span>
@@ -709,7 +709,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc bnc" id="L709" title="All 2 branches missed.">                    if (!isJSONSuccess(poAppController.getDetail(pnTransactionDetail).InventoryTransfer().UpdateTransaction(), &quot;Initialize Update Delivery Transaction&quot;)) {</span>
 <span class="nc" id="L710">                        return;</span>
                     }
-<span class="nc bnc" id="L712" title="All 2 branches missed.">                    if (!isJSONSuccess(poAppController.retrieveDetail(pnTransactionDetail), &quot;Initialize retrieve stock request transaction&quot;)) {</span>
+<span class="nc" id="L712">                    if (!isJSONSuccess(poAppController.retrieveDetail(pnTransactionDetail), &quot;Initialize retrieve stock request transaction&quot;)) {</span>
 
                     }
 
@@ -745,7 +745,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L745">            ShowMessageFX.Error(MiscUtil.getException(e), psFormName, null);</span>
 
 <span class="nc" id="L747">            poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
-<span class="nc" id="L748">        }</span>
+        }
 <span class="nc" id="L749">    }</span>
 <span class="nc" id="L750">    private final ChangeListener&lt;? super Boolean&gt; txtArea_Focus = (o, ov, nv) -&gt; {</span>
 <span class="nc" id="L751">        TextArea loTextField = (TextArea) ((ReadOnlyBooleanPropertyBase) o).getBean();</span>
@@ -771,10 +771,10 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L771">                        reloadTableDetail();</span>
 <span class="nc" id="L772">                        loadSelectedTransactionDetail(pnTransactionDetail);</span>
 <span class="nc" id="L773">                        reloadTableDetailOther();</span>
-<span class="nc" id="L774">                        break;</span>
+                        break;
 
                 }
-            } else {
+<span class="nc" id="L777">            } else {</span>
 <span class="nc" id="L778">                loTextField.selectAll();</span>
             }
 <span class="nc" id="L780">        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
@@ -782,7 +782,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L782">            ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 
 <span class="nc" id="L784">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L785">        }</span>
+        }
 <span class="nc" id="L786">    };</span>
 
 <span class="nc" id="L788">    private final ChangeListener&lt;? super Boolean&gt; txtField_Focus = (o, ov, nv) -&gt; {</span>
@@ -873,7 +873,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L873">                            reloadTableDetail();</span>
 <span class="nc" id="L874">                            loadSelectedTransactionDetail(pnTransactionDetailOther);</span>
 <span class="nc" id="L875">                            loTextField.requestFocus();</span>
-<span class="nc" id="L876">                        }</span>
+                        }
 <span class="nc bnc" id="L877" title="All 2 branches missed.">                        if (lnIssuedQty &lt; 0.00) {</span>
 <span class="nc" id="L878">                            tfIssuedQty.setText(&quot;0.00&quot;);</span>
 <span class="nc" id="L879">                            return;</span>
@@ -886,13 +886,13 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L886">                                lnIssuedQty = 1; // force to 1</span>
 <span class="nc" id="L887">                                loTextField.setText(&quot;1&quot;);</span>
                             }
-<span class="nc" id="L889">                            if (poAppController.getDetail(pnTransactionDetail).InventoryTransfer()</span>
-<span class="nc bnc" id="L890" title="All 2 branches missed.">                                    .getDetail(pnTransactionDetailOther).getSerialID() == null</span>
+<span class="nc bnc" id="L889" title="All 2 branches missed.">                            if (poAppController.getDetail(pnTransactionDetail).InventoryTransfer()</span>
+<span class="nc" id="L890">                                    .getDetail(pnTransactionDetailOther).getSerialID() == null</span>
 <span class="nc" id="L891">                                    || poAppController.getDetail(pnTransactionDetail).InventoryTransfer()</span>
 <span class="nc bnc" id="L892" title="All 2 branches missed.">                                            .getDetail(pnTransactionDetailOther).getSerialID().isEmpty()) {</span>
                                 //Search record and sepate the row
-<span class="nc bnc" id="L894" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchDetailIssuanceSerial(pnTransactionDetail, pnTransactionDetailOther, tfSerial.getText(), true, true),</span>
-                                        &quot;Initialize Search Serial&quot;)) {
+<span class="nc" id="L894">                                if (!isJSONSuccess(poAppController.searchDetailIssuanceSerial(pnTransactionDetail, pnTransactionDetailOther, tfSerial.getText(), true, true),</span>
+<span class="nc bnc" id="L895" title="All 2 branches missed.">                                        &quot;Initialize Search Serial&quot;)) {</span>
 <span class="nc" id="L896">                                    lnIssuedQty = 0;</span>
 <span class="nc" id="L897">                                    return;</span>
                                 }
@@ -925,9 +925,9 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L925">                        loadSelectedTransactionDetail(pnTransactionDetail);</span>
 <span class="nc" id="L926">                        reloadTableDetailOther();</span>
 
-<span class="nc" id="L928">                        break;</span>
+                        break;
                 }
-            } else {
+<span class="nc" id="L930">            } else {</span>
 <span class="nc" id="L931">                loTextField.selectAll();</span>
             }
 <span class="nc" id="L933">        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
@@ -935,7 +935,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L935">            ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 
 <span class="nc" id="L937">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L938">        }</span>
+        }
 <span class="nc" id="L939">    };</span>
 
     private void txtField_KeyPressed(KeyEvent event) {
@@ -944,7 +944,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L944">        String lsValue = &quot;&quot;;</span>
 <span class="nc bnc" id="L945" title="All 2 branches missed.">        if (loTxtField.getText() == null) {</span>
 <span class="nc" id="L946">            lsValue = &quot;&quot;;</span>
-        } else {
+<span class="nc" id="L947">        } else {</span>
 <span class="nc" id="L948">            lsValue = loTxtField.getText();</span>
         }
         try {
@@ -963,8 +963,8 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L963">                                        return;</span>
                                     }
                                 }
-<span class="nc bnc" id="L966" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchTransactionCluster(lsValue, false),</span>
-                                        &quot;Initialize Search Cluster! &quot;)) {
+<span class="nc" id="L966">                                if (!isJSONSuccess(poAppController.searchTransactionCluster(lsValue, false),</span>
+<span class="nc bnc" id="L967" title="All 2 branches missed.">                                        &quot;Initialize Search Cluster! &quot;)) {</span>
 <span class="nc" id="L968">                                    return;</span>
                                 }
 <span class="nc" id="L970">                                loadTransactionMaster();</span>
@@ -977,8 +977,8 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L977">                                        return;</span>
                                     }
                                 }
-<span class="nc bnc" id="L980" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchTransactionTown(lsValue, false),</span>
-                                        &quot;Initialize Search Town Name! &quot;)) {
+<span class="nc" id="L980">                                if (!isJSONSuccess(poAppController.searchTransactionTown(lsValue, false),</span>
+<span class="nc bnc" id="L981" title="All 2 branches missed.">                                        &quot;Initialize Search Town Name! &quot;)) {</span>
 <span class="nc" id="L982">                                    return;</span>
                                 }
 <span class="nc" id="L984">                                loadTransactionMaster();</span>
@@ -986,46 +986,46 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L986">                                break;</span>
 
                             case &quot;tfPlateNo&quot;:
-<span class="nc bnc" id="L989" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchTransactionPlate(lsValue, false),</span>
-                                        &quot;Initialize Search Plate! &quot;)) {
+<span class="nc" id="L989">                                if (!isJSONSuccess(poAppController.searchTransactionPlate(lsValue, false),</span>
+<span class="nc bnc" id="L990" title="All 2 branches missed.">                                        &quot;Initialize Search Plate! &quot;)) {</span>
 <span class="nc" id="L991">                                    return;</span>
                                 }
 <span class="nc" id="L993">                                loadTransactionMaster();</span>
 <span class="nc" id="L994">                                break;</span>
 
                             case &quot;tfDriver&quot;:
-<span class="nc bnc" id="L997" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchTransactionDriver(lsValue, false),</span>
-                                        &quot;Initialize Search Driver! &quot;)) {
+<span class="nc" id="L997">                                if (!isJSONSuccess(poAppController.searchTransactionDriver(lsValue, false),</span>
+<span class="nc bnc" id="L998" title="All 2 branches missed.">                                        &quot;Initialize Search Driver! &quot;)) {</span>
 <span class="nc" id="L999">                                    return;</span>
                                 }
 <span class="nc" id="L1001">                                loadTransactionMaster();</span>
 <span class="nc" id="L1002">                                break;</span>
                             case &quot;tfAssistant1&quot;:
-<span class="nc bnc" id="L1004" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchTransactionAssistant01(lsValue, false),</span>
-                                        &quot;Initialize Search Assitant 1! &quot;)) {
+<span class="nc" id="L1004">                                if (!isJSONSuccess(poAppController.searchTransactionAssistant01(lsValue, false),</span>
+<span class="nc bnc" id="L1005" title="All 2 branches missed.">                                        &quot;Initialize Search Assitant 1! &quot;)) {</span>
 <span class="nc" id="L1006">                                    return;</span>
                                 }
 <span class="nc" id="L1008">                                loadTransactionMaster();</span>
 <span class="nc" id="L1009">                                break;</span>
                             case &quot;tfAssistant2&quot;:
-<span class="nc bnc" id="L1011" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchTransactionAssistant02(lsValue, false),</span>
-                                        &quot;Initialize Search Assitant 2! &quot;)) {
+<span class="nc" id="L1011">                                if (!isJSONSuccess(poAppController.searchTransactionAssistant02(lsValue, false),</span>
+<span class="nc bnc" id="L1012" title="All 2 branches missed.">                                        &quot;Initialize Search Assitant 2! &quot;)) {</span>
 <span class="nc" id="L1013">                                    return;</span>
                                 }
 <span class="nc" id="L1015">                                loadTransactionMaster();</span>
 <span class="nc" id="L1016">                                break;</span>
                             case &quot;tfSerial&quot;:
                                 //Search record and sepate the row
-<span class="nc bnc" id="L1019" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchDetailIssuanceSerial(pnTransactionDetail, pnTransactionDetailOther, tfSerial.getText(), true, true),</span>
-                                        &quot;Initialize Search Serial&quot;)) {
+<span class="nc" id="L1019">                                if (!isJSONSuccess(poAppController.searchDetailIssuanceSerial(pnTransactionDetail, pnTransactionDetailOther, tfSerial.getText(), true, true),</span>
+<span class="nc bnc" id="L1020" title="All 2 branches missed.">                                        &quot;Initialize Search Serial&quot;)) {</span>
 <span class="nc" id="L1021">                                    return;</span>
                                 }
 
                                 break;
                             case &quot;tfSearchTransNo&quot;:
                                 //Search record and sepate the row
-<span class="nc bnc" id="L1027" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchTransaction(tfSearchTransNo.getText(), true, true),</span>
-                                        &quot;Initialize Browse Transaction&quot;)) {
+<span class="nc" id="L1027">                                if (!isJSONSuccess(poAppController.searchTransaction(tfSearchTransNo.getText(), true, true),</span>
+<span class="nc bnc" id="L1028" title="All 2 branches missed.">                                        &quot;Initialize Browse Transaction&quot;)) {</span>
 <span class="nc" id="L1029">                                    return;</span>
                                 }
 <span class="nc" id="L1031">                                getLoadedTransaction();</span>
@@ -1034,16 +1034,16 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 
                             case &quot;tfSearchCluster&quot;:
                                 //Search record and sepate the row
-<span class="nc bnc" id="L1037" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.searchTransaction(tfSearchCluster.getText(), true, false),</span>
-                                        &quot;Initialize Browse Transaction&quot;)) {
+<span class="nc" id="L1037">                                if (!isJSONSuccess(poAppController.searchTransaction(tfSearchCluster.getText(), true, false),</span>
+<span class="nc bnc" id="L1038" title="All 2 branches missed.">                                        &quot;Initialize Browse Transaction&quot;)) {</span>
 <span class="nc" id="L1039">                                    return;</span>
                                 }
 <span class="nc" id="L1041">                                getLoadedTransaction();</span>
 <span class="nc" id="L1042">                                initButtonDisplay(poAppController.getEditMode());</span>
 <span class="nc" id="L1043">                                break;</span>
                             case &quot;tfProjectCode&quot;:
-<span class="nc bnc" id="L1045" title="All 2 branches missed.">                                if (!isJSONSuccess(poAppController.getDetail(pnTransactionDetail).InventoryTransfer().searchTransactionProject(tfProjectCode.getText(), false),</span>
-                                        &quot;Initialize Search Trucking! &quot;)) {
+<span class="nc" id="L1045">                                if (!isJSONSuccess(poAppController.getDetail(pnTransactionDetail).InventoryTransfer().searchTransactionProject(tfProjectCode.getText(), false),</span>
+<span class="nc bnc" id="L1046" title="All 2 branches missed.">                                        &quot;Initialize Search Trucking! &quot;)) {</span>
 <span class="nc" id="L1047">                                    return;</span>
                                 }
 <span class="nc" id="L1049">                                tfProjectCode.setText(poAppController.getDetail(pnTransactionDetail).InventoryTransfer().getMaster().getProjectCode());</span>
@@ -1056,7 +1056,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1056">            ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 
 <span class="nc" id="L1058">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L1059">        }</span>
+        }
 <span class="nc" id="L1060">    }</span>
 
     private double computeDiscount(double total, double discount) {
@@ -1078,8 +1078,8 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1078">        Task&lt;ObservableList&lt;Model_Inv_Stock_Request_Master&gt;&gt; loadStockTransaction = new Task&lt;ObservableList&lt;Model_Inv_Stock_Request_Master&gt;&gt;() {</span>
             @Override
             protected ObservableList&lt;Model_Inv_Stock_Request_Master&gt; call() throws Exception {
-<span class="nc bnc" id="L1081" title="All 2 branches missed.">                if (!isJSONSuccess(poAppController.loadStockTransactionList(),</span>
-                        &quot;Initialize : Load of Transaction List&quot;)) {
+<span class="nc" id="L1081">                if (!isJSONSuccess(poAppController.loadStockTransactionList(),</span>
+<span class="nc bnc" id="L1082" title="All 2 branches missed.">                        &quot;Initialize : Load of Transaction List&quot;)) {</span>
 <span class="nc" id="L1083">                    return null;</span>
                 }
 
@@ -1126,7 +1126,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1126">                overlay.setVisible(false);</span>
 <span class="nc" id="L1127">                pi.setVisible(false);</span>
 <span class="nc" id="L1128">                Throwable ex = getException();</span>
-<span class="nc" id="L1129">                Logger</span>
+                Logger
 <span class="nc" id="L1130">                        .getLogger(DeliverySchedule_EntryController.class</span>
 <span class="nc" id="L1131">                                .getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L1132">                poLogWrapper.severe(psFormName + &quot; : &quot; + ex.getMessage());</span>
@@ -1160,7 +1160,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 
 <span class="nc bnc" id="L1161" title="All 2 branches missed.">            if (poAppController.getMaster().getTransactionStatus().equals(InventoryStockIssuanceStatus.CONFIRMED)) {</span>
 <span class="nc" id="L1162">                btnVoid.setText(&quot;Cancel&quot;);</span>
-            } else {
+<span class="nc" id="L1163">            } else {</span>
 <span class="nc" id="L1164">                btnVoid.setText(&quot;Void&quot;);</span>
             }
 <span class="nc bnc" id="L1166" title="All 2 branches missed.">            if (tfTransNo.getText().trim().isEmpty()) {</span>
@@ -1172,7 +1172,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1172">            ShowMessageFX.Error(MiscUtil.getException(e), psFormName, null);</span>
 
 <span class="nc" id="L1174">            poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
-<span class="nc" id="L1175">        }</span>
+        }
 <span class="nc" id="L1176">    }</span>
 
     private void loadSelectedTransactionDetail(int fnRow) throws SQLException, GuanzonException, CloneNotSupportedException {
@@ -1236,7 +1236,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1236">                ComboBox loControlField = (ComboBox) loControl;</span>
 <span class="nc" id="L1237">                controllerFocusTracker(loControlField);</span>
             }
-<span class="nc" id="L1239">        }</span>
+        }
 
 <span class="nc" id="L1241">        clearAllInputs();</span>
 <span class="nc" id="L1242">    }</span>
@@ -1267,7 +1267,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1267">                    cbox.getItems().clear();</span>
                 }
             }
-<span class="nc" id="L1270">        }</span>
+        }
 <span class="nc" id="L1271">        pnEditMode = poAppController.getEditMode();</span>
 <span class="nc" id="L1272">        loadDeliveryTypes();</span>
 <span class="nc" id="L1273">        initButtonDisplay(poAppController.getEditMode());</span>
@@ -1347,7 +1347,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 
 <span class="nc" id="L1348">                poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
 <span class="nc" id="L1349">                poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
-<span class="nc" id="L1350">            }</span>
+            }
         }
 <span class="nc" id="L1352">    }</span>
 
@@ -1375,9 +1375,9 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1375">                    String s1 = loModel.getValue().InventorySerial().getSerial01();</span>
 <span class="nc" id="L1376">                    String s2 = loModel.getValue().InventorySerial().getSerial02();</span>
 
-<span class="nc bnc" id="L1378" title="All 6 branches missed.">                    String xserialname = (s1 != null &amp;&amp; !s1.isEmpty() ? s1 : &quot;&quot;)</span>
+<span class="nc bnc" id="L1378" title="All 4 branches missed.">                    String xserialname = (s1 != null &amp;&amp; !s1.isEmpty() ? s1 : &quot;&quot;)</span>
 <span class="nc bnc" id="L1379" title="All 8 branches missed.">                            + ((s1 != null &amp;&amp; !s1.isEmpty() &amp;&amp; s2 != null &amp;&amp; !s2.isEmpty()) ? &quot; / &quot; : &quot;&quot;)</span>
-<span class="nc bnc" id="L1380" title="All 2 branches missed.">                            + (s2 != null &amp;&amp; !s2.isEmpty() ? s2 : &quot;&quot;);</span>
+<span class="nc bnc" id="L1380" title="All 4 branches missed.">                            + (s2 != null &amp;&amp; !s2.isEmpty() ? s2 : &quot;&quot;);</span>
 
 <span class="nc" id="L1382">                    return new SimpleStringProperty(xserialname);</span>
 <span class="nc" id="L1383">                } catch (SQLException | GuanzonException ex) {</span>
@@ -1511,7 +1511,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 
         // Restore or select last row
 <span class="nc bnc" id="L1513" title="All 4 branches missed.">        int indexToSelect = (pnTransactionDetailOther &gt;= 1 &amp;&amp; pnTransactionDetailOther &lt; laTransactionDetailOther.size())</span>
-                ? pnTransactionDetailOther - 1
+<span class="nc" id="L1514">                ? pnTransactionDetailOther - 1</span>
 <span class="nc" id="L1515">                : laTransactionDetailOther.size() - 1;</span>
 
 <span class="nc" id="L1517">        tblViewDetails.getSelectionModel().select(indexToSelect);</span>
@@ -1589,7 +1589,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 
         // Restore or select last row
 <span class="nc bnc" id="L1591" title="All 4 branches missed.">        int indexToSelect = (pnTransactionDetail &gt;= 1 &amp;&amp; pnTransactionDetail &lt; laTransactionDetail.size())</span>
-                ? pnTransactionDetail - 1
+<span class="nc" id="L1592">                ? pnTransactionDetail - 1</span>
 <span class="nc" id="L1593">                : laTransactionDetail.size() - 1;</span>
 
 <span class="nc" id="L1595">        tblViewDeliveryTrans.getSelectionModel().select(indexToSelect);</span>
@@ -1614,7 +1614,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1614">                poLogWrapper.severe(psFormName + &quot; :&quot; + message);</span>
 <span class="nc bnc" id="L1615" title="All 2 branches missed.">                if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L1616">                    ShowMessageFX.Warning(null, psFormName, message);</span>
-                } else {
+<span class="nc" id="L1617">                } else {</span>
 <span class="nc" id="L1618">                    Platform.runLater(() -&gt; ShowMessageFX.Warning(null, psFormName, message));</span>
                 }
             }
@@ -1626,7 +1626,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc bnc" id="L1626" title="All 2 branches missed.">        if (message != null) {</span>
 <span class="nc bnc" id="L1627" title="All 2 branches missed.">            if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L1628">                ShowMessageFX.Information(null, psFormName, message);</span>
-            } else {
+<span class="nc" id="L1629">            } else {</span>
 <span class="nc" id="L1630">                Platform.runLater(() -&gt; ShowMessageFX.Information(null, psFormName, message));</span>
             }
         }
@@ -1657,9 +1657,9 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1657">                        localOverlay = stack;</span>
 <span class="nc" id="L1658">                        break;</span>
                     }
-<span class="nc" id="L1660">                }</span>
+                }
             }
-<span class="nc" id="L1662">        }</span>
+        }
 
 <span class="nc bnc" id="L1664" title="All 2 branches missed.">        if (localIndicator == null) {</span>
 <span class="nc" id="L1665">            localIndicator = new ProgressIndicator();</span>
@@ -1690,18 +1690,18 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1690">            field.setAccessible(true);</span>
             try {
 <span class="nc" id="L1692">                Object value = field.get(this);</span>
-<span class="nc bnc" id="L1693" title="All 12 branches missed.">                if (value instanceof TextField</span>
-                        || value instanceof TextArea
-                        || value instanceof Button
-                        || value instanceof TableView
-                        || value instanceof DatePicker
-                        || value instanceof ComboBox) {
+<span class="nc bnc" id="L1693" title="All 2 branches missed.">                if (value instanceof TextField</span>
+<span class="nc bnc" id="L1694" title="All 2 branches missed.">                        || value instanceof TextArea</span>
+<span class="nc bnc" id="L1695" title="All 2 branches missed.">                        || value instanceof Button</span>
+<span class="nc bnc" id="L1696" title="All 2 branches missed.">                        || value instanceof TableView</span>
+<span class="nc bnc" id="L1697" title="All 2 branches missed.">                        || value instanceof DatePicker</span>
+<span class="nc bnc" id="L1698" title="All 2 branches missed.">                        || value instanceof ComboBox) {</span>
 <span class="nc" id="L1699">                    controls.add((Control) value);</span>
                 }
 <span class="nc" id="L1701">            } catch (IllegalAccessException e) {</span>
 <span class="nc" id="L1702">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, e);</span>
 <span class="nc" id="L1703">                poLogWrapper.severe(psFormName + &quot; :&quot; + e.getMessage());</span>
-<span class="nc" id="L1704">            }</span>
+            }
         }
 <span class="nc" id="L1706">        return controls;</span>
     }
@@ -1721,7 +1721,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1721">        JFXUtil.setActionListener(datepicker_Action, dpReportMonthYear);</span>
 <span class="nc" id="L1722">    }</span>
 <span class="nc" id="L1723">    EventHandler&lt;ActionEvent&gt; datepicker_Action = JFXUtil.DatePickerAction(</span>
-            (datePicker, sdfFormat, lsServerDate, ldCurrentDate, lsSelectedDate, ldSelectedDate) -&gt; {
+<span class="nc" id="L1724">            (datePicker, sdfFormat, lsServerDate, ldCurrentDate, lsSelectedDate, ldSelectedDate) -&gt; {</span>
 <span class="nc bnc" id="L1725" title="All 2 branches missed.">                if (&quot;dpReportMonthYear&quot;.equals(datePicker.getId())) {</span>
 <span class="nc bnc" id="L1726" title="All 4 branches missed.">                    if (pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE) {</span>
 <span class="nc bnc" id="L1727" title="All 2 branches missed.">                        if (ldSelectedDate.isAfter(ldCurrentDate)) {</span>
@@ -1734,7 +1734,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1734">                        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L1735">                            JFXUtil.clickTabByTitleText(tabPaneMain, &quot;Stock Issuance&quot;);</span>
 <span class="nc" id="L1736">                            ShowMessageFX.Warning(null, psFormName, &quot;No Journal Transaction Detected!&quot;);</span>
-<span class="nc" id="L1737">                        }</span>
+                        }
 <span class="nc" id="L1738">                        loadTableDetailJE.reload();</span>
                     }
                 }
@@ -1747,10 +1747,10 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc bnc" id="L1747" title="All 2 branches missed.">                    if (poAppController.getEditMode() == EditMode.UNKNOWN) {</span>
 <span class="nc" id="L1748">                        pnDetailJE = 0;</span>
                     }
-                    break;
+<span class="nc" id="L1750">                    break;</span>
                 case &quot;Journal&quot;:
 <span class="nc bnc" id="L1752" title="All 6 branches missed.">                    if (poAppController.getEditMode() == EditMode.READY || poAppController.getEditMode() == EditMode.UPDATE || poAppController.getEditMode() == EditMode.ADDNEW) {</span>
-                        try {
+<span class="nc" id="L1753">                        try {</span>
 <span class="nc" id="L1754">                            JFXUtil.clearTextFields(apJournalDetails, apJournalMaster);</span>
                             //if all ready posted/confirmed/cancell block population of journal
 
@@ -1774,14 +1774,14 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc bnc" id="L1774" title="All 4 branches missed.">                            if (laTransactionDetail != null &amp;&amp; !laTransactionDetail.isEmpty()) {</span>
 <span class="nc" id="L1775">                                pbIsCheckedJournalTab = true;</span>
 <span class="nc" id="L1776">                                populateJE();</span>
-                            } else {
+<span class="nc" id="L1777">                            } else {</span>
 <span class="nc" id="L1778">                                JFXUtil.clickTabByTitleText(tabPaneMain, &quot;Stock Issuance&quot;);</span>
 <span class="nc" id="L1779">                                ShowMessageFX.Warning(null, psFormName, lsValidDisbMessage);</span>
                             }
 <span class="nc" id="L1781">                        } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L1782">                            JFXUtil.clickTabByTitleText(tabPaneMain, &quot;Stock Issuance&quot;);</span>
 <span class="nc" id="L1783">                            ShowMessageFX.Warning(null, psFormName, &quot;No Journal Transaction Detected!&quot;);</span>
-<span class="nc" id="L1784">                        }</span>
+                        }
                     }
                     break;
             }
@@ -1797,7 +1797,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
                 try {
 <span class="nc bnc" id="L1798" title="All 2 branches missed.">                    if (poAppController.getDetail(pnTransactionDetail).InventoryTransfer().Journal().Detail(pnDetailJE).getEditMode() == EditMode.ADDNEW) {</span>
 <span class="nc" id="L1799">                        poAppController.getDetail(pnTransactionDetail).InventoryTransfer().Journal().Detail().remove(pnDetailJE);</span>
-                    } else {
+<span class="nc" id="L1800">                    } else {</span>
 <span class="nc" id="L1801">                        poAppController.getDetail(pnTransactionDetail).InventoryTransfer().Journal().Detail(pnDetailJE).isReverse(cbJEReverse.isSelected());</span>
                     }
 <span class="nc" id="L1803">                    loadRecordMasterJE();</span>
@@ -1806,7 +1806,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1806">                    Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L1807">                    ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 <span class="nc" id="L1808">                    poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L1809">                }</span>
+                }
             }
         }
 <span class="nc" id="L1812">    }</span>
@@ -1823,13 +1823,13 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1823">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L1824">            ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 <span class="nc" id="L1825">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L1826">        }</span>
+        }
 <span class="nc" id="L1827">    }</span>
 
     private void loadRecordMasterJE() {
         try {
-<span class="nc bnc" id="L1831" title="All 2 branches missed.">            JFXUtil.setStatusValue(lblJournalTransactionStatus, JournalStatus.class,</span>
-<span class="nc" id="L1832">                    pnEditMode == EditMode.UNKNOWN ? &quot;-1&quot; : poAppController.getDetail(pnTransactionDetail).InventoryTransfer().Journal().Master().getTransactionStatus());</span>
+<span class="nc" id="L1831">            JFXUtil.setStatusValue(lblJournalTransactionStatus, JournalStatus.class,</span>
+<span class="nc bnc" id="L1832" title="All 2 branches missed.">                    pnEditMode == EditMode.UNKNOWN ? &quot;-1&quot; : poAppController.getDetail(pnTransactionDetail).InventoryTransfer().Journal().Master().getTransactionStatus());</span>
 <span class="nc" id="L1833">            tfJournalTransactionNo.setText(poAppController.getDetail(pnTransactionDetail).InventoryTransfer().Journal().Master().getTransactionNo());</span>
 <span class="nc" id="L1834">            dpJournalTransactionDate.setValue(ParseDate(poAppController.getDetail(pnTransactionDetail).InventoryTransfer().Journal().Master().getTransactionDate()));</span>
 
@@ -1849,7 +1849,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1849">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L1850">            ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 <span class="nc" id="L1851">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L1852">        }</span>
+        }
 <span class="nc" id="L1853">    }</span>
 
     public void loadRecordDetailJE() {
@@ -1871,13 +1871,13 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1871">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L1872">            ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 <span class="nc" id="L1873">            poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L1874">        }</span>
+        }
 <span class="nc" id="L1875">    }</span>
 
     private void initLoadTable() {
 <span class="nc" id="L1878">        loadTableDetailJE = new JFXUtil.ReloadableTableTask(</span>
-                tblVwJournalDetails,
-                journal_data,
+<span class="nc" id="L1879">                tblVwJournalDetails,</span>
+<span class="nc" id="L1880">                journal_data,</span>
 <span class="nc" id="L1881">                () -&gt; Platform.runLater(() -&gt; {</span>
 <span class="nc" id="L1882">                    journal_data.clear();</span>
                     try {
@@ -1911,7 +1911,7 @@ public class InventoryStockIssuanceConfirmationController implements Initializab
 <span class="nc" id="L1911">                        Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L1912">                        ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
 <span class="nc" id="L1913">                        poLogWrapper.severe(psFormName + &quot; :&quot; + ex.getMessage());</span>
-<span class="nc" id="L1914">                    }</span>
+                    }
 <span class="nc" id="L1915">                }));</span>
 <span class="nc" id="L1916">    }</span>
 }

@@ -112,7 +112,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L112">            newDetail.newRecord();</span>
 <span class="nc" id="L113">            newDetail.setTransactionNo(getMaster().getTransactionNo());</span>
 <span class="nc" id="L114">            paDetail.add(newDetail);</span>
-<span class="nc" id="L115">        }</span>
+        }
 
         // Get the requested detail
 <span class="nc" id="L118">        Model_Delivery_Schedule_Detail loDetailSelected = (Model_Delivery_Schedule_Detail) paDetail.get(clusterRow);</span>
@@ -155,7 +155,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L155">                        lsCondition = lsCondition + &quot;, &quot; + SQLUtil.toSQL(Character.toString(this.psTranStat.charAt(lnCtr)));</span>
                     }
 <span class="nc" id="L157">                    lsCondition = &quot;cTranStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-                } else {
+<span class="nc" id="L158">                } else {</span>
 <span class="nc" id="L159">                    lsCondition = &quot;cTranStat = &quot; + SQLUtil.toSQL(this.psTranStat);</span>
                 }
 <span class="nc" id="L161">                lsSQL = MiscUtil.addCondition(lsSQL, lsCondition);</span>
@@ -164,13 +164,13 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc bnc" id="L164" title="All 2 branches missed.">            if (!psCategorCD.isEmpty()) {</span>
 <span class="nc" id="L165">                lsSQL = MiscUtil.addCondition(lsSQL, &quot;sCategrCd = &quot; + SQLUtil.toSQL(psCategorCD));</span>
             }
-<span class="nc bnc" id="L167" title="All 4 branches missed.">            poJSON = ShowDialogFX.Search(poGRider,</span>
-                    lsSQL,
-                    value,
-                    &quot;Transaction No»Date»Schedule Date&quot;,
-                    &quot;sTransNox»dTransact»dSchedule&quot;,
-                    &quot;sTransNox»dTransact»dSchedule&quot;,
-                    byExact ? (byCode ? 0 : 1) : 2);
+<span class="nc" id="L167">            poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L168">                    lsSQL,</span>
+<span class="nc" id="L169">                    value,</span>
+<span class="nc" id="L170">                    &quot;Transaction No»Date»Schedule Date&quot;,</span>
+<span class="nc" id="L171">                    &quot;sTransNox»dTransact»dSchedule&quot;,</span>
+<span class="nc" id="L172">                    &quot;sTransNox»dTransact»dSchedule&quot;,</span>
+<span class="nc bnc" id="L173" title="All 4 branches missed.">                    byExact ? (byCode ? 0 : 1) : 2);</span>
 
 <span class="nc bnc" id="L175" title="All 2 branches missed.">            if (poJSON != null) {</span>
 <span class="nc bnc" id="L176" title="All 2 branches missed.">                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
@@ -236,7 +236,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L236">                loDetail.updateRecord();</span>
 
 <span class="nc" id="L238">                paDetail.add(loDetail);</span>
-<span class="nc" id="L239">            }</span>
+            }
         }
 <span class="nc" id="L241">        poEvent = new JSONObject();</span>
 <span class="nc" id="L242">        poEvent.put(&quot;event&quot;, &quot;READY&quot;);</span>
@@ -332,7 +332,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc bnc" id="L332" title="All 2 branches missed.">        if (!pbWthParent) {</span>
 <span class="nc" id="L333">            poGRider.beginTrans((String) poEvent.get(&quot;event&quot;),</span>
 <span class="nc" id="L334">                    poMaster.getTable(),</span>
-                    SOURCE_CODE,
+<span class="nc" id="L335">                    SOURCE_CODE,</span>
 <span class="nc" id="L336">                    String.valueOf(poMaster.getValue(1)));</span>
         }
 
@@ -367,7 +367,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L367">                        return poJSON;</span>
                     }
                 }
-            } else {
+<span class="nc" id="L370">            } else {</span>
 <span class="nc" id="L371">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L372">                poJSON.put(&quot;message&quot;, &quot;Edit mode is not allowed to save transaction.&quot;);</span>
 <span class="nc" id="L373">                return poJSON;</span>
@@ -483,9 +483,9 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 
 <span class="nc" id="L484">        poJSON = statusChange(poMaster.getTable(),</span>
 <span class="nc" id="L485">                (String) poMaster.getValue(&quot;sTransNox&quot;),</span>
-                &quot;ConfirmTransaction&quot;,
-                DeliveryScheduleStatus.CONFIRMED,
-                false, true);
+<span class="nc" id="L486">                &quot;ConfirmTransaction&quot;,</span>
+<span class="nc" id="L487">                DeliveryScheduleStatus.CONFIRMED,</span>
+<span class="nc" id="L488">                false, true);</span>
 <span class="nc bnc" id="L489" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L490">            poGRider.rollbackTrans();</span>
 <span class="nc" id="L491">            return poJSON;</span>
@@ -536,9 +536,9 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 
 <span class="nc" id="L537">        poJSON = statusChange(poMaster.getTable(),</span>
 <span class="nc" id="L538">                (String) poMaster.getValue(&quot;sTransNox&quot;),</span>
-                &quot;CancelTransaction&quot;,
-                DeliveryScheduleStatus.CANCELLED,
-                false, true);
+<span class="nc" id="L539">                &quot;CancelTransaction&quot;,</span>
+<span class="nc" id="L540">                DeliveryScheduleStatus.CANCELLED,</span>
+<span class="nc" id="L541">                false, true);</span>
 <span class="nc bnc" id="L542" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L543">            poGRider.rollbackTrans();</span>
 <span class="nc" id="L544">            return poJSON;</span>
@@ -589,9 +589,9 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 
 <span class="nc" id="L590">        poJSON = statusChange(poMaster.getTable(),</span>
 <span class="nc" id="L591">                (String) poMaster.getValue(&quot;sTransNox&quot;),</span>
-                &quot;VoidTransaction&quot;,
-                DeliveryScheduleStatus.VOID,
-                false, true);
+<span class="nc" id="L592">                &quot;VoidTransaction&quot;,</span>
+<span class="nc" id="L593">                DeliveryScheduleStatus.VOID,</span>
+<span class="nc" id="L594">                false, true);</span>
 <span class="nc bnc" id="L595" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L596">            poGRider.rollbackTrans();</span>
 <span class="nc" id="L597">            return poJSON;</span>
@@ -641,7 +641,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L641">                poJSON = new JSONObject();</span>
 <span class="nc" id="L642">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L643">            getDetail(row).setClusterID(loSubClass.getModel().getClusterID());</span>
-        } else {
+<span class="nc" id="L644">        } else {</span>
 <span class="nc" id="L645">            getDetail(row).setClusterID(&quot;&quot;);</span>
         }
 <span class="nc" id="L647">        return poJSON;</span>
@@ -661,7 +661,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L661">                    lsCondition = lsCondition + &quot;, &quot; + SQLUtil.toSQL(Character.toString(this.psTranStat.charAt(lnCtr)));</span>
                 }
 <span class="nc" id="L663">                lsCondition = &quot;cTranStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-            } else {
+<span class="nc" id="L664">            } else {</span>
 <span class="nc" id="L665">                lsCondition = &quot;cTranStat = &quot; + SQLUtil.toSQL(this.psTranStat);</span>
             }
 <span class="nc" id="L667">            lsSQL = MiscUtil.addCondition(lsSQL, lsCondition);</span>
@@ -675,8 +675,8 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
         }
 <span class="nc" id="L676">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
 
-<span class="nc bnc" id="L678" title="All 2 branches missed.">        if (MiscUtil.RecordCount(loRS)</span>
-                &lt;= 0) {
+<span class="nc" id="L678">        if (MiscUtil.RecordCount(loRS)</span>
+<span class="nc bnc" id="L679" title="All 2 branches missed.">                &lt;= 0) {</span>
 <span class="nc" id="L680">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L681">            poJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>
 <span class="nc" id="L682">            return poJSON;</span>
@@ -689,14 +689,14 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 
 <span class="nc bnc" id="L690" title="All 2 branches missed.">            if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L691">                paMaster.add((Model) loDeliverySchedule);</span>
-            } else {
+<span class="nc" id="L692">            } else {</span>
 <span class="nc" id="L693">                return poJSON;</span>
             }
-<span class="nc" id="L695">        }</span>
+        }
 
 <span class="nc" id="L697">        poJSON = new JSONObject();</span>
 <span class="nc" id="L698">        poJSON.put(</span>
-                &quot;result&quot;, &quot;success&quot;);
+<span class="nc" id="L699">                &quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L700">        return poJSON;</span>
     }
 
@@ -726,9 +726,9 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 
 <span class="nc" id="L727">        poJSON = statusChange(poMaster.getTable(),</span>
 <span class="nc" id="L728">                (String) poMaster.getValue(&quot;sTransNox&quot;),</span>
-                &quot;PostTransaction&quot;,
-                DeliveryScheduleStatus.POSTED,
-                false, true);
+<span class="nc" id="L729">                &quot;PostTransaction&quot;,</span>
+<span class="nc" id="L730">                DeliveryScheduleStatus.POSTED,</span>
+<span class="nc" id="L731">                false, true);</span>
 <span class="nc bnc" id="L732" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L733">            poGRider.rollbackTrans();</span>
 <span class="nc" id="L734">            return poJSON;</span>
@@ -823,7 +823,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc bnc" id="L823" title="All 4 branches missed.">                    if (loRS.getString(&quot;sModified&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sModified&quot;))) {</span>
 <span class="nc bnc" id="L824" title="All 2 branches missed.">                        if (loRS.getString(&quot;sModified&quot;).length() &gt; 10) {</span>
 <span class="nc" id="L825">                            lsEntry = getSysUser(poGRider.Decrypt(loRS.getString(&quot;sModified&quot;)));</span>
-                        } else {
+<span class="nc" id="L826">                        } else {</span>
 <span class="nc" id="L827">                            lsEntry = getSysUser(loRS.getString(&quot;sModified&quot;));</span>
 
                         }
@@ -840,7 +840,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L840">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L841">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L842">            return poJSON;</span>
-<span class="nc" id="L843">        }</span>
+        }
 
 <span class="nc" id="L845">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L846">        poJSON.put(&quot;sCompnyNm&quot;, lsEntry);</span>
@@ -864,7 +864,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L864">        } catch (SQLException e) {</span>
 <span class="nc" id="L865">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L866">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L867">        }</span>
+        }
 <span class="nc" id="L868">        return lsEntry;</span>
     }
 //    public JSONObject getCategory() throws SQLException, GuanzonException {

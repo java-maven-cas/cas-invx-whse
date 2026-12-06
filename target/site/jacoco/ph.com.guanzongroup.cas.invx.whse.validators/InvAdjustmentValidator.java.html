@@ -85,7 +85,7 @@ import org.json.simple.JSONObject;
             }
 <span class="nc" id="L86">        } catch (SQLException ex) {</span>
 <span class="nc" id="L87">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L88">        }</span>
+        }
         
 <span class="nc" id="L90">        return poJSON;</span>
     }
@@ -151,13 +151,13 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L151" title="All 2 branches missed.">                    &amp;&amp; loDetail.getDebitQuantity() &gt; 0){</span>
 <span class="nc" id="L152">                    poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L153">                    poJSON.put(&quot;message&quot;, &quot;Credit and Debit quantities cannot both be specified &quot;</span>
-                                            + &quot;at row : &quot; + lnRow
+<span class="nc" id="L154">                                            + &quot;at row : &quot; + lnRow</span>
                                             + &quot;./nPlease enter a value in only one of these fields.&quot;);
 <span class="nc" id="L156">                    return poJSON;</span>
                 }
             }
         
-<span class="nc" id="L160">        }</span>
+        }
         
 <span class="nc" id="L162">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L163">        return poJSON;</span>

@@ -44,16 +44,16 @@ import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import javafx.util.Pair;
 import javax.script.ScriptException;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import ph.com.guanzongroup.cas.invx.whse.InvAdjustment;
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
-import org.guanzon.appdriver.agent.screen.ScreenFooter;
-import org.guanzon.appdriver.agent.screen.ScreenAccess;
-import org.guanzon.appdriver.agent.screen.ScreenSignals;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenFooter;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenAccess;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenSignals;
 import ph.com.guanzongroup.cas.invx.whse.services.InvWarehouseControllers;
 import ph.com.guanzongroup.cas.invx.whse.status.InvAdjustmentStatus;
 import org.json.simple.JSONObject;
@@ -192,13 +192,13 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L192">                } catch (RuntimeException ex) {</span>
 <span class="nc" id="L193">                    Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L194">                    ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L195">                }</span>
+                }
 <span class="nc" id="L196">            });</span>
 <span class="nc" id="L197">            JFXUtil.initKeyClickObject(apMainAnchor, lastFocusedTextField, previousSearchedTextField);</span>
 <span class="nc" id="L198">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L199">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L200">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L201">        }</span>
+        }
 <span class="nc" id="L202">    }</span>
 
     @FXML
@@ -215,7 +215,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
                 case &quot;btnClose&quot;:
 <span class="nc bnc" id="L216" title="All 2 branches missed.">                    if (ShowMessageFX.OkayCancel(null, &quot;Close Tab&quot;, &quot;Are you sure you want to close this Tab?&quot;) == true) {</span>
 <span class="nc" id="L217">                        closeTab();</span>
-                    } else {
+<span class="nc" id="L218">                    } else {</span>
 <span class="nc" id="L219">                        return;</span>
                     }
                     break;
@@ -252,16 +252,16 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
             
 <span class="nc" id="L253">            poJSON = poController.loadTransactionList(tfSearch.getText(), tfCategory.getText(), JFXUtil.formatStringToDate(dpDateFrom.getEditor().getText()),</span>
 <span class="nc" id="L254">                    JFXUtil.formatStringToDate(dpTo.getEditor().getText()),</span>
-                    lsStatus);
+<span class="nc" id="L255">                    lsStatus);</span>
 <span class="nc" id="L256">            loadTableDetail.reload();</span>
 <span class="nc" id="L257">        } catch (SQLException | GuanzonException | ScriptException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L258">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L259">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L260">        }</span>
+        }
 <span class="nc" id="L261">    }</span>
 
 <span class="nc" id="L263">    EventHandler&lt;ActionEvent&gt; comboBoxActionListener = JFXUtil.CmbActionListener(</span>
-            (cmbId, selectedIndex, selectedValue) -&gt; {
+<span class="nc" id="L264">            (cmbId, selectedIndex, selectedValue) -&gt; {</span>
 <span class="nc" id="L265">                switch (cmbId) {</span>
                     case &quot;cmbStatus&quot;:
                         break;
@@ -271,7 +271,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 
 <span class="nc" id="L272">    boolean pbSuccess = true;</span>
 <span class="nc" id="L273">    EventHandler&lt;ActionEvent&gt; datepicker_Action = JFXUtil.DatePickerAction(</span>
-            (datePicker, sdfFormat, lsServerDate, ldCurrentDate, lsSelectedDate, ldSelectedDate) -&gt; {
+<span class="nc" id="L274">            (datePicker, sdfFormat, lsServerDate, ldCurrentDate, lsSelectedDate, ldSelectedDate) -&gt; {</span>
 <span class="nc" id="L275">                poJSON = new JSONObject();</span>
                 try {
 <span class="nc bnc" id="L277" title="All 3 branches missed.">                    switch (datePicker.getId()) {</span>
@@ -302,7 +302,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L302">                } catch (SQLException ex) {</span>
 <span class="nc" id="L303">                    Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L304">                    ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L305">                }</span>
+                }
 <span class="nc" id="L306">            });</span>
 
     private void initDatepicker() {
@@ -316,7 +316,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L316">            JFXUtil.setDateValue(dpTo, JFXUtil.formatStringToLocalDate(lsDateTo));</span>
 <span class="nc" id="L317">        } catch (SQLException ex) {</span>
 <span class="nc" id="L318">            Logger.getLogger(InventoryAdjustment_HistoryController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L319">        }</span>
+        }
 <span class="nc" id="L320">    }</span>
 
     private void initComboboxes() {
@@ -327,9 +327,9 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 
     public void initLoadTable() {
 <span class="nc" id="L329">        loadTableDetail = new JFXUtil.ReloadableTableTask(</span>
-                tblViewDetail,
-                details_data,
-                () -&gt; {
+<span class="nc" id="L330">                tblViewDetail,</span>
+<span class="nc" id="L331">                details_data,</span>
+<span class="nc" id="L332">                () -&gt; {</span>
 <span class="nc" id="L333">                    Platform.runLater(() -&gt; {</span>
                         try {
 <span class="nc" id="L335">                            details_data.clear();</span>
@@ -355,7 +355,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L355">                        } catch (GuanzonException | SQLException ex) {</span>
 <span class="nc" id="L356">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L357">                            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L358">                        }</span>
+                        }
 <span class="nc" id="L359">                    });</span>
 <span class="nc" id="L360">                });</span>
 <span class="nc" id="L361">    }</span>
@@ -401,7 +401,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc bnc" id="L401" title="All 2 branches missed.">        if (stageDialog != null) {</span>
 <span class="nc" id="L402">            stageDialog.closeDialog();</span>
 <span class="nc" id="L403">            stageDialog = new JFXUtil.StageManager();</span>
-        } else {
+<span class="nc" id="L404">        } else {</span>
 <span class="nc" id="L405">            stageDialog = new JFXUtil.StageManager();</span>
         }
         try {
@@ -413,7 +413,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L413">        } catch (IOException ex) {</span>
 <span class="nc" id="L414">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L415">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L416">        }</span>
+        }
 <span class="nc" id="L417">    }</span>
 <span class="nc" id="L418">    JFXUtil.TableKeyEvent tableKeyEvents = new JFXUtil.TableKeyEvent() {</span>
         @Override
@@ -443,14 +443,14 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L443">    }</span>
 
 <span class="nc" id="L445">    ChangeListener&lt;Boolean&gt; txtMaster_Focus = JFXUtil.FocusListener(TextField.class,</span>
-            (lsID, lsValue) -&gt; {
+<span class="nc" id="L446">            (lsID, lsValue) -&gt; {</span>
 <span class="nc bnc" id="L447" title="All 3 branches missed.">                switch (lsID) {</span>
                     case &quot;tfSearch&quot;:
-<span class="nc bnc" id="L449" title="All 2 branches missed.">                        if (lsValue.isEmpty()) {</span>
+<span class="nc" id="L449">                        if (lsValue.isEmpty()) {</span>
                         }
-                        break;
+<span class="nc" id="L451">                        break;</span>
                     case &quot;tfCategory&quot;:
-<span class="nc bnc" id="L453" title="All 2 branches missed.">                        if (lsValue.isEmpty()) {</span>
+<span class="nc" id="L453">                        if (lsValue.isEmpty()) {</span>
                         }
                         break;
                 }
@@ -495,7 +495,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L495">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L496">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L497">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L498">        }</span>
+        }
 <span class="nc" id="L499">    }</span>
 
     private void loadRecordDetail() {

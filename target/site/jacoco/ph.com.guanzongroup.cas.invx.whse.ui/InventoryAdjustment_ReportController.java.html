@@ -45,16 +45,16 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.util.Pair;
 import javax.script.ScriptException;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import ph.com.guanzongroup.cas.invx.whse.InvAdjustment;
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
-import org.guanzon.appdriver.agent.screen.ScreenFooter;
-import org.guanzon.appdriver.agent.screen.ScreenAccess;
-import org.guanzon.appdriver.agent.screen.ScreenSignals;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenFooter;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenAccess;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenSignals;
 import ph.com.guanzongroup.cas.invx.whse.services.InvWarehouseControllers;
 import ph.com.guanzongroup.cas.invx.whse.status.InvAdjustmentStatus;
 import org.json.simple.JSONObject;
@@ -195,14 +195,14 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L195">                } catch (RuntimeException ex) {</span>
 <span class="nc" id="L196">                    Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L197">                    ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L198">                }</span>
+                }
 <span class="nc" id="L199">            });</span>
 <span class="nc" id="L200">            JFXUtil.initKeyClickObject(AnchorMain, lastFocusedTextField, previousSearchedTextField);</span>
 <span class="nc" id="L201">            ScreenAccess.of(oApp, this).action(&quot;PRINT&quot;, btnPrint).apply();</span>
 <span class="nc" id="L202">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L203">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L204">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L205">        }</span>
+        }
 <span class="nc" id="L206">    }</span>
 
     private void retrieveLists() {
@@ -225,12 +225,12 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
             }
 <span class="nc" id="L226">            poJSON = poController.loadTransactionList(&quot;&quot;, tfCategory.getText(), JFXUtil.formatStringToDate(dpDateFrom.getEditor().getText()),</span>
 <span class="nc" id="L227">                    JFXUtil.formatStringToDate(dpTo.getEditor().getText()),</span>
-                    lsStatus);
+<span class="nc" id="L228">                    lsStatus);</span>
 <span class="nc" id="L229">            loadTableDetail.reload();</span>
 <span class="nc" id="L230">        } catch (SQLException | GuanzonException | ScriptException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L231">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L232">            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L233">        }</span>
+        }
 <span class="nc" id="L234">    }</span>
 
     @FXML
@@ -253,7 +253,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
                     case &quot;btnClose&quot;:
 <span class="nc bnc" id="L254" title="All 2 branches missed.">                        if (ShowMessageFX.OkayCancel(null, &quot;Close Tab&quot;, &quot;Are you sure you want to close this Tab?&quot;) == true) {</span>
 <span class="nc" id="L255">                            closeTab();</span>
-                        } else {
+<span class="nc" id="L256">                        } else {</span>
 <span class="nc" id="L257">                            return;</span>
                         }
                         break;
@@ -278,11 +278,11 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L278">            Logger.getLogger(InventoryAdjustment_ReportController.class.getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L279">        } catch (GuanzonException ex) {</span>
 <span class="nc" id="L280">            Logger.getLogger(InventoryAdjustment_ReportController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L281">        }</span>
+        }
 <span class="nc" id="L282">    }</span>
 
 <span class="nc" id="L284">    EventHandler&lt;ActionEvent&gt; comboBoxActionListener = JFXUtil.CmbActionListener(</span>
-            (cmbId, selectedIndex, selectedValue) -&gt; {
+<span class="nc" id="L285">            (cmbId, selectedIndex, selectedValue) -&gt; {</span>
 <span class="nc" id="L286">                switch (cmbId) {</span>
                     case &quot;cmbStatus&quot;:
                         break;
@@ -292,7 +292,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 
 <span class="nc" id="L293">    boolean pbSuccess = true;</span>
 <span class="nc" id="L294">    EventHandler&lt;ActionEvent&gt; datepicker_Action = JFXUtil.DatePickerAction(</span>
-            (datePicker, sdfFormat, lsServerDate, ldCurrentDate, lsSelectedDate, ldSelectedDate) -&gt; {
+<span class="nc" id="L295">            (datePicker, sdfFormat, lsServerDate, ldCurrentDate, lsSelectedDate, ldSelectedDate) -&gt; {</span>
 <span class="nc" id="L296">                poJSON = new JSONObject();</span>
                 try {
 <span class="nc bnc" id="L298" title="All 3 branches missed.">                    switch (datePicker.getId()) {</span>
@@ -323,7 +323,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L323">                } catch (SQLException ex) {</span>
 <span class="nc" id="L324">                    Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L325">                    ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L326">                }</span>
+                }
 <span class="nc" id="L327">            });</span>
 
     private void initDatepicker() {
@@ -338,7 +338,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L338">            JFXUtil.setDateValue(dpTo, JFXUtil.formatStringToLocalDate(lsDateTo));</span>
 <span class="nc" id="L339">        } catch (SQLException ex) {</span>
 <span class="nc" id="L340">            Logger.getLogger(InventoryAdjustment_HistoryController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L341">        }</span>
+        }
 <span class="nc" id="L342">    }</span>
 
     private void initComboboxes() {
@@ -349,9 +349,9 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 
     public void initLoadTable() {
 <span class="nc" id="L351">        loadTableDetail = new JFXUtil.ReloadableTableTask(</span>
-                tblViewDetail,
-                details_data,
-                () -&gt; {
+<span class="nc" id="L352">                tblViewDetail,</span>
+<span class="nc" id="L353">                details_data,</span>
+<span class="nc" id="L354">                () -&gt; {</span>
 <span class="nc" id="L355">                    Platform.runLater(() -&gt; {</span>
                         try {
 <span class="nc" id="L357">                            details_data.clear();</span>
@@ -375,20 +375,20 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L375">                                                    CustomCommonUtil.setIntegerValueToDecimalFormat(poController.TransactionList(lnCtr).getTotalDebitQty(), false),</span>
 <span class="nc" id="L376">                                                    CustomCommonUtil.setIntegerValueToDecimalFormat(poController.TransactionList(lnCtr).getTotalDebitCost(), false),</span>
 <span class="nc" id="L377">                                                    String.valueOf(lnCtr),</span>
-                                                    &quot;&quot;,
-                                                    &quot;&quot;,
-                                                    &quot;&quot;,
-                                                    &quot;&quot;,
-                                                    &quot;&quot;,
-                                                    &quot;&quot;,
-                                                    &quot;&quot;,
-                                                    &quot;&quot;,
+<span class="nc" id="L378">                                                    &quot;&quot;,</span>
+<span class="nc" id="L379">                                                    &quot;&quot;,</span>
+<span class="nc" id="L380">                                                    &quot;&quot;,</span>
+<span class="nc" id="L381">                                                    &quot;&quot;,</span>
+<span class="nc" id="L382">                                                    &quot;&quot;,</span>
+<span class="nc" id="L383">                                                    &quot;&quot;,</span>
+<span class="nc" id="L384">                                                    &quot;&quot;,</span>
+<span class="nc" id="L385">                                                    &quot;&quot;,</span>
 <span class="nc" id="L386">                                                    CustomCommonUtil.setIntegerValueToDecimalFormat(1, false),</span>
 <span class="nc" id="L387">                                                    poController.TransactionList(lnCtr).Master().getRemarks(),</span>
 <span class="nc" id="L388">                                                    poController.getStatus(poController.TransactionList(lnCtr).Master().getTransactionStatus()).toUpperCase()</span>
                                             ));
                                 }
-                            } else {
+<span class="nc" id="L391">                            } else {</span>
 <span class="nc bnc" id="L392" title="All 2 branches missed.">                                for (int lnCtr = 0; lnCtr &lt; poController.getTransactionListCount(); lnCtr++) {</span>
                                     //by lnctrDetail is the index of detail per master
 <span class="nc bnc" id="L394" title="All 2 branches missed.">                                    for (int lnCtrDetail = 0; lnCtrDetail &lt; poController.TransactionList(lnCtr).getDetailCount(); lnCtrDetail++) {</span>
@@ -398,7 +398,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L398">                                        Double ldblTotalCost = 0.00;</span>
 <span class="nc bnc" id="L399" title="All 2 branches missed.">                                        if (poController.TransactionList(lnCtr).Detail(lnCtrDetail).getCreditQuantity() &gt; 0) {</span>
 <span class="nc" id="L400">                                            ldblTotalCost = poController.TransactionList(lnCtr).Detail(lnCtrDetail).getCreditQuantity() * poController.TransactionList(lnCtr).Detail(lnCtrDetail).getInventoryCost();</span>
-                                        } else {
+<span class="nc" id="L401">                                        } else {</span>
 <span class="nc" id="L402">                                            ldblTotalCost = poController.TransactionList(lnCtr).Detail(lnCtrDetail).getDebitQuantity() * poController.TransactionList(lnCtr).Detail(lnCtrDetail).getInventoryCost();</span>
                                         }
                                         
@@ -441,7 +441,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
                                                 
                                             }
                                         
-                                        } else {
+<span class="nc" id="L444">                                        } else {</span>
 <span class="nc" id="L445">                                            lnRowCount += 1;</span>
 <span class="nc" id="L446">                                            details_data.add(</span>
 <span class="nc" id="L447">                                                    new ModelInventoryAdjustment_Detail(String.valueOf(lnRowCount),</span>
@@ -481,7 +481,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L481">                        } catch (GuanzonException | SQLException ex) {</span>
 <span class="nc" id="L482">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L483">                            ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));</span>
-<span class="nc" id="L484">                        }</span>
+                        }
 <span class="nc" id="L485">                    });</span>
 <span class="nc" id="L486">                });</span>
 <span class="nc" id="L487">    }</span>
@@ -533,10 +533,10 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L533">    }</span>
 
 <span class="nc" id="L535">    ChangeListener&lt;Boolean&gt; txtMaster_Focus = JFXUtil.FocusListener(TextField.class,</span>
-            (lsID, lsValue) -&gt; {
+<span class="nc" id="L536">            (lsID, lsValue) -&gt; {</span>
 <span class="nc bnc" id="L537" title="All 2 branches missed.">                switch (lsID) {</span>
                     case &quot;tfCategory&quot;:
-<span class="nc bnc" id="L539" title="All 2 branches missed.">                        if (lsValue.isEmpty()) {</span>
+<span class="nc" id="L539">                        if (lsValue.isEmpty()) {</span>
                         }
                         break;
                 }
@@ -585,7 +585,7 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 <span class="nc" id="L585">            Logger.getLogger(InventoryAdjustment_HistoryController.class.getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L586">        } catch (ScriptException ex) {</span>
 <span class="nc" id="L587">            Logger.getLogger(InventoryAdjustment_HistoryController.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L588">        }</span>
+        }
 <span class="nc" id="L589">    }</span>
 
     private void loadRecordDetail() {
@@ -609,9 +609,9 @@ import static ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil.getFirstDayOf
 
 <span class="nc" id="L610">            JFXUtil.setVisibility(false, tblRow);</span>
 <span class="nc bnc" id="L611" title="All 2 branches missed.">            JFXUtil.setVisibility(!isSummary, tblBrand, tblModel, tblColor, tblBarcode,</span>
-                    tblDescription, tblCreditQty, tblDebitQty, tblTotalCost, tblCost); // show for detailed
+<span class="nc" id="L612">                    tblDescription, tblCreditQty, tblDebitQty, tblTotalCost, tblCost); // show for detailed</span>
 <span class="nc" id="L613">            JFXUtil.setVisibility(isSummary, tblTotalCreditQty, tblTotalCreditCost,</span>
-                    tblTotalDebitQty, tblTotalDebitCost); // show for summary
+<span class="nc" id="L614">                    tblTotalDebitQty, tblTotalDebitCost); // show for summary</span>
 
 <span class="nc" id="L616">            retrieveLists();</span>
 <span class="nc" id="L617">        });</span>

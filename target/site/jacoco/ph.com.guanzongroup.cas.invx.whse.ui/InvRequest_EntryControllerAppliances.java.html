@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InvRequest_EntryControllerAppliances.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-invx-whse</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.invx.whse.ui</a> &gt; <span class="el_source">InvRequest_EntryControllerAppliances.java</span></div><h1>InvRequest_EntryControllerAppliances.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.invx.whse.ui;
 
-import org.guanzon.appdriver.agent.screen.ScreenSignals;
-import org.guanzon.appdriver.agent.screen.ScreenFooter;
-import org.guanzon.appdriver.agent.screen.ScreenAccess;
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenSignals;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenFooter;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenAccess;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
 import ph.com.guanzongroup.cas.invx.whse.ui.model.ModelInvOrderDetail;
 import ph.com.guanzongroup.cas.invx.whse.ui.model.ModelInvTableListInformation;
 import ph.com.guanzongroup.cas.invx.whse.ui.utility.CustomCommonUtil;
@@ -50,16 +50,16 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import net.sf.jasperreports.engine.JRException;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.base.CommonUtils;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.LogWrapper;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.base.CommonUtils;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
 import ph.com.guanzongroup.cas.invx.whse.StockRequest;
 import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Stock_Request_Detail;
 import ph.com.guanzongroup.cas.invx.whse.services.InvWarehouseControllers;
@@ -91,8 +91,8 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
         }
 <span class="nc" id="L92">    }</span>
 
-<span class="nc" id="L94">    @FXML</span>
-    private String psFormName = &quot;Inv Stock Request Entry&quot;;
+    @FXML
+<span class="nc" id="L95">    private String psFormName = &quot;Inv Stock Request Entry&quot;;</span>
     @FXML
     private AnchorPane AnchorMain, AnchorDetailMaster;
     private StockRequest invRequestController;
@@ -203,7 +203,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 
 <span class="nc" id="L204">                } catch (CloneNotSupportedException e) {</span>
 <span class="nc" id="L205">                    ShowMessageFX.Warning((String) e.getMessage(), &quot;Search Information&quot;, null);</span>
-<span class="nc" id="L206">                }</span>
+                }
 <span class="nc" id="L207">            }));</span>
 <span class="nc" id="L208">            tblViewOrderDetails.addEventFilter(KeyEvent.KEY_PRESSED, this::tableKeyEvents);</span>
 <span class="nc" id="L209">            Platform.runLater(() -&gt; btnNew.fire());</span>
@@ -225,7 +225,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L225">        } catch (ExceptionInInitializerError ex) {</span>
 <span class="nc" id="L226">            Logger.getLogger(InvRequest_EntryControllerAppliances.class.getName()).log(Level.SEVERE, null, ex);</span>
 
-<span class="nc" id="L228">        }</span>
+        }
         //user access: hide the buttons of the actions this user may not use (keys as in WarehouseScreens)
 <span class="nc" id="L230">        ScreenAccess.of(poApp, this)</span>
 <span class="nc" id="L231">                .action(&quot;NEW&quot;, btnNew)</span>
@@ -263,7 +263,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 
 <span class="nc" id="L264">        } catch (Exception ex) {</span>
 <span class="nc" id="L265">            Logger.getLogger(InvRequest_EntryControllerAppliances.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L266">        }</span>
+        }
 
 <span class="nc" id="L268">    }</span>
 
@@ -297,13 +297,13 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc bnc" id="L297" title="All 4 branches missed.">                    if (pnEditMode != EditMode.ADDNEW || pnEditMode != EditMode.UPDATE) {</span>
 <span class="nc" id="L298">                        pnTblInvDetailRow = moveToNextRow(currentTable, focusedCell);</span>
                     }
-                    break;
+<span class="nc" id="L300">                    break;</span>
                 case UP:
 <span class="nc" id="L302">                    pnTblInvDetailRow = pnTblInvDetailRow;</span>
 <span class="nc bnc" id="L303" title="All 4 branches missed.">                    if (pnEditMode != EditMode.ADDNEW || pnEditMode != EditMode.UPDATE) {</span>
 <span class="nc" id="L304">                        pnTblInvDetailRow = moveToPreviousRow(currentTable, focusedCell);</span>
                     }
-                    break;
+<span class="nc" id="L306">                    break;</span>
                 default:
 <span class="nc" id="L308">                    return;</span>
             }
@@ -372,10 +372,10 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
                     }
 <span class="nc bnc" id="L373" title="All 4 branches missed.">                    if (selectedLocalDate.isBefore(transactionDate) &amp;&amp; !lsReferNo.isEmpty()) {</span>
 <span class="nc" id="L374">                        boolean proceed = ShowMessageFX.YesNo(</span>
-                                &quot;You are changing the transaction date\n&quot;
+<span class="nc" id="L375">                                &quot;You are changing the transaction date\n&quot;</span>
                                 + &quot;If YES, seek approval to proceed with the changed date.\n&quot;
                                 + &quot;If NO, the transaction date will be remain.&quot;,
-                                psFormName, null
+<span class="nc" id="L378">                                psFormName, null</span>
                         );
 <span class="nc bnc" id="L380" title="All 2 branches missed.">                        if (proceed) {</span>
 <span class="nc bnc" id="L381" title="All 2 branches missed.">                            if (poApp.getUserLevel() &lt;= UserRight.ENCODER) {</span>
@@ -385,7 +385,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L385">                                    approved = false;</span>
                                 }
                             }
-                        } else {
+<span class="nc" id="L388">                        } else {</span>
 <span class="nc" id="L389">                            approved = false;</span>
                         }
                     }
@@ -402,10 +402,10 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 
 <span class="nc bnc" id="L403" title="All 4 branches missed.">                    if (selectedLocalDate.isBefore(dateNow) &amp;&amp; !lsReferNo.isEmpty()) {</span>
 <span class="nc" id="L404">                        boolean proceed = ShowMessageFX.YesNo(</span>
-                                &quot;You selected a backdate with a reference number.\n\n&quot;
+<span class="nc" id="L405">                                &quot;You selected a backdate with a reference number.\n\n&quot;</span>
                                 + &quot;If YES, seek approval to proceed with the backdate.\n&quot;
                                 + &quot;If NO, the transaction date will be reset to today.&quot;,
-                                &quot;Backdate Confirmation&quot;, null
+<span class="nc" id="L408">                                &quot;Backdate Confirmation&quot;, null</span>
                         );
 <span class="nc bnc" id="L410" title="All 2 branches missed.">                        if (proceed) {</span>
 <span class="nc bnc" id="L411" title="All 2 branches missed.">                            if (poApp.getUserLevel() &lt;= UserRight.ENCODER) {</span>
@@ -415,7 +415,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L415">                                    approved = false;</span>
                                 }
                             }
-                        } else {
+<span class="nc" id="L418">                        } else {</span>
 <span class="nc" id="L419">                            approved = false;</span>
                         }
                     }
@@ -423,7 +423,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc bnc" id="L423" title="All 2 branches missed.">                if (approved) {</span>
 <span class="nc" id="L424">                    invRequestController.Master().setTransactionDate(</span>
 <span class="nc" id="L425">                            SQLUtil.toDate(selectedLocalDate.toString(), SQLUtil.FORMAT_SHORT_DATE));</span>
-                } else {
+<span class="nc" id="L426">                } else {</span>
 <span class="nc bnc" id="L427" title="All 2 branches missed.">                    if (pnEditMode == EditMode.ADDNEW) {</span>
 <span class="nc" id="L428">                        dpTransactionDate.setValue(dateNow);</span>
 <span class="nc" id="L429">                        invRequestController.Master().setTransactionDate(</span>
@@ -534,7 +534,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L534">        } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L535">            ShowMessageFX.Error(getStage(), e.getMessage(), &quot;Error&quot;, psFormName);</span>
 //            System.exit(1);
-<span class="nc" id="L537">        }</span>
+        }
 <span class="nc" id="L538">    }</span>
 
     private void handleButtonAction(ActionEvent event) {
@@ -584,7 +584,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L584">                        loadTableInvDetail();</span>
 <span class="nc" id="L585">                        loadDetail();</span>
 
-                    } else {
+<span class="nc" id="L587">                    } else {</span>
 <span class="nc" id="L588">                        ShowMessageFX.Warning((String) loJSON.get(&quot;message&quot;), &quot;Browse&quot;, null);</span>
                     }
 <span class="nc" id="L590">                    break;</span>
@@ -723,7 +723,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L723">                        } catch (ParseException ex) {</span>
 <span class="nc" id="L724">                            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 
-<span class="nc" id="L726">                        }</span>
+                        }
                     }
 <span class="nc" id="L728">                    Platform.runLater(() -&gt; btnNew.fire());</span>
 <span class="nc" id="L729">                    pnEditMode = invRequestController.getEditMode();</span>
@@ -746,7 +746,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L746">                        tblViewOrderDetails.refresh();</span>
 <span class="nc" id="L747">                        tableListInformation.refresh();</span>
                     }
-                    break;
+<span class="nc" id="L749">                    break;</span>
                 case &quot;btnNew&quot;:
 <span class="nc" id="L751">                    clearAllTables();</span>
 <span class="nc" id="L752">                    clearDetailFields();</span>
@@ -765,7 +765,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L765">                            tfBrand.requestFocus();</span>
 <span class="nc" id="L766">                        });</span>
 
-                    } else {
+<span class="nc" id="L768">                    } else {</span>
 <span class="nc" id="L769">                        ShowMessageFX.Warning((String) loJSON.get(&quot;message&quot;), &quot;Warning&quot;, null);</span>
                     }
 <span class="nc" id="L771">                    break;</span>
@@ -774,7 +774,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc bnc" id="L774" title="All 2 branches missed.">                    if (ShowMessageFX.YesNo(&quot;Are you sure you want to close this form?&quot;, psFormName, null)) {</span>
 <span class="nc" id="L775">                        closeScreen(AnchorMain);</span>
                     }
-                    break;
+<span class="nc" id="L777">                    break;</span>
 
                 case &quot;btnTransHistory&quot;:
 <span class="nc bnc" id="L780" title="All 4 branches missed.">                    if (pnEditMode != EditMode.READY &amp;&amp; pnEditMode != EditMode.UPDATE) {</span>
@@ -790,7 +790,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L790">                    } catch (Exception ex) {</span>
 <span class="nc" id="L791">                        Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
 <span class="nc" id="L792">                        ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
-<span class="nc" id="L793">                    }</span>
+                    }
 <span class="nc" id="L794">                    break;</span>
                 case &quot;btnPrint&quot;:
 <span class="nc bnc" id="L796" title="All 4 branches missed.">                    if (invRequestController.Master().getTransactionNo() == null || invRequestController.Master().getTransactionNo().isEmpty()) {</span>
@@ -798,8 +798,8 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L798">                        break;</span>
                     }
 <span class="nc bnc" id="L800" title="All 2 branches missed.">                    if (ShowMessageFX.OkayCancel(null, psFormName, &quot;Do you want to print the transaction ?&quot;) == true) {</span>
-<span class="nc bnc" id="L801" title="All 2 branches missed.">                        if (!isJSONSuccess(invRequestController.printRecord(),</span>
-                                &quot;Initialize Print Transaction&quot;)) {
+<span class="nc" id="L801">                        if (!isJSONSuccess(invRequestController.printRecord(),</span>
+<span class="nc bnc" id="L802" title="All 2 branches missed.">                                &quot;Initialize Print Transaction&quot;)) {</span>
                             break;
                         }
                     }
@@ -812,7 +812,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L812">        } catch (ParseException | JRException | CloneNotSupportedException | ExceptionInInitializerError | SQLException | GuanzonException | NullPointerException e) {</span>
 <span class="nc" id="L813">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(e), e);</span>
 <span class="nc" id="L814">            ShowMessageFX.Error(MiscUtil.getException(e), psFormName, null);</span>
-<span class="nc" id="L815">        }</span>
+        }
 <span class="nc" id="L816">    }</span>
 
     private String getReferenceNo() {
@@ -821,7 +821,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L821">            int lnSeparatorIndex = lsReferNo.indexOf(';');</span>
 <span class="nc bnc" id="L822" title="All 2 branches missed.">            lsReferNo = lnSeparatorIndex &gt;= 0</span>
 <span class="nc" id="L823">                    ? lsReferNo.substring(lnSeparatorIndex + 1)</span>
-                    : &quot;&quot;;
+<span class="nc" id="L824">                    : &quot;&quot;;</span>
         }
 
 <span class="nc" id="L827">        return lsReferNo;</span>
@@ -874,9 +874,9 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L874">                                        invRequestController.INVMaster(lnCntr).getTransactionNo(),</span>
 <span class="nc" id="L875">                                        invRequestController.INVMaster(lnCntr).getReferenceNo(),</span>
 <span class="nc" id="L876">                                        SQLUtil.dateFormat(invRequestController.INVMaster(lnCntr).getTransactionDate(), SQLUtil.FORMAT_SHORT_DATE),</span>
-                                        &quot;&quot;));
+<span class="nc" id="L877">                                        &quot;&quot;));</span>
                             }
-                        } else {
+<span class="nc" id="L879">                        } else {</span>
 <span class="nc" id="L880">                            tableListInformation_data.clear();</span>
                         }
                     }
@@ -885,14 +885,14 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc bnc" id="L885" title="All 2 branches missed.">                        if (tableListInformation_data.isEmpty()) {</span>
 <span class="nc" id="L886">                            tableListInformation.setPlaceholder(new Label(&quot;NO RECORD TO LOAD&quot;));</span>
 <span class="nc" id="L887">                            tableListInformation.setItems(FXCollections.observableArrayList(tableListInformation_data));</span>
-                        } else {
+<span class="nc" id="L888">                        } else {</span>
 <span class="nc" id="L889">                            tableListInformation.setItems(FXCollections.observableArrayList(tableListInformation_data));</span>
                         }
 <span class="nc" id="L891">                    });</span>
 
 <span class="nc" id="L893">                } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L894">                    Logger.getLogger(InvRequest_EntryControllerAppliances.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L895">                }</span>
+                }
 <span class="nc" id="L896">                return null;</span>
             }
 
@@ -917,8 +917,8 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
     private void clearDetailFields() {
         /* Detail Fields*/
 <span class="nc" id="L919">        CustomCommonUtil.setText(&quot;&quot;, tfBrand, tfModel,</span>
-                tfColor, tfReservationQTY, tfQOH, tfInvType,
-                tfVariant, tfROQ, tfClassification, tfBarCode, tfDescription);
+<span class="nc" id="L920">                tfColor, tfReservationQTY, tfQOH, tfInvType,</span>
+<span class="nc" id="L921">                tfVariant, tfROQ, tfClassification, tfBarCode, tfDescription);</span>
 <span class="nc" id="L922">        CustomCommonUtil.setText(&quot;0&quot;, tfOrderQuantity);</span>
 <span class="nc" id="L923">    }</span>
 
@@ -1029,7 +1029,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
                     try {
 <span class="nc bnc" id="L1030" title="All 2 branches missed.">                    if (lsValue.isEmpty()) {</span>
 <span class="nc" id="L1031">                        invRequestController.Master().setReferenceNo(lsValue);</span>
-                    } else {
+<span class="nc" id="L1032">                    } else {</span>
 <span class="nc" id="L1033">                        poJSON = invRequestController.checkProjectCode(lsValue);</span>
 <span class="nc bnc" id="L1034" title="All 2 branches missed.">                        if (JFXUtil.isJSONSuccess(poJSON)) {</span>
 <span class="nc" id="L1035">                            invRequestController.Master().setReferenceNo(lsValue);</span>
@@ -1038,13 +1038,13 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L1038">                    tfSourceNo.setText(invRequestController.Master().getReferenceNo());</span>
 <span class="nc" id="L1039">                } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L1040">                    Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(ex), ex);</span>
-<span class="nc" id="L1041">                }</span>
+                }
 <span class="nc" id="L1042">                    break;</span>
                 case &quot;tfReferenceNo&quot;:
 <span class="nc" id="L1044">                    invRequestController.Master().setReferenceNo(lsValue);</span>
 <span class="nc" id="L1045">                    break;</span>
                 case &quot;tfOrderQuantity&quot;:
-<span class="nc" id="L1047">                    break;</span>
+                    break;
                 case &quot;tfSearchReferenceNo&quot;:
 <span class="nc" id="L1049">                    psReferID = tfSearchReferenceNo.getText();</span>
                     //loadTableList();
@@ -1053,9 +1053,9 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc bnc" id="L1053" title="All 2 branches missed.">                    if (tfBrand.getText().trim().isEmpty()) {</span>
 <span class="nc" id="L1054">                        brandID = null;</span>
                     }
-<span class="nc" id="L1056">                    break;</span>
+                    break;
             }
-        } else {
+<span class="nc" id="L1058">        } else {</span>
 <span class="nc" id="L1059">            loTextField.selectAll();</span>
         }
 <span class="nc" id="L1061">    };</span>
@@ -1093,7 +1093,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc bnc" id="L1093" title="All 2 branches missed.">                if (oldValue.isEmpty()) {</span>
                     // very first character typed into an empty field -&gt; default &quot;0&quot; prefix
 <span class="nc" id="L1095">                    textField.setText(&quot;0;&quot; + newValue);</span>
-                } else {
+<span class="nc" id="L1096">                } else {</span>
                     // existing (e.g. programmatically-set) value with no separator yet -&gt;
                     // keep it as the prefix, start the suffix at the newly typed char
 <span class="nc" id="L1099">                    textField.setText(oldValue + &quot;;&quot; + newValue.substring(oldValue.length()));</span>
@@ -1114,15 +1114,15 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc bnc" id="L1114" title="All 2 branches missed.">                || invRequestController.Master().getTransactionStatus().equals(StockRequestStatus.CONFIRMED)) {</span>
 <span class="nc bnc" id="L1115" title="All 2 branches missed.">            CustomCommonUtil.setDisable(!lbShow, AnchorDetailMaster);</span>
 <span class="nc bnc" id="L1116" title="All 2 branches missed.">            CustomCommonUtil.setDisable(!lbNew,</span>
-                    dpTransactionDate); //tfReferenceNo
+<span class="nc" id="L1117">                    dpTransactionDate); //tfReferenceNo</span>
 
 <span class="nc" id="L1119">            CustomCommonUtil.setDisable(true,</span>
-                    tfInvType, tfReservationQTY,
-                    tfQOH, tfROQ, tfClassification, tfVariant, tfColor, tfBrand, tfModel, tfDescription, tfBarCode);
+<span class="nc" id="L1120">                    tfInvType, tfReservationQTY,</span>
+<span class="nc" id="L1121">                    tfQOH, tfROQ, tfClassification, tfVariant, tfColor, tfBrand, tfModel, tfDescription, tfBarCode);</span>
 <span class="nc bnc" id="L1122" title="All 2 branches missed.">            CustomCommonUtil.setDisable(!lbShow, tfOrderQuantity, taRemarks, tfSourceNo);</span>
 <span class="nc bnc" id="L1123" title="All 2 branches missed.">            CustomCommonUtil.setDisable(!lbNew, tfBrand, tfDescription, tfBarCode, tfModel);</span>
 
-        } else {
+<span class="nc" id="L1125">        } else {</span>
 <span class="nc" id="L1126">            CustomCommonUtil.setDisable(true, AnchorDetailMaster);</span>
         }
 
@@ -1144,16 +1144,16 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc bnc" id="L1144" title="All 2 branches missed.">            switch (lsTextAreaID) {</span>
                 case &quot;taRemarks&quot;:
 <span class="nc" id="L1146">                    invRequestController.Master().setRemarks(lsValue);</span>
-<span class="nc" id="L1147">                    break;</span>
+                    break;
             }
-        } else {
+<span class="nc" id="L1149">        } else {</span>
 <span class="nc" id="L1150">            loTextArea.selectAll();</span>
         }
 <span class="nc" id="L1152">    };</span>
 
     private void initTextFieldKeyPressed() {
 <span class="nc" id="L1155">        List&lt;TextField&gt; loTxtField = Arrays.asList(</span>
-                tfOrderQuantity, tfSearchTransNo, tfBrand, tfBarCode, tfDescription, tfModel, tfSearchReferenceNo, tfSourceNo
+<span class="nc" id="L1156">                tfOrderQuantity, tfSearchTransNo, tfBrand, tfBarCode, tfDescription, tfModel, tfSearchReferenceNo, tfSourceNo</span>
         );
 
 <span class="nc" id="L1159">        loTxtField.forEach(tf -&gt; tf.setOnKeyPressed(event -&gt; txtField_KeyPressed(event)));</span>
@@ -1161,7 +1161,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 
     private void initButtonsClickActions() {
 <span class="nc" id="L1163">        List&lt;Button&gt; buttons = Arrays.asList(btnSave, btnCancel,</span>
-                btnClose, btnBrowse, btnUpdate, btnRetrieve, btnNew, btnVoid, btnTransHistory, btnPrint);
+<span class="nc" id="L1164">                btnClose, btnBrowse, btnUpdate, btnRetrieve, btnNew, btnVoid, btnTransHistory, btnPrint);</span>
 
 <span class="nc" id="L1166">        buttons.forEach(button -&gt; button.setOnAction(this::handleButtonAction));</span>
 <span class="nc" id="L1167">    }</span>
@@ -1178,7 +1178,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L1178">            String lsValue = sourceField.getText();</span>
 <span class="nc bnc" id="L1179" title="All 2 branches missed.">            if (lsValue == null) {</span>
 <span class="nc" id="L1180">                lsValue = &quot;&quot;;</span>
-            } else {
+<span class="nc" id="L1181">            } else {</span>
 <span class="nc" id="L1182">                lsValue.trim();</span>
             }
 
@@ -1191,7 +1191,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L1191">                            poJSON = invRequestController.SearchSource(lsValue, true);</span>
 <span class="nc bnc" id="L1192" title="All 2 branches missed.">                            if (!&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L1193">                                tfSourceNo.setText(invRequestController.Master().getReferenceNo());</span>
-                            } else {
+<span class="nc" id="L1194">                            } else {</span>
 <span class="nc" id="L1195">                                ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
 <span class="nc" id="L1196">                                tfSourceNo.setText(invRequestController.Master().getReferenceNo());</span>
                             }
@@ -1217,7 +1217,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L1217">                                loadTableList();</span>
 <span class="nc" id="L1218">                                loadTableInvDetail();</span>
 <span class="nc" id="L1219">                                initButtons(pnEditMode);</span>
-                            } else {
+<span class="nc" id="L1220">                            } else {</span>
 <span class="nc" id="L1221">                                ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), &quot;Search Information&quot;, null);</span>
                             }
 <span class="nc" id="L1223">                            break;</span>
@@ -1231,7 +1231,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L1231">                                loadTableList();</span>
 <span class="nc" id="L1232">                                loadTableInvDetail();</span>
 <span class="nc" id="L1233">                                initButtons(pnEditMode);</span>
-                            } else {
+<span class="nc" id="L1234">                            } else {</span>
 <span class="nc" id="L1235">                                ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), &quot;Search Information&quot;, null);</span>
                             }
 <span class="nc" id="L1237">                            break;</span>
@@ -1259,7 +1259,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 
 <span class="nc bnc" id="L1260" title="All 4 branches missed.">                            if (!tfBarCode.getText().isEmpty() || !tfDescription.getText().isEmpty()) {</span>
 <span class="nc" id="L1261">                                tfOrderQuantity.requestFocus();</span>
-                            } else {
+<span class="nc" id="L1262">                            } else {</span>
 <span class="nc" id="L1263">                                tfBarCode.requestFocus();</span>
                             }
 <span class="nc" id="L1265">                            loadTableInvDetail();</span>
@@ -1291,7 +1291,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L1291">                                    currentQty = invRequestController.Detail(pnTblInvDetailRow).getQuantity();</span>
 <span class="nc" id="L1292">                                } catch (Exception e) {</span>
 <span class="nc" id="L1293">                                    currentQty = 0;</span>
-<span class="nc" id="L1294">                                }</span>
+                                }
 <span class="nc" id="L1295">                                double newQty = currentQty + 1;</span>
 <span class="nc" id="L1296">                                tfOrderQuantity.setText(String.valueOf(newQty));</span>
 <span class="nc" id="L1297">                                invRequestController.Detail(pnTblInvDetailRow).setQuantity(newQty);</span>
@@ -1324,7 +1324,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc bnc" id="L1324" title="All 2 branches missed.">                                if (poJSON.get(&quot;tableRow&quot;) != null) {</span>
 <span class="nc" id="L1325">                                    pnTblInvDetailRow = (int) poJSON.get(&quot;tableRow&quot;);</span>
                                 }
-                                break;
+<span class="nc" id="L1327">                                break;</span>
                             }
 
 <span class="nc bnc" id="L1330" title="All 2 branches missed.">                            if (&quot;success&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
@@ -1333,7 +1333,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L1333">                                    currentQty = invRequestController.Detail(pnTblInvDetailRow).getQuantity();</span>
 <span class="nc" id="L1334">                                } catch (Exception e) {</span>
 <span class="nc" id="L1335">                                    currentQty = 0.0;</span>
-<span class="nc" id="L1336">                                }</span>
+                                }
 <span class="nc" id="L1337">                                double newQty = currentQty + 1;</span>
 <span class="nc" id="L1338">                                tfOrderQuantity.setText(String.valueOf(newQty));</span>
 <span class="nc" id="L1339">                                invRequestController.Detail(pnTblInvDetailRow).setQuantity(newQty);</span>
@@ -1366,7 +1366,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc bnc" id="L1366" title="All 2 branches missed.">                                if (poJSON.get(&quot;tableRow&quot;) != null) {</span>
 <span class="nc" id="L1367">                                    pnTblInvDetailRow = (int) poJSON.get(&quot;tableRow&quot;);</span>
                                 }
-                                break;
+<span class="nc" id="L1369">                                break;</span>
                             }
 
 <span class="nc bnc" id="L1372" title="All 2 branches missed.">                            if (&quot;success&quot;.equals(poJSON.get(&quot;result&quot;))) {</span>
@@ -1375,7 +1375,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L1375">                                    currentQty = invRequestController.Detail(pnTblInvDetailRow).getQuantity();</span>
 <span class="nc" id="L1376">                                } catch (Exception e) {</span>
 <span class="nc" id="L1377">                                    currentQty = 0.0;</span>
-<span class="nc" id="L1378">                                }</span>
+                                }
 <span class="nc" id="L1379">                                double newQty = currentQty + 1;</span>
 <span class="nc" id="L1380">                                tfOrderQuantity.setText(String.valueOf(newQty));</span>
 <span class="nc" id="L1381">                                invRequestController.Detail(pnTblInvDetailRow).setQuantity(newQty);</span>
@@ -1470,7 +1470,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L1470">        } catch (Exception e) {</span>
 <span class="nc" id="L1471">            ShowMessageFX.Error(getStage(), e.getMessage(), &quot;Error&quot;, psFormName);</span>
 //            System.exit(1);
-<span class="nc" id="L1473">        }</span>
+        }
 <span class="nc" id="L1474">    }</span>
 
     private void loadTableInvDetailAndSelectedRow() {
@@ -1599,7 +1599,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L1599">                        pnTblInvDetailRow = -1;</span>
 <span class="nc" id="L1600">                        clearDetailFields();</span>
 <span class="nc" id="L1601">                        pnEditMode = invRequestController.getEditMode();</span>
-                    } else {
+<span class="nc" id="L1602">                    } else {</span>
 <span class="nc" id="L1603">                        ShowMessageFX.Warning((String) poJSON.get(&quot;message&quot;), psFormName, null);</span>
 <span class="nc" id="L1604">                        pnEditMode = EditMode.UNKNOWN;</span>
                     }
@@ -1609,7 +1609,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L1609">                } catch (CloneNotSupportedException | SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L1610">                    Logger.getLogger(InvRequest_EntryControllerAppliances.class.getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L1611">                    ShowMessageFX.Warning(&quot;Error loading data: &quot; + ex.getMessage(), psFormName, null);</span>
-<span class="nc" id="L1612">                }</span>
+                }
             }
         }
 <span class="nc" id="L1615">    }</span>
@@ -1660,14 +1660,14 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
                 }
 <span class="nc bnc" id="L1661" title="All 4 branches missed.">                if (isSourceNotEmpty &amp;&amp; !tfBrand.getText().isEmpty()) {</span>
 <span class="nc" id="L1662">                    tfOrderQuantity.requestFocus();</span>
-                } else {
+<span class="nc" id="L1663">                } else {</span>
 <span class="nc bnc" id="L1664" title="All 4 branches missed.">                    if (!tfBarCode.getText().isEmpty() &amp;&amp; (pnEditMode == EditMode.ADDNEW)) {</span>
 <span class="nc" id="L1665">                        tfOrderQuantity.requestFocus();</span>
-                    } else {
+<span class="nc" id="L1666">                    } else {</span>
 <span class="nc" id="L1667">                        tfBrand.requestFocus();</span>
                     }
                 }
-<span class="nc" id="L1670">            }</span>
+            }
 
 <span class="nc bnc" id="L1672" title="All 2 branches missed.">        } else if (pnEditMode == EditMode.UPDATE) {</span>
 <span class="nc bnc" id="L1673" title="All 2 branches missed.">            if (pnTblInvDetailRow &gt;= 0) {</span>
@@ -1675,7 +1675,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 
 <span class="nc bnc" id="L1676" title="All 4 branches missed.">                if (isSourceNotEmpty &amp;&amp; !tfBrand.getText().isEmpty()) {</span>
 <span class="nc" id="L1677">                    tfOrderQuantity.requestFocus();</span>
-                } else {
+<span class="nc" id="L1678">                } else {</span>
 <span class="nc bnc" id="L1679" title="All 4 branches missed.">                    if (!tfBarCode.getText().isEmpty() &amp;&amp; (pnEditMode == EditMode.UPDATE)) {</span>
 <span class="nc" id="L1680">                        tfOrderQuantity.requestFocus();</span>
                     }

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InventoryCountReportController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-invx-whse</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.invx.whse.ui</a> &gt; <span class="el_source">InventoryCountReportController.java</span></div><h1>InventoryCountReportController.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.invx.whse.ui;
 
-import org.guanzon.appdriver.agent.screen.ScreenFooter;
-import org.guanzon.appdriver.agent.screen.ScreenAccess;
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenFooter;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenAccess;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
 import java.net.URL;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -40,18 +40,18 @@ import net.sf.jasperreports.engine.JasperPrintManager;
 import net.sf.jasperreports.engine.JRResultSetDataSource;
 import net.sf.jasperreports.swing.JRViewer;
 import net.sf.jasperreports.swing.JRViewerToolbar;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.LogWrapper;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
 import ph.com.guanzongroup.cas.invx.whse.status.InventoryCountPrint;
 import org.json.simple.JSONObject;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import java.io.File;
-import org.guanzon.appdriver.base.CommonUtils;
+import ph.com.guanzongroup.appdriver.base.CommonUtils;
 import ph.com.guanzongroup.cas.param.controller.Branch;
 import ph.com.guanzongroup.cas.param.controller.Category;
 import ph.com.guanzongroup.cas.param.controller.InventoryCountType;
@@ -149,13 +149,13 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L149">                } catch (Exception ex) {</span>
 <span class="nc" id="L150">                    Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L151">                    ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
-<span class="nc" id="L152">                }</span>
+                }
 <span class="nc" id="L153">            });</span>
 
 <span class="nc" id="L155">        } catch (Exception e) {</span>
 <span class="nc" id="L156">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, MiscUtil.getException(e), e);</span>
 <span class="nc" id="L157">            ShowMessageFX.Error(MiscUtil.getException(e), psFormName, null);</span>
-<span class="nc" id="L158">        }</span>
+        }
 <span class="nc" id="L159">    }</span>
 
     // ─── Lost Focus Events — clear ID when field is manually cleared ──────────
@@ -185,22 +185,22 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L185">                        psBranchID = &quot;&quot;;</span>
 <span class="nc" id="L186">                        tfSearchBranch.setText(&quot;&quot;);</span>
                     }
-                    break;
+<span class="nc" id="L188">                    break;</span>
                 case &quot;tfSearchCategory&quot;:
 <span class="nc bnc" id="L190" title="All 4 branches missed.">                    if (tfSearchCategory == null || tfSearchCategory.getText().isEmpty()) {</span>
 <span class="nc" id="L191">                        psCategorySearchID = &quot;&quot;;</span>
 <span class="nc" id="L192">                        tfSearchCategory.setText(&quot;&quot;);</span>
                     }
-                    break;
+<span class="nc" id="L194">                    break;</span>
                 case &quot;tfSearchInvCountType&quot;:
 <span class="nc bnc" id="L196" title="All 4 branches missed.">                    if (tfSearchInvCountType == null || tfSearchInvCountType.getText().isEmpty()) {</span>
 <span class="nc" id="L197">                        psInvCountTypeID = &quot;&quot;;</span>
 <span class="nc" id="L198">                        tfSearchInvCountType.setText(&quot;&quot;);</span>
                     }
-<span class="nc" id="L200">                    break;</span>
+                    break;
 
             }
-        } else {
+<span class="nc" id="L203">        } else {</span>
             // Gained focus
 <span class="nc" id="L205">            loTextField.selectAll();</span>
         }
@@ -232,7 +232,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L232">            } catch (GuanzonException | SQLException ex) {</span>
 <span class="nc" id="L233">                Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L234">                ShowMessageFX.Error(MiscUtil.getException(ex), psFormName, null);</span>
-<span class="nc" id="L235">            }</span>
+            }
         }
 <span class="nc" id="L237">    }</span>
 
@@ -251,7 +251,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L251">            tfSearchBranch.setText(loObject.getModel().getDescription());</span>
 <span class="nc" id="L252">            psBranchID = loObject.getModel().getBranchName();</span>
 <span class="nc" id="L253">            tfSearchBranch.requestFocus();</span>
-        } else {
+<span class="nc" id="L254">        } else {</span>
 <span class="nc" id="L255">            tfSearchBranch.setText(&quot;&quot;);</span>
 <span class="nc" id="L256">            psBranchID = &quot;&quot;;</span>
         }
@@ -271,7 +271,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L271">            tfSearchCategory.setText(loObject.getModel().getDescription());</span>
 <span class="nc" id="L272">            psCategorySearchID = loObject.getModel().getCategoryId();</span>
 <span class="nc" id="L273">            tfSearchCategory.requestFocus();</span>
-        } else {
+<span class="nc" id="L274">        } else {</span>
 <span class="nc" id="L275">            tfSearchCategory.setText(&quot;&quot;);</span>
 <span class="nc" id="L276">            psCategorySearchID = &quot;&quot;;</span>
         }
@@ -291,7 +291,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L291">            tfSearchInvCountType.setText(loObject.getModel().getDescription());</span>
 <span class="nc" id="L292">            psInvCountTypeID = loObject.getModel().getInventoryCountID();</span>
 <span class="nc" id="L293">            tfSearchInvCountType.requestFocus();</span>
-        } else {
+<span class="nc" id="L294">        } else {</span>
 <span class="nc" id="L295">            tfSearchInvCountType.setText(&quot;&quot;);</span>
 <span class="nc" id="L296">            psInvCountTypeID = &quot;&quot;;</span>
         }
@@ -321,8 +321,8 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L321">                break;</span>
 
             case &quot;btnClose&quot;:
-<span class="nc bnc" id="L324" title="All 2 branches missed.">                if (ShowMessageFX.OkayCancel(null, &quot;Close Tab&quot;,</span>
-                        &quot;Are you sure you want to close this Tab?&quot;)) {
+<span class="nc" id="L324">                if (ShowMessageFX.OkayCancel(null, &quot;Close Tab&quot;,</span>
+<span class="nc bnc" id="L325" title="All 2 branches missed.">                        &quot;Are you sure you want to close this Tab?&quot;)) {</span>
 <span class="nc" id="L326">                    closeScreen(AnchorMain);</span>
                 }
                 break;
@@ -351,12 +351,12 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
         try {
 <span class="nc bnc" id="L352" title="All 4 branches missed.">            if (dpDateFrom.getValue() == null || dpDateTo.getValue() == null) {</span>
 <span class="nc" id="L353">                ShowMessageFX.Warning(null, psFormName,</span>
-                        &quot;Please set the date range before retrieving.&quot;);
+<span class="nc" id="L354">                        &quot;Please set the date range before retrieving.&quot;);</span>
 <span class="nc" id="L355">                return;</span>
             }
 <span class="nc bnc" id="L357" title="All 2 branches missed.">            if (dpDateFrom.getValue().isAfter(dpDateTo.getValue())) {</span>
 <span class="nc" id="L358">                ShowMessageFX.Warning(null, psFormName,</span>
-                        &quot;Date From must not be later than Date To.&quot;);
+<span class="nc" id="L359">                        &quot;Date From must not be later than Date To.&quot;);</span>
 <span class="nc" id="L360">                return;</span>
             }
 
@@ -372,7 +372,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 
 <span class="nc" id="L373">            String lsSQL = InventoryCountPrint.PrintReportQuery();</span>
 <span class="nc" id="L374">            lsSQL = MiscUtil.addCondition(lsSQL,</span>
-                    &quot;InventoryCountMaster.dTransact BETWEEN &quot;
+<span class="nc" id="L375">                    &quot;InventoryCountMaster.dTransact BETWEEN &quot;</span>
 <span class="nc" id="L376">                    + SQLUtil.toSQL(ldDateFrom)</span>
                     + &quot; AND &quot;
 <span class="nc" id="L378">                    + SQLUtil.toSQL(ldDateTo));</span>
@@ -476,7 +476,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L476">            Logger.getLogger(getClass().getName()).log(Level.SEVERE,</span>
 <span class="nc" id="L477">                    MiscUtil.getException(e), e);</span>
 <span class="nc" id="L478">            ShowMessageFX.Error(MiscUtil.getException(e), psFormName, null);</span>
-<span class="nc" id="L479">        }</span>
+        }
 <span class="nc" id="L480">    }</span>
     // ─── Embed JRViewer ───────────────────────────────────────────────────────
 
@@ -520,7 +520,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L520">                Logger.getLogger(getClass().getName()).log(Level.SEVERE,</span>
 <span class="nc" id="L521">                        MiscUtil.getException(e), e);</span>
 <span class="nc" id="L522">                ShowMessageFX.Error(MiscUtil.getException(e), psFormName, null);</span>
-<span class="nc" id="L523">            }</span>
+            }
 <span class="nc" id="L524">        });</span>
 <span class="nc" id="L525">    }</span>
 
@@ -528,7 +528,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
     private void printReport() {
 <span class="nc bnc" id="L529" title="All 2 branches missed.">        if (poJasperPrint == null) {</span>
 <span class="nc" id="L530">            ShowMessageFX.Warning(null, psFormName,</span>
-                    &quot;No report loaded. Please retrieve first.&quot;);
+<span class="nc" id="L531">                    &quot;No report loaded. Please retrieve first.&quot;);</span>
 <span class="nc" id="L532">            return;</span>
         }
         try {
@@ -539,24 +539,24 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L539">        } catch (JRException ex) {</span>
 <span class="nc" id="L540">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L541">            ShowMessageFX.Error(ex.getMessage(), psFormName, null);</span>
-<span class="nc" id="L542">        }</span>
+        }
 <span class="nc" id="L543">    }</span>
 
     // ─── Export Excel ─────────────────────────────────────────────────────────
     private void exportExcel() {
 <span class="nc bnc" id="L547" title="All 2 branches missed.">        if (poJasperPrint == null) {</span>
 <span class="nc" id="L548">            ShowMessageFX.Warning(null, psFormName,</span>
-                    &quot;No report loaded. Please retrieve first.&quot;);
+<span class="nc" id="L549">                    &quot;No report loaded. Please retrieve first.&quot;);</span>
 <span class="nc" id="L550">            return;</span>
         }
 <span class="nc bnc" id="L552" title="All 2 branches missed.">        if (poRSRecord == null) {</span>
 <span class="nc" id="L553">            ShowMessageFX.Warning(null, psFormName,</span>
-                    &quot;No data available for export. Please retrieve first.&quot;);
+<span class="nc" id="L554">                    &quot;No data available for export. Please retrieve first.&quot;);</span>
 <span class="nc" id="L555">            return;</span>
         }
 
 <span class="nc" id="L558">        try (org.apache.poi.xssf.usermodel.XSSFWorkbook workbook</span>
-                = new org.apache.poi.xssf.usermodel.XSSFWorkbook()) {
+<span class="nc" id="L559">                = new org.apache.poi.xssf.usermodel.XSSFWorkbook()) {</span>
 
 <span class="nc" id="L561">            org.apache.poi.ss.usermodel.Sheet sheet</span>
 <span class="nc" id="L562">                    = workbook.createSheet(&quot;Inventory Count Report&quot;);</span>
@@ -570,11 +570,11 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L570">            headerStyle.setFillForegroundColor(</span>
 <span class="nc" id="L571">                    org.apache.poi.ss.usermodel.IndexedColors.OLIVE_GREEN.getIndex());</span>
 <span class="nc" id="L572">            headerStyle.setFillPattern(</span>
-                    org.apache.poi.ss.usermodel.FillPatternType.SOLID_FOREGROUND);
+<span class="nc" id="L573">                    org.apache.poi.ss.usermodel.FillPatternType.SOLID_FOREGROUND);</span>
 <span class="nc" id="L574">            headerStyle.setAlignment(</span>
-                    org.apache.poi.ss.usermodel.HorizontalAlignment.CENTER);
+<span class="nc" id="L575">                    org.apache.poi.ss.usermodel.HorizontalAlignment.CENTER);</span>
 <span class="nc" id="L576">            headerStyle.setVerticalAlignment(</span>
-                    org.apache.poi.ss.usermodel.VerticalAlignment.CENTER);
+<span class="nc" id="L577">                    org.apache.poi.ss.usermodel.VerticalAlignment.CENTER);</span>
 <span class="nc" id="L578">            headerStyle.setBorderBottom(org.apache.poi.ss.usermodel.BorderStyle.THIN);</span>
 <span class="nc" id="L579">            org.apache.poi.ss.usermodel.Font headerFont = workbook.createFont();</span>
 <span class="nc" id="L580">            headerFont.setBold(true);</span>
@@ -612,7 +612,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L612">                        cell.setCellValue(value.toString());</span>
                     }
                 }
-<span class="nc" id="L615">            }</span>
+            }
 
             // ── Auto-size columns ────────────────────────────────────────
 <span class="nc bnc" id="L618" title="All 2 branches missed.">            for (int i = 0; i &lt; columnCount; i++) {</span>
@@ -624,7 +624,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L624">            FileChooser fileChooser = new FileChooser();</span>
 <span class="nc" id="L625">            fileChooser.setTitle(&quot;Save Report as Excel&quot;);</span>
 <span class="nc" id="L626">            fileChooser.getExtensionFilters().add(</span>
-                    new FileChooser.ExtensionFilter(&quot;Excel Files&quot;, &quot;*.xlsx&quot;));
+<span class="nc" id="L627">                    new FileChooser.ExtensionFilter(&quot;Excel Files&quot;, &quot;*.xlsx&quot;));</span>
 <span class="nc" id="L628">            fileChooser.setInitialFileName(&quot;InventoryCountReport.xlsx&quot;);</span>
 
 <span class="nc" id="L630">            File file = fileChooser.showSaveDialog(</span>
@@ -642,26 +642,26 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
             }
 
 <span class="nc" id="L644">            ShowMessageFX.Information(null, psFormName,</span>
-                    &quot;Excel exported successfully.&quot;);
+<span class="nc" id="L645">                    &quot;Excel exported successfully.&quot;);</span>
 
 <span class="nc" id="L647">        } catch (java.sql.SQLException | java.io.IOException e) {</span>
 <span class="nc" id="L648">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, e);</span>
 <span class="nc" id="L649">            ShowMessageFX.Error(e.getMessage(), psFormName, null);</span>
-<span class="nc" id="L650">        }</span>
+        }
 <span class="nc" id="L651">    }</span>
 
     // ─── Export PDF ───────────────────────────────────────────────────────────
     private void exportPDF() {
 <span class="nc bnc" id="L655" title="All 2 branches missed.">        if (poJasperPrint == null) {</span>
 <span class="nc" id="L656">            ShowMessageFX.Warning(null, psFormName,</span>
-                    &quot;No report loaded. Please retrieve first.&quot;);
+<span class="nc" id="L657">                    &quot;No report loaded. Please retrieve first.&quot;);</span>
 <span class="nc" id="L658">            return;</span>
         }
         try {
 <span class="nc" id="L661">            FileChooser fileChooser = new FileChooser();</span>
 <span class="nc" id="L662">            fileChooser.setTitle(&quot;Save Report as PDF&quot;);</span>
 <span class="nc" id="L663">            fileChooser.getExtensionFilters().add(</span>
-                    new FileChooser.ExtensionFilter(&quot;PDF Files&quot;, &quot;*.pdf&quot;));
+<span class="nc" id="L664">                    new FileChooser.ExtensionFilter(&quot;PDF Files&quot;, &quot;*.pdf&quot;));</span>
 <span class="nc" id="L665">            fileChooser.setInitialFileName(&quot;InventoryCountReport.pdf&quot;);</span>
 
 <span class="nc" id="L667">            File file = fileChooser.showSaveDialog(</span>
@@ -674,7 +674,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L674">        } catch (Exception ex) {</span>
 <span class="nc" id="L675">            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L676">            ShowMessageFX.Error(ex.getMessage(), psFormName, null);</span>
-<span class="nc" id="L677">        }</span>
+        }
 <span class="nc" id="L678">    }</span>
 
     // ─── Helpers ──────────────────────────────────────────────────────────────
@@ -694,9 +694,9 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc bnc" id="L694" title="All 2 branches missed.">                    if (child instanceof ProgressIndicator) {</span>
 <span class="nc" id="L695">                        return stack;</span>
                     }
-<span class="nc" id="L697">                }</span>
+                }
             }
-<span class="nc" id="L699">        }</span>
+        }
 
 <span class="nc" id="L701">        ProgressIndicator pi = new ProgressIndicator();</span>
 <span class="nc" id="L702">        pi.setMaxSize(50, 50);</span>
@@ -722,7 +722,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc bnc" id="L722" title="All 2 branches missed.">            if (message != null) {</span>
 <span class="nc bnc" id="L723" title="All 2 branches missed.">                if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L724">                    ShowMessageFX.Warning(null, fsModule, message);</span>
-                } else {
+<span class="nc" id="L725">                } else {</span>
 <span class="nc" id="L726">                    Platform.runLater(() -&gt; ShowMessageFX.Warning(null, fsModule, message));</span>
                 }
             }
@@ -732,7 +732,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc bnc" id="L732" title="All 2 branches missed.">        if (message != null) {</span>
 <span class="nc bnc" id="L733" title="All 2 branches missed.">            if (Platform.isFxApplicationThread()) {</span>
 <span class="nc" id="L734">                ShowMessageFX.Information(null, fsModule, message);</span>
-            } else {
+<span class="nc" id="L735">            } else {</span>
 <span class="nc" id="L736">                Platform.runLater(() -&gt; ShowMessageFX.Information(null, fsModule, message));</span>
             }
         }

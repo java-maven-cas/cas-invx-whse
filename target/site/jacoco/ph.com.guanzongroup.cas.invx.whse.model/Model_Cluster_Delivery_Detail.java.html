@@ -2,11 +2,11 @@
 
 import java.sql.SQLException;
 import java.util.Date;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.ReferenceCache;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.ReferenceCache;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import ph.com.guanzongroup.cas.invx.whse.InventoryStockIssuanceNeo;
 import ph.com.guanzongroup.cas.invx.whse.services.DeliveryIssuanceControllers;
 import ph.com.guanzongroup.cas.param.model.Model_Branch;
@@ -59,7 +59,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L59">        } catch (SQLException | GuanzonException e) {</span>
 <span class="nc" id="L60">            logwrapr.severe(e.getMessage());</span>
 <span class="nc" id="L61">            System.exit(1);</span>
-<span class="nc" id="L62">        }</span>
+        }
 <span class="nc" id="L63">    }</span>
     //Getter &amp; Setter 
     //sTransNox
@@ -200,8 +200,8 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L200" title="All 2 branches missed.">        String id = (String) (getValue(&quot;sReferNox&quot;) == null ? &quot;&quot; : getValue(&quot;sReferNox&quot;));</span>
         
 <span class="nc bnc" id="L202" title="All 4 branches missed.">        if (!&quot;&quot;.equals(id) &amp;&amp; id != null) {</span>
-<span class="nc" id="L203">            if (this.poIssuance</span>
-<span class="nc bnc" id="L204" title="All 2 branches missed.">                    .getMaster().getTransactionNo() != null) {</span>
+<span class="nc bnc" id="L203" title="All 2 branches missed.">            if (this.poIssuance</span>
+<span class="nc" id="L204">                    .getMaster().getTransactionNo() != null) {</span>
 <span class="nc bnc" id="L205" title="All 2 branches missed.">                if (this.poIssuance.getEditMode() == 0 &amp;&amp; this.poIssuance</span>
 <span class="nc bnc" id="L206" title="All 2 branches missed.">                        .getMaster().getTransactionNo().equals(id)) {</span>
 

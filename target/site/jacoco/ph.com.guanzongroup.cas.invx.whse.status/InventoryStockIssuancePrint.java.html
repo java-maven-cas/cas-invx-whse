@@ -4,8 +4,8 @@
  */
 package ph.com.guanzongroup.cas.invx.whse.status;
 
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
 
 /**
  *

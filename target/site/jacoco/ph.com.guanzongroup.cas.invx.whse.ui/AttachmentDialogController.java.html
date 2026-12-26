@@ -18,9 +18,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
-import org.guanzon.appdriver.base.CommonUtils;
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
-import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.CommonUtils;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
 import org.json.simple.JSONObject;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -37,7 +37,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import javafx.util.Pair;
-import org.guanzon.appdriver.constant.DocumentType;
+import ph.com.guanzongroup.appdriver.constant.DocumentType;
 import ph.com.guanzongroup.cas.invx.whse.ui.model.ModelDeliveryAcceptance_Attachment;
 import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 
@@ -146,7 +146,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
             }
 <span class="nc" id="L147">        } catch (Exception e) {</span>
 
-<span class="nc" id="L149">        }</span>
+        }
 <span class="nc" id="L150">    }</span>
 
     public void slideImage(int direction) {
@@ -193,7 +193,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 
 <span class="nc bnc" id="L194" title="All 2 branches missed.">                if (lsAttachmentType != null) {</span>
 <span class="nc" id="L195">                    tfAttachmentType.setText(documentType.get(Integer.valueOf(lsAttachmentType)));</span>
-                } else {
+<span class="nc" id="L196">                } else {</span>
 <span class="nc" id="L197">                    tfAttachmentType.setText(&quot;&quot;);</span>
                 }
 
@@ -252,7 +252,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 
 <span class="nc" id="L253">                    } catch (Exception e) {</span>
 <span class="nc" id="L254">                        imageView.setImage(null);</span>
-<span class="nc" id="L255">                    }</span>
+                    }
                 }
 <span class="nc" id="L257">            } else {</span>
 <span class="nc bnc" id="L258" title="All 2 branches missed.">                if (!lbloadImage) {</span>
@@ -262,7 +262,7 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
                 }
             }
 <span class="nc" id="L264">        } catch (Exception e) {</span>
-<span class="nc" id="L265">        }</span>
+        }
 
 <span class="nc" id="L267">    }</span>
 
@@ -314,8 +314,8 @@ import ph.com.guanzongroup.cas.invx.whse.ui.utility.JFXUtil;
 <span class="nc" id="L314">            String lsFileName = entryList.get(i).getValue().getKey();</span>
 <span class="nc" id="L315">            String lsAttachmentType = entryList.get(i).getValue().getValue();</span>
 <span class="nc" id="L316">            attachment_data.add(</span>
-                    new ModelDeliveryAcceptance_Attachment(lsRowNo, lsFileName,
-                            lsAttachmentType
+<span class="nc" id="L317">                    new ModelDeliveryAcceptance_Attachment(lsRowNo, lsFileName,</span>
+<span class="nc" id="L318">                            lsAttachmentType</span>
                     ));
         }
 <span class="nc" id="L321">        loadRecordAttachment(true);</span>

@@ -13,18 +13,18 @@ import java.util.logging.Logger;
 import javafx.application.Platform;
 import javax.script.ScriptException;
 import javax.sql.rowset.CachedRowSet;
-import org.guanzon.appdriver.agent.ActionAuthManager;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.Transaction;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.RecordStatus;
-import org.guanzon.appdriver.constant.UserRight;
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.agent.ActionAuthManager;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.Transaction;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 import ph.com.guanzongroup.cas.clt.model.Model_Client_Master;
 import ph.com.guanzongroup.cas.clt.services.ClientModels;
 import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Stock_Request_Master;
@@ -180,14 +180,14 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
                     }
                 }
             }
-        } else {
+<span class="nc" id="L183">        } else {</span>
 <span class="nc" id="L184">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 //            poJSON.put(&quot;message&quot;, &quot;Unable to Retrieve Detail&quot;);
 <span class="nc" id="L186">            return poJSON;</span>
         }
 
 <span class="nc" id="L189">        poJSON.put(</span>
-                &quot;result&quot;, &quot;success&quot;);
+<span class="nc" id="L190">                &quot;result&quot;, &quot;success&quot;);</span>
         // poJSON.put(&quot;message&quot;, &quot;Detail added successfully.&quot;);
 <span class="nc" id="L192">        return poJSON;</span>
     }
@@ -231,7 +231,7 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
         //Add to Detail Not Existing
 <span class="nc bnc" id="L232" title="All 2 branches missed.">        if (loDetailOther.getEditMode() == EditMode.ADDNEW) {</span>
 <span class="nc" id="L233">            loDetail = getDetail(paDetail.size());</span>
-        } else {
+<span class="nc" id="L234">        } else {</span>
 <span class="nc" id="L235">            loDetail = getDetail(paDetail.size() + 1);</span>
         }
 
@@ -321,7 +321,7 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc" id="L321">                    loDetail.InventoryTransfer().getDetail(loDetail.InventoryTransfer().getDetailCount()).setInventoryCost(((Number) loStockRequest.getDetail(lnCtr).Inventory().getCost()).doubleValue());</span>
                 }
             }
-        } else {
+<span class="nc" id="L324">        } else {</span>
 <span class="nc" id="L325">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L326">            poJSON.put(&quot;message&quot;, &quot;Unable to Retrieve Detail&quot;);</span>
 <span class="nc" id="L327">            return poJSON;</span>
@@ -425,7 +425,7 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc bnc" id="L425" title="All 2 branches missed.">        if (fbBegin) {</span>
 <span class="nc bnc" id="L426" title="All 2 branches missed.">            if (getDetail(deliveryNo).InventoryTransfer().getEditMode() == EditMode.ADDNEW) {</span>
 <span class="nc" id="L427">                poGRider.beginTrans(&quot;ADD NEW&quot;, &quot;Inv_Transfer_Master&quot;, SOURCE_CODE, getMaster().getTransactionNo());</span>
-            } else {
+<span class="nc" id="L428">            } else {</span>
 <span class="nc" id="L429">                poGRider.beginTrans(&quot;UPDATE STATUS&quot;, &quot;Inv_Transfer_Master&quot;, SOURCE_CODE, getMaster().getTransactionNo());</span>
             }
         }
@@ -436,7 +436,7 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc bnc" id="L436" title="All 2 branches missed.">            if (((String) poJSON.get(&quot;message&quot;)).contains(&quot;unmodified&quot;)) {</span>
 <span class="nc" id="L437">                poJSON = new JSONObject();</span>
 <span class="nc" id="L438">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
-            } else {
+<span class="nc" id="L439">            } else {</span>
 <span class="nc" id="L440">                poGRider.rollbackTrans();</span>
 <span class="nc" id="L441">                return poJSON;</span>
             }
@@ -469,7 +469,7 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc bnc" id="L469" title="All 2 branches missed.">        for (Model_Inventory_Transfer_Detail loDetail : getDetail(deliveryNo).InventoryTransfer().getDetailList()) {</span>
 <span class="nc" id="L470">            lnDetailTotal = lnDetailTotal + (loDetail.getInventoryCost() * loDetail.getQuantity());</span>
 
-<span class="nc" id="L472">        }</span>
+        }
 <span class="nc" id="L473">        double lnTotalAmount = lnDetailTotal;</span>
 <span class="nc" id="L474">        getDetail(deliveryNo).InventoryTransfer().getMaster().setTransactionTotal(lnTotalAmount);</span>
 <span class="nc" id="L475">    }</span>
@@ -582,7 +582,7 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc" id="L582">                Model_Inventory_Transfer_Detail subDetail = loOtherDetail.getDetail(lnCtrOther);</span>
 <span class="nc bnc" id="L583" title="All 2 branches missed.">                if (subDetail.getQuantity() &lt;= 0) {</span>
 <span class="nc" id="L584">                    loOtherDetail.paDetail.remove(lnCtrOther - 1);</span>
-                } else {
+<span class="nc" id="L585">                } else {</span>
 <span class="nc" id="L586">                    subDetail.setTransactionNo(loOtherDetail.getMaster().getTransactionNo());</span>
 <span class="nc" id="L587">                    lnItemofDelivery++;</span>
                 }
@@ -631,7 +631,7 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc" id="L631">                            ? poJSON.get(&quot;sUserIDxx&quot;).toString()</span>
 <span class="nc" id="L632">                            : poGRider.getUserID();</span>
                 }
-            } else {
+<span class="nc" id="L634">            } else {</span>
 <span class="nc" id="L635">                psApprovalUser = poGRider.getUserID();</span>
             }
         }
@@ -708,8 +708,8 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc" id="L708">                poJSON.put(&quot;message&quot;, ex.getMessage());</span>
 <span class="nc" id="L709">                return poJSON;</span>
 
-<span class="nc" id="L711">            }</span>
-<span class="nc" id="L712">        }</span>
+            }
+        }
 
 <span class="nc" id="L714">        poGRider.commitTrans();</span>
 <span class="nc" id="L715">        poJSON = new JSONObject();</span>
@@ -718,7 +718,7 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc" id="L718">        openTransaction(getMaster().getTransactionNo());</span>
 <span class="nc bnc" id="L719" title="All 2 branches missed.">        if (lbConfirm) {</span>
 <span class="nc" id="L720">            poJSON.put(&quot;message&quot;, &quot;Transaction confirmed successfully.&quot;);</span>
-        } else {
+<span class="nc" id="L721">        } else {</span>
 <span class="nc" id="L722">            poJSON.put(&quot;message&quot;, &quot;Transaction confirmation request submitted successfully.&quot;);</span>
         }
 <span class="nc" id="L724">        return poJSON;</span>
@@ -760,9 +760,9 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
         }
 <span class="nc" id="L761">        poJSON = statusChange(poMaster.getTable(),</span>
 <span class="nc" id="L762">                (String) poMaster.getValue(&quot;sTransNox&quot;),</span>
-                &quot;PostTransaction&quot;,
-                InventoryStockIssuanceStatus.POSTED,
-                false, true);
+<span class="nc" id="L763">                &quot;PostTransaction&quot;,</span>
+<span class="nc" id="L764">                InventoryStockIssuanceStatus.POSTED,</span>
+<span class="nc" id="L765">                false, true);</span>
 <span class="nc bnc" id="L766" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L767">            poGRider.rollbackTrans();</span>
 <span class="nc" id="L768">            return poJSON;</span>
@@ -816,9 +816,9 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 
 <span class="nc" id="L817">        poJSON = statusChange(poMaster.getTable(),</span>
 <span class="nc" id="L818">                (String) poMaster.getValue(&quot;sTransNox&quot;),</span>
-                &quot;CancelTransaction&quot;,
-                InventoryStockIssuanceStatus.CANCELLED,
-                false, true);
+<span class="nc" id="L819">                &quot;CancelTransaction&quot;,</span>
+<span class="nc" id="L820">                InventoryStockIssuanceStatus.CANCELLED,</span>
+<span class="nc" id="L821">                false, true);</span>
 <span class="nc bnc" id="L822" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L823">            poGRider.rollbackTrans();</span>
 <span class="nc" id="L824">            return poJSON;</span>
@@ -869,9 +869,9 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 
 <span class="nc" id="L870">        poJSON = statusChange(poMaster.getTable(),</span>
 <span class="nc" id="L871">                (String) poMaster.getValue(&quot;sTransNox&quot;),</span>
-                &quot;VoidTransaction&quot;,
-                InventoryStockIssuanceStatus.VOID,
-                false, true);
+<span class="nc" id="L872">                &quot;VoidTransaction&quot;,</span>
+<span class="nc" id="L873">                InventoryStockIssuanceStatus.VOID,</span>
+<span class="nc" id="L874">                false, true);</span>
 <span class="nc bnc" id="L875" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L876">            poGRider.rollbackTrans();</span>
 <span class="nc" id="L877">            return poJSON;</span>
@@ -920,7 +920,7 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc" id="L920">                        lsCondition = lsCondition + &quot;, &quot; + SQLUtil.toSQL(Character.toString(this.psTranStat.charAt(lnCtr)));</span>
                     }
 <span class="nc" id="L922">                    lsCondition = &quot;a.cTranStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-                } else {
+<span class="nc" id="L923">                } else {</span>
 <span class="nc" id="L924">                    lsCondition = &quot;a.cTranStat = &quot; + SQLUtil.toSQL(this.psTranStat);</span>
                 }
 <span class="nc" id="L926">                lsSQL = MiscUtil.addCondition(lsSQL, lsCondition);</span>
@@ -933,13 +933,13 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc" id="L933">                lsSQL = MiscUtil.addCondition(lsSQL, &quot; a.sCategrCd = &quot; + SQLUtil.toSQL(psCategoryCD));</span>
             }
 
-<span class="nc bnc" id="L936" title="All 4 branches missed.">            poJSON = ShowDialogFX.Search(poGRider,</span>
-                    lsSQL,
-                    value,
-                    &quot;Transaction No»Date»Cluster Name&quot;,
-                    &quot;sTransNox»dTransact»sClustrDs&quot;,
-                    &quot;a.sTransNox»a.dTransact»b.sClustrDs&quot;,
-                    byExact ? (byCode ? 0 : 1) : 2);
+<span class="nc" id="L936">            poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L937">                    lsSQL,</span>
+<span class="nc" id="L938">                    value,</span>
+<span class="nc" id="L939">                    &quot;Transaction No»Date»Cluster Name&quot;,</span>
+<span class="nc" id="L940">                    &quot;sTransNox»dTransact»sClustrDs&quot;,</span>
+<span class="nc" id="L941">                    &quot;a.sTransNox»a.dTransact»b.sClustrDs&quot;,</span>
+<span class="nc bnc" id="L942" title="All 4 branches missed.">                    byExact ? (byCode ? 0 : 1) : 2);</span>
 
 <span class="nc bnc" id="L944" title="All 2 branches missed.">            if (poJSON != null) {</span>
 <span class="nc bnc" id="L945" title="All 2 branches missed.">                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
@@ -976,7 +976,7 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc" id="L976">                        lsCondition = lsCondition + &quot;, &quot; + SQLUtil.toSQL(Character.toString(this.psTranStat.charAt(lnCtr)));</span>
                     }
 <span class="nc" id="L978">                    lsCondition = &quot;a.cTranStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-                } else {
+<span class="nc" id="L979">                } else {</span>
 <span class="nc" id="L980">                    lsCondition = &quot;a.cTranStat = &quot; + SQLUtil.toSQL(this.psTranStat);</span>
                 }
 <span class="nc" id="L982">                lsSQL = MiscUtil.addCondition(lsSQL, lsCondition);</span>
@@ -989,13 +989,13 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc bnc" id="L989" title="All 2 branches missed.">            if (!psCategoryCD.isEmpty()) {</span>
 <span class="nc" id="L990">                lsSQL = MiscUtil.addCondition(lsSQL, &quot; a.sCategrCd = &quot; + SQLUtil.toSQL(psCategoryCD));</span>
             }
-<span class="nc bnc" id="L992" title="All 4 branches missed.">            poJSON = ShowDialogFX.Search(poGRider,</span>
-                    lsSQL,
-                    value,
-                    &quot;Transaction No»Date»Cluster Name&quot;,
-                    &quot;sTransNox»dTransact»sClustrDs&quot;,
-                    &quot;a.sTransNox»a.dTransact»b.sClustrDs&quot;,
-                    byExact ? (byCode ? 0 : 1) : 2);
+<span class="nc" id="L992">            poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L993">                    lsSQL,</span>
+<span class="nc" id="L994">                    value,</span>
+<span class="nc" id="L995">                    &quot;Transaction No»Date»Cluster Name&quot;,</span>
+<span class="nc" id="L996">                    &quot;sTransNox»dTransact»sClustrDs&quot;,</span>
+<span class="nc" id="L997">                    &quot;a.sTransNox»a.dTransact»b.sClustrDs&quot;,</span>
+<span class="nc bnc" id="L998" title="All 4 branches missed.">                    byExact ? (byCode ? 0 : 1) : 2);</span>
 
 <span class="nc bnc" id="L1000" title="All 2 branches missed.">            if (poJSON != null) {</span>
 <span class="nc bnc" id="L1001" title="All 2 branches missed.">                if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
@@ -1098,13 +1098,13 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
                 + &quot;  AND b.sClientID &lt;&gt; ''&quot;;
 
 //        lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sBranchCd = &quot; + SQLUtil.toSQL(poGRider.getBranchCode()));
-<span class="nc bnc" id="L1101" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Employee ID»Name&quot;,
-                &quot;sClientID»sCompnyNm&quot;,
-                &quot;b.sClientID»b.sCompnyNm&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L1101">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L1102">                lsSQL,</span>
+<span class="nc" id="L1103">                value,</span>
+<span class="nc" id="L1104">                &quot;Employee ID»Name&quot;,</span>
+<span class="nc" id="L1105">                &quot;sClientID»sCompnyNm&quot;,</span>
+<span class="nc" id="L1106">                &quot;b.sClientID»b.sCompnyNm&quot;,</span>
+<span class="nc bnc" id="L1107" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L1109" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc bnc" id="L1110" title="All 2 branches missed.">            if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
@@ -1158,13 +1158,13 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
                 + &quot;  AND b.sClientID &lt;&gt; ''&quot;;
 
 //        lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sBranchCd = &quot; + SQLUtil.toSQL(poGRider.getBranchCode()));
-<span class="nc bnc" id="L1161" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Employee ID»Name&quot;,
-                &quot;sClientID»sCompnyNm&quot;,
-                &quot;b.sClientID»b.sCompnyNm&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L1161">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L1162">                lsSQL,</span>
+<span class="nc" id="L1163">                value,</span>
+<span class="nc" id="L1164">                &quot;Employee ID»Name&quot;,</span>
+<span class="nc" id="L1165">                &quot;sClientID»sCompnyNm&quot;,</span>
+<span class="nc" id="L1166">                &quot;b.sClientID»b.sCompnyNm&quot;,</span>
+<span class="nc bnc" id="L1167" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L1169" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc bnc" id="L1170" title="All 2 branches missed.">            if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
@@ -1220,13 +1220,13 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
                 + &quot;  AND b.sClientID &lt;&gt; ''&quot;;
 
 //        lsSQL = MiscUtil.addCondition(lsSQL, &quot;a.sBranchCd = &quot; + SQLUtil.toSQL(poGRider.getBranchCode()));
-<span class="nc bnc" id="L1223" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;Employee ID»Name&quot;,
-                &quot;sClientID»sCompnyNm&quot;,
-                &quot;b.sClientID»b.sCompnyNm&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L1223">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L1224">                lsSQL,</span>
+<span class="nc" id="L1225">                value,</span>
+<span class="nc" id="L1226">                &quot;Employee ID»Name&quot;,</span>
+<span class="nc" id="L1227">                &quot;sClientID»sCompnyNm&quot;,</span>
+<span class="nc" id="L1228">                &quot;b.sClientID»b.sCompnyNm&quot;,</span>
+<span class="nc bnc" id="L1229" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L1231" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc bnc" id="L1232" title="All 2 branches missed.">            if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
@@ -1324,7 +1324,7 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc" id="L1324">                loLastDetailOther.setInventoryCost(((Number) loStockRequest.getDetail(lnStockRow).Inventory().getCost()).doubleValue());</span>
 <span class="nc" id="L1325">                loLastDetailOther.InventoryStockRequest().setApproved(loStockRequest.getDetail(lnStockRow).getApproved() - lnIssuedCount);</span>
 
-            } else {
+<span class="nc" id="L1327">            } else {</span>
 <span class="nc" id="L1328">                Model_Inventory_Transfer_Detail loNewDetailOther = loDetailOther.getDetail(loDetailOther.getDetailCount() + 1);</span>
 <span class="nc" id="L1329">                loNewDetailOther.setOrderNo(loStockRequest.getMaster().getTransactionNo());</span>
 <span class="nc" id="L1330">                loNewDetailOther.setStockId(loStockRequest.getDetail(lnStockRow).getStockId());</span>
@@ -1369,8 +1369,8 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 
 <span class="nc" id="L1370">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
 
-<span class="nc bnc" id="L1372" title="All 2 branches missed.">        if (MiscUtil.RecordCount(loRS)</span>
-                &lt;= 0) {
+<span class="nc" id="L1372">        if (MiscUtil.RecordCount(loRS)</span>
+<span class="nc bnc" id="L1373" title="All 2 branches missed.">                &lt;= 0) {</span>
 <span class="nc" id="L1374">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1375">            poJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>
 <span class="nc" id="L1376">            return poJSON;</span>
@@ -1395,10 +1395,10 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 
                 // Mark this transaction as processed
 <span class="nc" id="L1397">                processedTrans.add(transNo);</span>
-            } else {
+<span class="nc" id="L1398">            } else {</span>
 <span class="nc" id="L1399">                return poJSON;</span>
             }
-<span class="nc" id="L1401">        }</span>
+        }
 
 <span class="nc" id="L1403">        poJSON = new JSONObject();</span>
 <span class="nc" id="L1404">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
@@ -1794,7 +1794,7 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc" id="L1794">                    setApproving(&quot;&quot;);</span>
 <span class="nc" id="L1795">                    return poJSON;</span>
                 }
-<span class="nc" id="L1797">            } //needs authorization thru authorization matrix</span>
+            } //needs authorization thru authorization matrix
             else {
                 //show process needs authorization through the authority matrix
 <span class="nc" id="L1800">                ShowMessageFX.Warning((String) poJSON.get(&quot;warning&quot;), &quot;Authorization Required&quot;, null);</span>
@@ -1891,7 +1891,7 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc bnc" id="L1891" title="All 4 branches missed.">                    if (loRS.getString(&quot;sModified&quot;) != null &amp;&amp; !&quot;&quot;.equals(loRS.getString(&quot;sModified&quot;))) {</span>
 <span class="nc bnc" id="L1892" title="All 2 branches missed.">                        if (loRS.getString(&quot;sModified&quot;).length() &gt; 10) {</span>
 <span class="nc" id="L1893">                            lsEntry = getSysUser(poGRider.Decrypt(loRS.getString(&quot;sModified&quot;)));</span>
-                        } else {
+<span class="nc" id="L1894">                        } else {</span>
 <span class="nc" id="L1895">                            lsEntry = getSysUser(loRS.getString(&quot;sModified&quot;));</span>
 
                         }
@@ -1908,7 +1908,7 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc" id="L1908">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1909">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L1910">            return poJSON;</span>
-<span class="nc" id="L1911">        }</span>
+        }
 
 <span class="nc" id="L1913">        poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L1914">        poJSON.put(&quot;sCompnyNm&quot;, lsEntry);</span>
@@ -1932,7 +1932,7 @@ import ph.com.guanzongroup.cas.invx.whse.validators.InventoryClusterIssuanceVali
 <span class="nc" id="L1932">        } catch (SQLException e) {</span>
 <span class="nc" id="L1933">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L1934">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L1935">        }</span>
+        }
 <span class="nc" id="L1936">        return lsEntry;</span>
     }
 }

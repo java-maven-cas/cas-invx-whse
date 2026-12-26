@@ -12,16 +12,16 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javafx.application.Platform;
 import net.sf.jasperreports.engine.JRException;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.Transaction;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.UserRight;
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.Transaction;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Stock_Request_Detail;
 import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Stock_Request_Master;
 import ph.com.guanzongroup.cas.invx.whse.report.ReportUtil;
@@ -281,8 +281,8 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
         }
 <span class="nc" id="L282">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
 
-<span class="nc bnc" id="L284" title="All 2 branches missed.">        if (MiscUtil.RecordCount(loRS)</span>
-                &lt;= 0) {
+<span class="nc" id="L284">        if (MiscUtil.RecordCount(loRS)</span>
+<span class="nc bnc" id="L285" title="All 2 branches missed.">                &lt;= 0) {</span>
 <span class="nc" id="L286">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L287">            poJSON.put(&quot;message&quot;, &quot;No record found.&quot;);</span>
 <span class="nc" id="L288">            return poJSON;</span>
@@ -311,11 +311,11 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
             }
 
 <span class="nc" id="L313">            paMaster.add((Model) loInventoryStockRequest);</span>
-<span class="nc" id="L314">        }</span>
+        }
 
 <span class="nc" id="L316">        poJSON = new JSONObject();</span>
 <span class="nc" id="L317">        poJSON.put(</span>
-                &quot;result&quot;, &quot;success&quot;);
+<span class="nc" id="L318">                &quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L319">        return poJSON;</span>
     }
 
@@ -367,14 +367,14 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
             @Override
             public void onReportPrint() {
                 try {
-<span class="nc bnc" id="L370" title="All 2 branches missed.">                    if (!isJSONSuccess(PrintTransaction(), &quot;Print Record&quot;,</span>
-                            &quot;Initialize Record Print! &quot;)) {
+<span class="nc" id="L370">                    if (!isJSONSuccess(PrintTransaction(), &quot;Print Record&quot;,</span>
+<span class="nc bnc" id="L371" title="All 2 branches missed.">                            &quot;Initialize Record Print! &quot;)) {</span>
 <span class="nc" id="L372">                        return;</span>
 
                     }
 
-<span class="nc bnc" id="L376" title="All 2 branches missed.">                    if (!isJSONSuccess(ProcessTransaction(), &quot;Print Record&quot;,</span>
-                            &quot;Initialize Record Print! &quot;)) {
+<span class="nc" id="L376">                    if (!isJSONSuccess(ProcessTransaction(), &quot;Print Record&quot;,</span>
+<span class="nc" id="L377">                            &quot;Initialize Record Print! &quot;)) {</span>
                     }
 
 <span class="nc" id="L380">                    poReportJasper.CloseReportUtil();</span>
@@ -382,13 +382,13 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 <span class="nc" id="L382">                } catch (SQLException | GuanzonException | CloneNotSupportedException ex) {</span>
 <span class="nc" id="L383">                    Logger.getLogger(InventoryRequestApproval.class.getName()).log(Level.SEVERE, null, ex);</span>
 <span class="nc" id="L384">                    ShowMessageFX.Error(&quot;&quot;, &quot;&quot;, ex.getMessage());</span>
-<span class="nc" id="L385">                }</span>
+                }
 <span class="nc" id="L386">            }</span>
 
             @Override
             public void onReportExport() {
-<span class="nc bnc" id="L390" title="All 2 branches missed.">                if (!isJSONSuccess(poReportJasper.exportReportbyExcel(), &quot;Export Record&quot;,</span>
-                        &quot;Initialize Record Export! &quot;)) {
+<span class="nc" id="L390">                if (!isJSONSuccess(poReportJasper.exportReportbyExcel(), &quot;Export Record&quot;,</span>
+<span class="nc bnc" id="L391" title="All 2 branches missed.">                        &quot;Initialize Record Export! &quot;)) {</span>
 <span class="nc" id="L392">                    return;</span>
                 }
 
@@ -414,7 +414,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 <span class="nc" id="L414">        poReportJasper.addParameter(&quot;DatePrinted&quot;, SQLUtil.dateFormat(poGRider.getServerDate(), SQLUtil.FORMAT_TIMESTAMP));</span>
 <span class="nc bnc" id="L415" title="All 4 branches missed.">        if (&quot;1&quot;.equals(getMaster().getProcessed()) &amp;&amp; !StockRequestStatus.PROCESSED.equals(getMaster().getTransactionStatus())) {</span>
 <span class="nc" id="L416">            poReportJasper.addParameter(&quot;watermarkImagePath&quot;, poGRider.getReportPath() + &quot;images\\approvedreprint.png&quot;);</span>
-        } else {
+<span class="nc" id="L417">        } else {</span>
 <span class="nc" id="L418">            poReportJasper.addParameter(&quot;watermarkImagePath&quot;, poGRider.getReportPath() + &quot;images\\approved.png&quot;);</span>
         }
 
@@ -469,7 +469,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 <span class="nc" id="L469">        } catch (SQLException e) {</span>
 <span class="nc" id="L470">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L471">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L472">        }</span>
+        }
 <span class="nc" id="L473">        return lsEntry;</span>
     }
 
@@ -640,9 +640,9 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 <span class="nc" id="L641">        poJSON = statusChange(poMaster.getTable(),</span>
 <span class="nc" id="L642">                (String) poMaster.getValue(&quot;sTransNox&quot;),</span>
-                &quot;ProcessTransaction&quot;,
-                StockRequestStatus.PROCESSED,
-                false, true);
+<span class="nc" id="L643">                &quot;ProcessTransaction&quot;,</span>
+<span class="nc" id="L644">                StockRequestStatus.PROCESSED,</span>
+<span class="nc" id="L645">                false, true);</span>
 <span class="nc bnc" id="L646" title="All 2 branches missed.">        if (&quot;error&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L647">            poGRider.rollbackTrans();</span>
 <span class="nc" id="L648">            return poJSON;</span>

@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.constant.UserRight;
-import org.guanzon.appdriver.iface.GValidator;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.iface.GValidator;
 import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Stock_Request_Detail;
 import ph.com.guanzongroup.cas.invx.whse.model.Model_Inv_Stock_Request_Master;
 import ph.com.guanzongroup.cas.invx.whse.status.StockRequestStatus;
@@ -93,7 +93,7 @@ public class StockRequestValidator implements GValidator {
             }
 <span class="nc" id="L94">        } catch (SQLException ex) {</span>
 <span class="nc" id="L95">            Logger.getLogger(StockRequestValidator.class.getName()).log(Level.SEVERE, null, ex);</span>
-<span class="nc" id="L96">        }</span>
+        }
 
 <span class="nc" id="L98">        return poJSON;</span>
     }
@@ -109,7 +109,7 @@ public class StockRequestValidator implements GValidator {
         }
 
         //change transaction date 
-<span class="pc bpc" id="L112" title="1 of 2 branches missed.">        if (poMaster.getTransactionDate().after((Date) poGrider.getServerDate())</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">        if (poMaster.getTransactionDate().after((Date) poGrider.getServerDate())</span>
 <span class="pc bpc" id="L113" title="1 of 2 branches missed.">                &amp;&amp; poMaster.getTransactionDate().before((Date) poGrider.getServerDate())) {</span>
 <span class="nc" id="L114">            poJSON.put(&quot;message&quot;, &quot;Change of transaction date are not allowed.! Approval is Required&quot;);</span>
 <span class="nc" id="L115">            isRequiredApproval = true;</span>

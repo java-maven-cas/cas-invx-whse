@@ -6,7 +6,7 @@ import static org.junit.Assert.assertNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
 import org.junit.Test;
 import ph.com.guanzongroup.cas.invx.whse.StockRequest;
 
@@ -27,7 +27,7 @@ public class FactoriesTest {
         StockRequest loFirst = loControllers.StockRequest();
         StockRequest loSecond = loControllers.StockRequest();
         assertNotSame(loFirst, loSecond);
-        java.lang.reflect.Field loBranch = org.guanzon.appdriver.agent.services.Transaction.class.getDeclaredField("psBranchCode");
+        java.lang.reflect.Field loBranch = ph.com.guanzongroup.appdriver.agent.services.Transaction.class.getDeclaredField("psBranchCode");
         loBranch.setAccessible(true);
         assertEquals("M001", loBranch.get(loFirst));
     }

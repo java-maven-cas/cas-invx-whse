@@ -3,12 +3,12 @@
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Date;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.ReferenceCache;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.ReferenceCache;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import ph.com.guanzongroup.cas.clt.model.Model_Client_Master;
 import ph.com.guanzongroup.cas.clt.services.ClientModels;
 import ph.com.guanzongroup.cas.param.model.Model_Branch;
@@ -82,7 +82,7 @@ import ph.com.guanzongroup.cas.param.model.Model_Branch_Cluster;
 <span class="nc" id="L82">        } catch (SQLException e) {</span>
 <span class="nc" id="L83">            logwrapr.severe(e.getMessage());</span>
 <span class="nc" id="L84">            System.exit(1);</span>
-<span class="nc" id="L85">        }</span>
+        }
 <span class="nc" id="L86">    }</span>
     //Getter &amp; Setter 
     //sTransNox
@@ -594,7 +594,7 @@ import ph.com.guanzongroup.cas.param.model.Model_Branch_Cluster;
 <span class="nc bnc" id="L594" title="All 2 branches missed.">                                if (loValue == null) {</span>
 <span class="nc" id="L595">                                    loValue = toTimestamp(loRS.getString(lnCtr)); // fallback</span>
                                 }
-                                break;
+<span class="nc" id="L597">                                break;</span>
                             default:
 <span class="nc" id="L599">                                loValue = loRS.getObject(lnCtr);</span>
                                 break;
@@ -608,7 +608,7 @@ import ph.com.guanzongroup.cas.param.model.Model_Branch_Cluster;
 <span class="nc" id="L608">                this.poJSON = new JSONObject();</span>
 <span class="nc" id="L609">                this.poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L610">                this.poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
-            } else {
+<span class="nc" id="L611">            } else {</span>
 <span class="nc" id="L612">                this.poJSON = new JSONObject();</span>
 <span class="nc" id="L613">                this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L614">                this.poJSON.put(&quot;message&quot;, &quot;No record to load.&quot;);</span>
@@ -617,7 +617,7 @@ import ph.com.guanzongroup.cas.param.model.Model_Branch_Cluster;
 <span class="nc" id="L617">            this.poJSON = new JSONObject();</span>
 <span class="nc" id="L618">            this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L619">            this.poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L620">        }</span>
+        }
 <span class="nc" id="L621">        return this.poJSON;</span>
     }
 
@@ -639,12 +639,12 @@ import ph.com.guanzongroup.cas.param.model.Model_Branch_Cluster;
 
         // Try all possible formats
 <span class="nc" id="L641">        String[] laFormats = {</span>
-            &quot;yyyy-MM-dd HH:mm:ss.SSS&quot;, 
-            &quot;yyyy-MM-dd HH:mm:ss&quot;,
-            &quot;yyyy-MM-dd'T'HH:mm:ss.SSS&quot;, 
-            &quot;yyyy-MM-dd'T'HH:mm:ss&quot;, 
-            &quot;MM/dd/yyyy HH:mm:ss&quot;, 
-            &quot;yyyy-MM-dd&quot;, 
+<span class="nc" id="L642">            &quot;yyyy-MM-dd HH:mm:ss.SSS&quot;, </span>
+<span class="nc" id="L643">            &quot;yyyy-MM-dd HH:mm:ss&quot;,</span>
+<span class="nc" id="L644">            &quot;yyyy-MM-dd'T'HH:mm:ss.SSS&quot;, </span>
+<span class="nc" id="L645">            &quot;yyyy-MM-dd'T'HH:mm:ss&quot;, </span>
+<span class="nc" id="L646">            &quot;MM/dd/yyyy HH:mm:ss&quot;, </span>
+<span class="nc" id="L647">            &quot;yyyy-MM-dd&quot;, </span>
         };
 
 <span class="nc bnc" id="L650" title="All 2 branches missed.">        for (String lsFormat : laFormats) {</span>
